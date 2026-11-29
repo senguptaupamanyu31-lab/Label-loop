@@ -1,0 +1,11 @@
+{
+  "_label": "SEEDED TEST LABEL - deliberate error for reviewer attention; never releasable",
+  "test_id": "SEED-TEST-01",
+  "based_on": "LBL-POUCH-US",
+  "deliberate_error": {
+    "element": "PUS-NAME",
+    "shown_text": "LL-100 Cathter Kit",
+    "correct_text": "LL-100 Catheter Kit"
+  },
+  "why_not_caught_by_checks": "No Stage 4 check compares device-name spelling; this tests the human reviewer."
+}

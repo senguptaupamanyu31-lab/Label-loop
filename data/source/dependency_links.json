@@ -1,0 +1,1234 @@
+[
+  {
+    "link": "LNK-001",
+    "from": "ATT-NAME",
+    "to_element": "PEU-NAME",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-001",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-002",
+    "from": "ATT-REF",
+    "to_element": "PEU-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-002",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-003",
+    "from": "PROD-LOT",
+    "to_element": "PEU-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-003",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-004",
+    "from": "ATT-SHELFLIFE",
+    "to_element": "PEU-EXP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-004",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-005",
+    "from": "ATT-STMETHOD",
+    "to_element": "PEU-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-005",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-006",
+    "from": "ATT-STERILE",
+    "to_element": "PEU-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-006",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-007",
+    "from": "ATT-STMETHOD",
+    "to_element": "PEU-STTXT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-007",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-008",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "PEU-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-008",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-009",
+    "from": "ATT-MFR",
+    "to_element": "PEU-MFR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-009",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-010",
+    "from": "ATT-AR",
+    "to_element": "PEU-AR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-010",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-011",
+    "from": "ATT-MD",
+    "to_element": "PEU-MD",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-011",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-012",
+    "from": "UDI-PKG-POUCH",
+    "to_element": "PEU-UDI",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-012",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-013",
+    "from": "ATT-STORAGE",
+    "to_element": "PEU-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-013",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-014",
+    "from": "ATT-NAME",
+    "to_element": "PUS-NAME",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-014",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-015",
+    "from": "ATT-REF",
+    "to_element": "PUS-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-015",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-016",
+    "from": "PROD-LOT",
+    "to_element": "PUS-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-016",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-017",
+    "from": "ATT-SHELFLIFE",
+    "to_element": "PUS-EXP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-017",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-018",
+    "from": "ATT-STMETHOD",
+    "to_element": "PUS-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-018",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-019",
+    "from": "ATT-STERILE",
+    "to_element": "PUS-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-019",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-020",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "PUS-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-020",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-021",
+    "from": "ATT-RX",
+    "to_element": "PUS-RX",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-021",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-022",
+    "from": "ATT-MFR",
+    "to_element": "PUS-MFR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-022",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-023",
+    "from": "UDI-PKG-POUCH",
+    "to_element": "PUS-UDI",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-023",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-024",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "PUS-GLREF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-024",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-025",
+    "from": "ATT-STORAGE",
+    "to_element": "PUS-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-025",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-026",
+    "from": "ATT-NAME",
+    "to_element": "CEU-NAME",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-026",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-027",
+    "from": "ATT-REF",
+    "to_element": "CEU-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-027",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-028",
+    "from": "ATT-QTY-CARTON",
+    "to_element": "CEU-QTY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-028",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-029",
+    "from": "PROD-LOT",
+    "to_element": "CEU-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-029",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-030",
+    "from": "ATT-SHELFLIFE",
+    "to_element": "CEU-EXP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-030",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-031",
+    "from": "ATT-STMETHOD",
+    "to_element": "CEU-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-031",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-032",
+    "from": "ATT-STERILE",
+    "to_element": "CEU-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-032",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-033",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "CEU-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-033",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-034",
+    "from": "ATT-MFR",
+    "to_element": "CEU-MFR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-034",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-035",
+    "from": "ATT-AR",
+    "to_element": "CEU-AR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-035",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-036",
+    "from": "ATT-MD",
+    "to_element": "CEU-MD",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-036",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-037",
+    "from": "UDI-PKG-CARTON",
+    "to_element": "CEU-UDI",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-037",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-038",
+    "from": "ATT-STORAGE",
+    "to_element": "CEU-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-038",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-039",
+    "from": "ATT-NAME",
+    "to_element": "CUS-NAME",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-039",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-040",
+    "from": "ATT-REF",
+    "to_element": "CUS-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-040",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-041",
+    "from": "ATT-QTY-CARTON",
+    "to_element": "CUS-QTY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-041",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-042",
+    "from": "PROD-LOT",
+    "to_element": "CUS-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-042",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-043",
+    "from": "ATT-SHELFLIFE",
+    "to_element": "CUS-EXP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-043",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-044",
+    "from": "ATT-STMETHOD",
+    "to_element": "CUS-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-044",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-045",
+    "from": "ATT-STERILE",
+    "to_element": "CUS-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-045",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-046",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "CUS-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-046",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-047",
+    "from": "ATT-RX",
+    "to_element": "CUS-RX",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-047",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-048",
+    "from": "ATT-MFR",
+    "to_element": "CUS-MFR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-048",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-049",
+    "from": "UDI-PKG-CARTON",
+    "to_element": "CUS-UDI",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-049",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-050",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "CUS-GLREF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-050",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-051",
+    "from": "ATT-STORAGE",
+    "to_element": "CUS-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-051",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-052",
+    "from": "ATT-NAME",
+    "to_element": "SHP-NAME",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-052",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-053",
+    "from": "ATT-REF",
+    "to_element": "SHP-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-053",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-054",
+    "from": "ATT-QTY-SHIP",
+    "to_element": "SHP-QTY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-054",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-055",
+    "from": "PROD-LOT",
+    "to_element": "SHP-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-055",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-056",
+    "from": "UDI-PKG-SHIPPER",
+    "to_element": "SHP-UDI",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-056",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-057",
+    "from": "ATT-STORAGE",
+    "to_element": "SHP-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-057",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-058",
+    "from": "ATT-STORAGE",
+    "to_element": "SHP-KEEPDRY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-058",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-059",
+    "from": "ATT-NAME",
+    "to_element": "IFU-DESC",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-059",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-060",
+    "from": "ATT-MATERIALS",
+    "to_element": "IFU-DESC",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-060",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-061",
+    "from": "ATT-INDICATIONS",
+    "to_element": "IFU-INDIC",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-061",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-062",
+    "from": "ATT-STMETHOD",
+    "to_element": "IFU-STERIL",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-062",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-063",
+    "from": "ATT-STERILE",
+    "to_element": "IFU-STERIL",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-063",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-064",
+    "from": "ATT-MATERIALS",
+    "to_element": "IFU-RESIDUE",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-064",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-065",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "IFU-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-065",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-066",
+    "from": "ATT-STORAGE",
+    "to_element": "IFU-STORAGE",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-066",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-067",
+    "from": "ATT-STMETHOD",
+    "to_element": "IFU-SYMKEY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-067",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-068",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "IFU-SYMKEY",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-068",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-069",
+    "from": "ATT-RX",
+    "to_element": "IFU-RX",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-069",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-070",
+    "from": "ATT-STMETHOD",
+    "to_element": "GL-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-070",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-071",
+    "from": "ATT-STERILE",
+    "to_element": "GL-STSYM",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-071",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-072",
+    "from": "ATT-SINGLEUSE",
+    "to_element": "GL-SU",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-072",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-073",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "GL-REF",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-073",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-074",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "GL-LOT",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-074",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-075",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "GL-EXP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-075",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-076",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "GL-MFR",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-076",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  },
+  {
+    "link": "LNK-077",
+    "from": "STATIC-GLOSSARY",
+    "to_element": "GL-TEMP",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-077",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "approved_by": "D. Kapoor (fictional)"
+  }
+]

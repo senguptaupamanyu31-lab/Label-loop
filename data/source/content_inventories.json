@@ -1,0 +1,175 @@
+[
+  {
+    "item": "LBL-POUCH-EU",
+    "expected_elements": [
+      "PEU-NAME",
+      "PEU-REF",
+      "PEU-LOT",
+      "PEU-EXP",
+      "PEU-STSYM",
+      "PEU-STTXT",
+      "PEU-SU",
+      "PEU-MFR",
+      "PEU-AR",
+      "PEU-MD",
+      "PEU-UDI",
+      "PEU-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-LBL-POUCH-EU",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-POUCH-US",
+    "expected_elements": [
+      "PUS-NAME",
+      "PUS-REF",
+      "PUS-LOT",
+      "PUS-EXP",
+      "PUS-STSYM",
+      "PUS-SU",
+      "PUS-RX",
+      "PUS-MFR",
+      "PUS-UDI",
+      "PUS-GLREF",
+      "PUS-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-LBL-POUCH-US",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-CARTON-EU",
+    "expected_elements": [
+      "CEU-NAME",
+      "CEU-REF",
+      "CEU-QTY",
+      "CEU-LOT",
+      "CEU-EXP",
+      "CEU-STSYM",
+      "CEU-SU",
+      "CEU-MFR",
+      "CEU-AR",
+      "CEU-MD",
+      "CEU-UDI",
+      "CEU-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-LBL-CARTON-EU",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-CARTON-US",
+    "expected_elements": [
+      "CUS-NAME",
+      "CUS-REF",
+      "CUS-QTY",
+      "CUS-LOT",
+      "CUS-EXP",
+      "CUS-STSYM",
+      "CUS-SU",
+      "CUS-RX",
+      "CUS-MFR",
+      "CUS-UDI",
+      "CUS-GLREF",
+      "CUS-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-LBL-CARTON-US",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-SHIPPER",
+    "expected_elements": [
+      "SHP-NAME",
+      "SHP-REF",
+      "SHP-QTY",
+      "SHP-LOT",
+      "SHP-UDI",
+      "SHP-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-LBL-SHIPPER",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "IFU-LL100",
+    "expected_elements": [
+      "IFU-DESC",
+      "IFU-INDIC",
+      "IFU-STERIL",
+      "IFU-RESIDUE",
+      "IFU-SU",
+      "IFU-STORAGE",
+      "IFU-SYMKEY",
+      "IFU-RX"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-IFU-LL100",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "GLOSSARY-US",
+    "expected_elements": [
+      "GL-STSYM",
+      "GL-SU",
+      "GL-REF",
+      "GL-LOT",
+      "GL-EXP",
+      "GL-MFR",
+      "GL-TEMP"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "INV-GLOSSARY-US",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

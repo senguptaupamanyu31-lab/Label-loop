@@ -1,0 +1,214 @@
+[
+  {
+    "content_block": "CB-STERIL-ethylene_oxide",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-STERIL-ethylene_oxide",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-gamma_irradiation",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-STERIL-gamma_irradiation",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-ethylene_oxide",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-STERIL-ethylene_oxide",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-gamma_irradiation",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-STERIL-gamma_irradiation",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-RESIDUE",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-RESIDUE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-DESC",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-DESC",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-INDIC",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-INDIC",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SU",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-SU",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STORAGE",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-STORAGE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SYMKEY",
+    "languages": [
+      "DE",
+      "EN",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-IFU-SYMKEY",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-RX",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-GLOSS-REF",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "CB-GLOSS-REF",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

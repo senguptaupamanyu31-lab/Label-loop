@@ -1,0 +1,387 @@
+{
+  "rules": [
+    {
+      "rule": "R-GL-01",
+      "jurisdiction": [
+        "EU",
+        "US"
+      ],
+      "source": "ISO 15223-1 (via MDR Annex I 23.1; 21 CFR 801.15)",
+      "clause": "5.2.3 / 5.2.4",
+      "source_type": "standard",
+      "edition": "ISO 15223-1:2021 + Amd 1:2025",
+      "rule_text": "The sterility symbol on every label, symbol key and glossary entry must match the current sterilisation-method attribute via the symbol map.",
+      "applies_to": {
+        "element_binding": "symbol_attr:ATT-STMETHOD"
+      },
+      "check": "CHK-STSYM",
+      "high_risk": true,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-GL-01",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-EU-01",
+      "jurisdiction": [
+        "EU"
+      ],
+      "source": "EU MDR 2017/745 Annex I",
+      "clause": "23.2(l); 23.3(c)",
+      "source_type": "law",
+      "edition": "2017/745 (as amended)",
+      "rule_text": "Labels on sterile-barrier packaging must state the sterilisation method, matching the current attribute, in every required language.",
+      "applies_to": {
+        "packaging": "sterile_barrier",
+        "item_type": "label"
+      },
+      "check": "CHK-EU-METHOD",
+      "high_risk": true,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-EU-01",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-EU-02",
+      "jurisdiction": [
+        "EU"
+      ],
+      "source": "EU MDR Annex I; ISO 15223-1 (Amd 1:2025)",
+      "clause": "23.2(d); 5.1.2",
+      "source_type": "law+standard",
+      "edition": "2017/745; ISO 15223-1:2021 + Amd 1:2025",
+      "rule_text": "A non-EU manufacturer's EU labels must carry the authorised-representative symbol and address. EU REP is accepted; EC REP is accepted until the transition end date.",
+      "applies_to": {
+        "item_type": "label",
+        "manufacturer_outside_EU": true,
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-AR-EU",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-EU-02",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-EU-03",
+      "jurisdiction": [
+        "EU"
+      ],
+      "source": "EU MDR Annex I",
+      "clause": "23.2(q)",
+      "source_type": "law",
+      "edition": "2017/745 (as amended)",
+      "rule_text": "EU labels must indicate that the product is a medical device.",
+      "applies_to": {
+        "item_type": "label",
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-MD-EU",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "presence check only",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-EU-03",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-EU-04",
+      "jurisdiction": [
+        "EU"
+      ],
+      "source": "EU MDR Annex I",
+      "clause": "23.2(j)",
+      "source_type": "law",
+      "edition": "2017/745 (as amended)",
+      "rule_text": "The use-by date must show at least the year and month.",
+      "applies_to": {
+        "item_type": "label",
+        "element_field": "use_by",
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-DATE-EU",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-EU-04",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-EU-05",
+      "jurisdiction": [
+        "EU"
+      ],
+      "source": "EU MDR Art. 10(11) (Member State language rules)",
+      "clause": "Art. 10(11)",
+      "source_type": "law",
+      "edition": "2017/745 (as amended)",
+      "rule_text": "EU labels and IFU must carry the demo's required language set (EN, DE, FR), each from an approved translation version. Demo simplification of Member State rules.",
+      "applies_to": {
+        "item_type": [
+          "label",
+          "ifu"
+        ],
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-LANG-EU",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "presence check only",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-EU-05",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-US-01",
+      "jurisdiction": [
+        "US"
+      ],
+      "source": "21 CFR 801.18",
+      "clause": "801.18",
+      "source_type": "law",
+      "edition": "current eCFR",
+      "rule_text": "Dates on US labels must use the YYYY-MM-DD format.",
+      "applies_to": {
+        "item_type": "label",
+        "element_field": "use_by",
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-DATE-US",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-US-01",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-US-02",
+      "jurisdiction": [
+        "US"
+      ],
+      "source": "21 CFR 801.109",
+      "clause": "801.109",
+      "source_type": "law",
+      "edition": "current eCFR",
+      "rule_text": "Prescription devices must carry 'Rx only' (or the federal caution statement) on US labels and the IFU.",
+      "applies_to": {
+        "item_type": [
+          "label",
+          "ifu"
+        ],
+        "attribute_condition": {
+          "ATT-RX": "yes"
+        },
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-RX-US",
+      "high_risk": true,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-US-02",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-US-03",
+      "jurisdiction": [
+        "US"
+      ],
+      "source": "21 CFR 801.15",
+      "clause": "801.15",
+      "source_type": "law",
+      "edition": "current eCFR",
+      "rule_text": "US labels using stand-alone symbols must reference the symbols glossary.",
+      "applies_to": {
+        "item_type": "label",
+        "packaging_levels": [
+          "PKG-POUCH",
+          "PKG-CARTON"
+        ]
+      },
+      "check": "CHK-GLOSS-US",
+      "high_risk": false,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": null,
+      "prototype_scope": "presence check only",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-US-03",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-GL-02",
+      "jurisdiction": [
+        "EU",
+        "US"
+      ],
+      "source": "21 CFR 801.20/801.40; EU MDR Art. 27, Annex I 23.2(h); GS1 General Specifications",
+      "clause": "801.20, 801.40; Art. 27",
+      "source_type": "law+issuing agency",
+      "edition": "current",
+      "rule_text": "The UDI on each label and each higher-level device package must parse as valid GS1 data, have a correct GTIN check digit, and match the UDI master DI for its packaging level. Shipping containers whose contents vary are exempt (21 CFR 801.20(c) and 830.3; MDR Annex VI Part C 3.2); the demo shipper is a fixed-quantity package with its own DI, so it is checked.",
+      "applies_to": {
+        "element_binding": "udi"
+      },
+      "check": "CHK-UDI",
+      "high_risk": true,
+      "approved_by": "A. Rao (fictional)",
+      "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+      "prototype_scope": "full check",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-GL-02",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    }
+  ],
+  "udi_trigger_rules": [
+    {
+      "rule": "R-UDI-EU",
+      "jurisdiction": "EU",
+      "source": "EU MDR Annex VI Part C",
+      "clause": "3.9; 5.8",
+      "rule_text": "If a changed attribute is a listed new-UDI-DI trigger, flag 'new UDI-DI likely - RA to confirm'; otherwise, if a high-risk attribute changed, raise 'RA to confirm whether a new UDI-DI or database update is needed'. Never conclude automatically.",
+      "listed_trigger_attributes": [
+        "ATT-NAME",
+        "ATT-STERILE",
+        "ATT-SINGLEUSE",
+        "ATT-QTY-CARTON",
+        "ATT-QTY-SHIP"
+      ],
+      "outcome_type": "RA question",
+      "approved_by": "A. Rao (fictional)",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-UDI-EU",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "rule": "R-UDI-US",
+      "jurisdiction": "US",
+      "source": "21 CFR 830.50; 830.330",
+      "clause": "830.50; 830.330",
+      "rule_text": "A new DI is required for a new version or model or a new device package; this is an RA judgement. Raise 'RA to confirm' whenever a high-risk attribute changes. Never conclude automatically.",
+      "listed_trigger_attributes": [],
+      "outcome_type": "RA question",
+      "approved_by": "A. Rao (fictional)",
+      "meta": {
+        "source_system": "RA",
+        "record_id": "R-UDI-US",
+        "revision": "1",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T09:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    }
+  ],
+  "scope_note": "Demo simplification: the label-content rules (R-EU-02 to R-EU-05, R-US-01 to R-US-03) are checked on the pouch, the carton and the IFU only. The shipper (LL-100-S50, a fixed-quantity package of 5 cartons with its own DI) gets the rules that apply to every packaging level in this demo: the sterility symbol (R-GL-01, if present) and the UDI (R-GL-02). In a real deployment RA decides which label-content requirements apply to each packaging level.",
+  "_note": "Validated EU and US requirement subsets only; not complete regulatory coverage."
+}

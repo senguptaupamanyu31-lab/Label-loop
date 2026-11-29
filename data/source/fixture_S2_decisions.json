@@ -1,0 +1,26 @@
+{
+  "reviewer_acceptance": {
+    "element": "IFU-RESIDUE",
+    "decision": "accepted as relevant",
+    "by": "S. Iyer (fictional)",
+    "reason": "EO residue warning no longer applies after gamma"
+  },
+  "data_owner_approval": {
+    "new_link": {
+      "from": "ATT-STMETHOD",
+      "to_element": "IFU-RESIDUE"
+    },
+    "by": "D. Kapoor (fictional)",
+    "validation_status": "validated_linked",
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LNK-NEW-001",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T11:15:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+}

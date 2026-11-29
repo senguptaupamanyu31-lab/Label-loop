@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { font-family: theme("fontFamily.sans"); color: #0f172a; }
+.tbl { @apply w-full text-left text-[13px]; }
+.tbl th { @apply bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-500 px-3 py-2 border-b border-slate-200 whitespace-nowrap; }
+.tbl td { @apply px-3 py-2 border-b border-slate-100 align-top; }
+.tbl tr.clickable:hover td { @apply bg-brand-50 cursor-pointer; }
+.tbl tr.selected td { @apply bg-brand-50; }
+.mono { @apply font-mono text-[12px]; }
+.kbd { @apply font-mono text-[11px] bg-slate-100 border border-slate-200 rounded px-1 py-0.5 text-slate-700; }
+@media print { .no-print { display: none !important; } }

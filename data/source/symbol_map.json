@@ -1,0 +1,72 @@
+{
+  "_note": "RA-approved, change-controlled symbol map (synthetic approval).",
+  "standard": "ISO 15223-1:2021 + Amd 1:2025",
+  "sterility_by_method": {
+    "ethylene_oxide": {
+      "clause": "5.2.3",
+      "title": "Sterilized using ethylene oxide",
+      "short": "STERILE EO"
+    },
+    "gamma_irradiation": {
+      "clause": "5.2.4",
+      "title": "Sterilized using irradiation",
+      "short": "STERILE R"
+    }
+  },
+  "static": {
+    "MANUFACTURER": {
+      "clause": "5.1.1",
+      "title": "Manufacturer"
+    },
+    "EU_REP": {
+      "clause": "5.1.2",
+      "title": "Authorized representative (EU REP form, Amd 1:2025)"
+    },
+    "EC_REP": {
+      "clause": "5.1.2",
+      "title": "Authorized representative (EC REP form)",
+      "accepted_until": {
+        "EU": "2031-06-17"
+      }
+    },
+    "USE_BY": {
+      "clause": "5.1.4",
+      "title": "Use-by date"
+    },
+    "LOT": {
+      "clause": "5.1.5",
+      "title": "Batch code"
+    },
+    "REF": {
+      "clause": "5.1.6",
+      "title": "Catalogue number"
+    },
+    "KEEP_DRY": {
+      "clause": "5.3.4",
+      "title": "Keep dry"
+    },
+    "TEMP_LIMIT": {
+      "clause": "5.3.7",
+      "title": "Temperature limit"
+    },
+    "DO_NOT_REUSE": {
+      "clause": "5.4.2",
+      "title": "Do not re-use"
+    },
+    "MD": {
+      "clause": "5.7.7",
+      "title": "Medical device"
+    }
+  },
+  "approved_by": "A. Rao (fictional)",
+  "meta": {
+    "source_system": "RA",
+    "record_id": "SYMBOL-MAP",
+    "revision": "4",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

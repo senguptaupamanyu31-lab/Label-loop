@@ -1,0 +1,28 @@
+[
+  {
+    "id": "CO-1042",
+    "title": "Change sterilisation: ethylene oxide (EO) sterilisation -> gamma irradiation sterilisation",
+    "status": "released",
+    "affected_item": "LL-100",
+    "attribute_changes": [
+      {
+        "attribute": "ATT-STMETHOD",
+        "from_value": "ethylene_oxide",
+        "to_value": "gamma_irradiation",
+        "from_revision": "B",
+        "to_revision": "C"
+      }
+    ],
+    "free_text": "Switch LL-100 kit from EO sterilisation to gamma irradiation at the contract steriliser from 1 Dec 2026.",
+    "meta": {
+      "source_system": "PLM",
+      "record_id": "CO-1042",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-12-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "sku": "LL-100-C10",
+    "description": "LL-100 kit, carton of 10",
+    "packaging_levels": [
+      "PKG-CARTON",
+      "PKG-POUCH"
+    ],
+    "sold_in": [
+      "EU",
+      "US"
+    ],
+    "meta": {
+      "source_system": "ERP",
+      "record_id": "LL-100-C10",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "sku": "LL-100-S50",
+    "description": "LL-100 kit, shipper of 5 cartons",
+    "packaging_levels": [
+      "PKG-SHIPPER",
+      "PKG-CARTON",
+      "PKG-POUCH"
+    ],
+    "sold_in": [
+      "EU",
+      "US"
+    ],
+    "meta": {
+      "source_system": "ERP",
+      "record_id": "LL-100-S50",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

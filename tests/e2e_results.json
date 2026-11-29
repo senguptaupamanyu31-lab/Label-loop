@@ -1,0 +1,177 @@
+[
+ {
+  "name": "Dashboard shows CO-1042 and LL-100",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Both markets BLOCKED initially",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S5: shipper Cannot determine (EU+US) before steward update",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S2: IFU-RESIDUE open cannot determine shown on IFU",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Not-applicable pairs labelled, not blank",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Drawer shows dependency link record and approver",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S4: RIM-EU stale shown in source checks",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Engine refuses data-owner approval before reviewer acceptance",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Engine refuses signature before checks run",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Release buttons disabled while blocked",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S3: CHK-STSYM fails on LBL-CARTON-US, expected 5.2.4 found 5.2.3",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Shipper label-content checks shown NOT APPLICABLE with reason",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Label workspace flags hard-coded symbol",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Label workspace shows EO→gamma text in EN/DE/FR",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S2: acceptance alone does not create a link (IFU-RESIDUE still open)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S2: after data-owner approval IFU-RESIDUE is linked (affected)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S5: shipper Unaffected with proof after inventory rev 2 + validation record",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S3: after rev 5 fix and re-run (RUN-2), zero FAIL results",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S4: re-import accepted, no stale sources",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S7: both RA questions decided by RA",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Readiness still BLOCKED until human review complete",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "READY FOR HUMAN APPROVAL after review complete",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "APPROVAL PENDING after RA signature",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "RELEASE-READY after both simulated signatures",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S8: PLM change after checks blocks both markets via release-time re-check",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Re-check button lists the changed ATT-STORAGE input",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "After re-run and re-approval both markets RELEASE-READY",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Both markets RELEASED",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Walkthrough complete (no next step)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Evidence shows manifest hash and decisions",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "JSON export: both gates RELEASED, T2 not live, approvals simulated",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "PDF export is a real PDF",
+  "ok": true,
+  "detail": "741742 bytes"
+ },
+ {
+  "name": "State persists across reload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Reset returns to initial state",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "No page or console errors",
+  "ok": true,
+  "detail": ""
+ }
+]

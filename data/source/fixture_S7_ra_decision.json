@@ -1,0 +1,17 @@
+{
+  "_label": "FICTIONAL PREDEFINED RA DECISION for demo playback; not derived from any rule",
+  "question": "Does CO-1042 require a new UDI-DI or a UDI database update in each market?",
+  "decisions": {
+    "EU": {
+      "decision": "No new UDI-DI",
+      "rationale": "Sterile status and need for sterilisation are unchanged; method is not a listed Annex VI Part C 3.9 trigger (fictional RA assessment)",
+      "reminder": "Verify the EU UDI/EUDAMED record for LL-100 within 30 days (reminder only)"
+    },
+    "US": {
+      "decision": "No new DI",
+      "rationale": "Change does not create a new version or model (fictional RA assessment)",
+      "reminder": "Verify the GUDID record for LL-100 before first labeling with changed information (reminder only)"
+    }
+  },
+  "by": "A. Rao (fictional)"
+}

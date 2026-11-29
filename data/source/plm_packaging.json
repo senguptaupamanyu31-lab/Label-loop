@@ -1,0 +1,53 @@
+[
+  {
+    "level": "PKG-POUCH",
+    "name": "Unit pouch",
+    "parent": "PKG-CARTON",
+    "quantity_in_parent": 10,
+    "sterile_barrier": true,
+    "meta": {
+      "source_system": "PLM",
+      "record_id": "PKG-POUCH",
+      "revision": "A",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "level": "PKG-CARTON",
+    "name": "Shelf carton",
+    "parent": "PKG-SHIPPER",
+    "quantity_in_parent": 5,
+    "sterile_barrier": false,
+    "meta": {
+      "source_system": "PLM",
+      "record_id": "PKG-CARTON",
+      "revision": "A",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "level": "PKG-SHIPPER",
+    "name": "Shipper",
+    "parent": null,
+    "quantity_in_parent": null,
+    "sterile_barrier": false,
+    "meta": {
+      "source_system": "PLM",
+      "record_id": "PKG-SHIPPER",
+      "revision": "A",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

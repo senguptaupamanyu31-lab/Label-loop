@@ -1,0 +1,50 @@
+[
+  {
+    "packaging_level": "PKG-POUCH",
+    "di": "00614141100019",
+    "issuing_agency": "GS1",
+    "sterile_flag": true,
+    "meta": {
+      "source_system": "UDI",
+      "record_id": "DI-00614141100019",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "packaging_level": "PKG-CARTON",
+    "di": "10614141100016",
+    "issuing_agency": "GS1",
+    "sterile_flag": true,
+    "meta": {
+      "source_system": "UDI",
+      "record_id": "DI-10614141100016",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "packaging_level": "PKG-SHIPPER",
+    "di": "20614141100013",
+    "issuing_agency": "GS1",
+    "sterile_flag": true,
+    "meta": {
+      "source_system": "UDI",
+      "record_id": "DI-20614141100013",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "max_age_days": {
+    "PLM": 1,
+    "ERP": 7,
+    "RIM": 30,
+    "eQMS": 1,
+    "Labeling": 1,
+    "Translation": 7,
+    "UDI": 7,
+    "RA": 30
+  },
+  "meta": {
+    "source_system": "RA",
+    "record_id": "FRESH-POLICY",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+  },
+  "reimport_clears_stale_block_only_if": [
+    "retrieved_at is newer than the stale record's retrieved_at",
+    "revision is newer than the stale record's revision",
+    "approval_state is approved",
+    "the record is in effect (effective dates valid, not superseded)",
+    "the re-imported record is itself within max_age_days"
+  ],
+  "_note": "Demo values; real limits are agreed with the manufacturer in P0."
+}

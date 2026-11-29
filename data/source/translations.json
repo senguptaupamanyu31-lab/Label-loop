@@ -1,0 +1,514 @@
+[
+  {
+    "content_block": "CB-STERIL-ethylene_oxide",
+    "language": "EN",
+    "text": "Sterilised using ethylene oxide.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-ethylene_oxide/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-ethylene_oxide",
+    "language": "DE",
+    "text": "Sterilisiert mit Ethylenoxid.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-ethylene_oxide/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-ethylene_oxide",
+    "language": "FR",
+    "text": "Stérilisé à l'oxyde d'éthylène.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-ethylene_oxide/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-gamma_irradiation",
+    "language": "EN",
+    "text": "Sterilised using gamma irradiation.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-gamma_irradiation/EN",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-gamma_irradiation",
+    "language": "DE",
+    "text": "Sterilisiert durch Gammabestrahlung.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-gamma_irradiation/DE",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-STERIL-gamma_irradiation",
+    "language": "FR",
+    "text": "Stérilisé par irradiation gamma.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-STERIL-gamma_irradiation/FR",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-ethylene_oxide",
+    "language": "EN",
+    "text": "This device is supplied sterile. Sterilised using ethylene oxide. Do not resterilise.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-ethylene_oxide/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-ethylene_oxide",
+    "language": "DE",
+    "text": "Dieses Produkt wird steril geliefert. Sterilisiert mit Ethylenoxid. Nicht resterilisieren.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-ethylene_oxide/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-ethylene_oxide",
+    "language": "FR",
+    "text": "Ce dispositif est fourni stérile. Stérilisé à l'oxyde d'éthylène. Ne pas restériliser.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-ethylene_oxide/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-gamma_irradiation",
+    "language": "EN",
+    "text": "This device is supplied sterile. Sterilised using gamma irradiation. Do not resterilise.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-gamma_irradiation/EN",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-gamma_irradiation",
+    "language": "DE",
+    "text": "Dieses Produkt wird steril geliefert. Sterilisiert durch Gammabestrahlung. Nicht resterilisieren.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-gamma_irradiation/DE",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STERIL-gamma_irradiation",
+    "language": "FR",
+    "text": "Ce dispositif est fourni stérile. Stérilisé par irradiation gamma. Ne pas restériliser.",
+    "version": "2",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STERIL-gamma_irradiation/FR",
+      "revision": "2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-RESIDUE",
+    "language": "EN",
+    "text": "Warning: the device may contain trace sterilant residues. Flush before use as described in section 5.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-RESIDUE/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-RESIDUE",
+    "language": "DE",
+    "text": "Warnung: Das Produkt kann Spuren von Sterilisationsmittelrückständen enthalten. Vor Gebrauch wie in Abschnitt 5 beschrieben spülen.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-RESIDUE/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-RESIDUE",
+    "language": "FR",
+    "text": "Avertissement : le dispositif peut contenir des traces de résidus de stérilisant. Rincer avant utilisation comme décrit à la section 5.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-RESIDUE/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-DESC",
+    "language": "EN",
+    "text": "The LL-100 Catheter Kit is a single-use polyurethane catheter kit. Not made with natural rubber latex.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-DESC/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-DESC",
+    "language": "DE",
+    "text": "Das LL-100 Katheter-Set ist ein Einweg-Katheterset aus Polyurethan. Nicht mit Naturkautschuklatex hergestellt.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-DESC/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-DESC",
+    "language": "FR",
+    "text": "Le kit de cathéter LL-100 est un kit de cathéter en polyuréthane à usage unique. Non fabriqué avec du latex de caoutchouc naturel.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-DESC/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-INDIC",
+    "language": "EN",
+    "text": "Indicated for short-term drainage as directed by a physician (synthetic text).",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-INDIC/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-INDIC",
+    "language": "DE",
+    "text": "Indiziert zur kurzzeitigen Drainage nach ärztlicher Anweisung (synthetischer Text).",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-INDIC/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-INDIC",
+    "language": "FR",
+    "text": "Indiqué pour un drainage de courte durée selon les instructions d'un médecin (texte synthétique).",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-INDIC/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SU",
+    "language": "EN",
+    "text": "For single use only. Do not reuse.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SU/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SU",
+    "language": "DE",
+    "text": "Nur zum Einmalgebrauch. Nicht wiederverwenden.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SU/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SU",
+    "language": "FR",
+    "text": "À usage unique. Ne pas réutiliser.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SU/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STORAGE",
+    "language": "EN",
+    "text": "Store between 5 °C and 30 °C. Keep dry.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STORAGE/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STORAGE",
+    "language": "DE",
+    "text": "Zwischen 5 °C und 30 °C lagern. Trocken aufbewahren.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STORAGE/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-STORAGE",
+    "language": "FR",
+    "text": "Conserver entre 5 °C et 30 °C. Conserver au sec.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-STORAGE/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SYMKEY",
+    "language": "EN",
+    "text": "Symbols used on the labels are explained in the symbol key table.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SYMKEY/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SYMKEY",
+    "language": "DE",
+    "text": "Die auf den Etiketten verwendeten Symbole werden in der Symboltabelle erläutert.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SYMKEY/DE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-IFU-SYMKEY",
+    "language": "FR",
+    "text": "Les symboles utilisés sur les étiquettes sont expliqués dans le tableau des symboles.",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-IFU-SYMKEY/FR",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-RX",
+    "language": "EN",
+    "text": "Rx only",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-RX/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "content_block": "CB-GLOSS-REF",
+    "language": "EN",
+    "text": "Symbols glossary: see the LL-100 symbols glossary supplied with the product (fictional).",
+    "version": "1",
+    "meta": {
+      "source_system": "Translation",
+      "record_id": "CB-GLOSS-REF/EN",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

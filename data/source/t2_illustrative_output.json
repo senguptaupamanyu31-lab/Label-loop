@@ -1,0 +1,18 @@
+{
+  "_label": "ILLUSTRATIVE OUTPUT - precomputed for the demo, not a live AI result",
+  "change_order": "CO-1042",
+  "attribute": "ATT-STMETHOD",
+  "suggestions": [
+    {
+      "rank": 1,
+      "element": "IFU-RESIDUE",
+      "item": "IFU-LL100",
+      "passage": "Warning: the device may contain trace sterilant residues. Flush before use as described in section 5.",
+      "reason": "The warning concerns residues of the sterilant, which depend on the sterilisation method (ethylene oxide).",
+      "proposed_link": {
+        "from": "ATT-STMETHOD",
+        "to_element": "IFU-RESIDUE"
+      }
+    }
+  ]
+}

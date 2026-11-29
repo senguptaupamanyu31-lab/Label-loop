@@ -1,0 +1,203 @@
+[
+  {
+    "template": "TPL-POUCH-EU",
+    "item": "LBL-POUCH-EU",
+    "revision": "3",
+    "slots": [
+      "PEU-NAME",
+      "PEU-REF",
+      "PEU-LOT",
+      "PEU-EXP",
+      "PEU-STSYM",
+      "PEU-STTXT",
+      "PEU-SU",
+      "PEU-MFR",
+      "PEU-AR",
+      "PEU-MD",
+      "PEU-UDI",
+      "PEU-TEMP"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-POUCH-EU",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-POUCH-US",
+    "item": "LBL-POUCH-US",
+    "revision": "3",
+    "slots": [
+      "PUS-NAME",
+      "PUS-REF",
+      "PUS-LOT",
+      "PUS-EXP",
+      "PUS-STSYM",
+      "PUS-SU",
+      "PUS-RX",
+      "PUS-MFR",
+      "PUS-UDI",
+      "PUS-GLREF",
+      "PUS-TEMP"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-POUCH-US",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-CARTON-EU",
+    "item": "LBL-CARTON-EU",
+    "revision": "3",
+    "slots": [
+      "CEU-NAME",
+      "CEU-REF",
+      "CEU-QTY",
+      "CEU-LOT",
+      "CEU-EXP",
+      "CEU-STSYM",
+      "CEU-SU",
+      "CEU-MFR",
+      "CEU-AR",
+      "CEU-MD",
+      "CEU-UDI",
+      "CEU-TEMP"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-CARTON-EU",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-CARTON-US",
+    "item": "LBL-CARTON-US",
+    "revision": "4",
+    "slots": [
+      "CUS-NAME",
+      "CUS-REF",
+      "CUS-QTY",
+      "CUS-LOT",
+      "CUS-EXP",
+      "CUS-STSYM",
+      "CUS-SU",
+      "CUS-RX",
+      "CUS-MFR",
+      "CUS-UDI",
+      "CUS-GLREF",
+      "CUS-TEMP"
+    ],
+    "overrides": {
+      "CUS-STSYM": {
+        "type": "literal_symbol",
+        "clause": "5.2.3",
+        "_note": "seeded defect S3: symbol hard-coded instead of bound to ATT-STMETHOD"
+      }
+    },
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-CARTON-US",
+      "revision": "4",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-SHIPPER",
+    "item": "LBL-SHIPPER",
+    "revision": "3",
+    "slots": [
+      "SHP-NAME",
+      "SHP-REF",
+      "SHP-QTY",
+      "SHP-LOT",
+      "SHP-UDI",
+      "SHP-TEMP",
+      "SHP-KEEPDRY"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-SHIPPER",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-IFU",
+    "item": "IFU-LL100",
+    "revision": "3",
+    "slots": [
+      "IFU-DESC",
+      "IFU-INDIC",
+      "IFU-STERIL",
+      "IFU-RESIDUE",
+      "IFU-SU",
+      "IFU-STORAGE",
+      "IFU-SYMKEY",
+      "IFU-RX"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-IFU",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "template": "TPL-GLOSSARY-US",
+    "item": "GLOSSARY-US",
+    "revision": "3",
+    "slots": [
+      "GL-STSYM",
+      "GL-SU",
+      "GL-REF",
+      "GL-LOT",
+      "GL-EXP",
+      "GL-MFR",
+      "GL-TEMP"
+    ],
+    "overrides": {},
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "TPL-GLOSSARY-US",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

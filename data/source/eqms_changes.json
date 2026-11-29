@@ -1,0 +1,23 @@
+[
+  {
+    "change_record": "CR-77",
+    "linked_change_order": "CO-1042",
+    "approval_status": "awaiting approval",
+    "approver_roles": {
+      "RA": "A. Rao (fictional)",
+      "QA": "M. Fernandes (fictional)"
+    },
+    "author": "P. Nair (fictional)",
+    "labeling_procedure": "SOP-LBL-004 (fictional)",
+    "meta": {
+      "source_system": "eQMS",
+      "record_id": "CR-77",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

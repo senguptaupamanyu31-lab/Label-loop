@@ -1,0 +1,171 @@
+[
+  {
+    "item": "LBL-POUCH-EU",
+    "name": "Pouch label, EU",
+    "type": "label",
+    "template": "TPL-POUCH-EU",
+    "template_markets": [
+      "EU"
+    ],
+    "packaging_level": "PKG-POUCH",
+    "languages": [
+      "EN",
+      "DE",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LBL-POUCH-EU",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-POUCH-US",
+    "name": "Pouch label, US",
+    "type": "label",
+    "template": "TPL-POUCH-US",
+    "template_markets": [
+      "US"
+    ],
+    "packaging_level": "PKG-POUCH",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LBL-POUCH-US",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-CARTON-EU",
+    "name": "Shelf carton label, EU",
+    "type": "label",
+    "template": "TPL-CARTON-EU",
+    "template_markets": [
+      "EU"
+    ],
+    "packaging_level": "PKG-CARTON",
+    "languages": [
+      "EN",
+      "DE",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LBL-CARTON-EU",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-CARTON-US",
+    "name": "Shelf carton label, US",
+    "type": "label",
+    "template": "TPL-CARTON-US",
+    "template_markets": [
+      "US"
+    ],
+    "packaging_level": "PKG-CARTON",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LBL-CARTON-US",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "LBL-SHIPPER",
+    "name": "Shipper label, global",
+    "type": "label",
+    "template": "TPL-SHIPPER",
+    "template_markets": [
+      "EU",
+      "US"
+    ],
+    "packaging_level": "PKG-SHIPPER",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "LBL-SHIPPER",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "IFU-LL100",
+    "name": "Instructions for use",
+    "type": "ifu",
+    "template": "TPL-IFU",
+    "template_markets": [
+      "EU",
+      "US"
+    ],
+    "packaging_level": "PKG-CARTON",
+    "languages": [
+      "EN",
+      "DE",
+      "FR"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "IFU-LL100",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "item": "GLOSSARY-US",
+    "name": "Symbols glossary, US",
+    "type": "glossary",
+    "template": "TPL-GLOSSARY-US",
+    "template_markets": [
+      "US"
+    ],
+    "packaging_level": "PKG-CARTON",
+    "languages": [
+      "EN"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "GLOSSARY-US",
+      "revision": "3",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "template": "TPL-CARTON-US",
+  "item": "LBL-CARTON-US",
+  "revision": "5",
+  "overrides": {},
+  "change_note": "CUS-STSYM bound to ATT-STMETHOD via the symbol map",
+  "meta": {
+    "source_system": "Labeling",
+    "record_id": "TPL-CARTON-US",
+    "revision": "5",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T11:30:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

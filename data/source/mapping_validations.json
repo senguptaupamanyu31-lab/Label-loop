@@ -1,0 +1,5208 @@
+[
+  {
+    "element": "PEU-NAME",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-NAME/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-NAME",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-NAME/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-NAME",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-NAME/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-NAME",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-NAME/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-EXP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-EXP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-EXP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-EXP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-EXP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-EXP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-EXP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-EXP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STSYM",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STSYM/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STSYM",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STSYM/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STSYM",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STSYM/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STSYM",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STSYM/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STTXT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STTXT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STTXT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STTXT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STTXT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STTXT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-STTXT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-STTXT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MFR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MFR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MFR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MFR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MFR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MFR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MFR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MFR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-AR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-AR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-AR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-AR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-AR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-AR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-AR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-AR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MD",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MD/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MD",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MD/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MD",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MD/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-MD",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-MD/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-UDI",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-UDI/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-UDI",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-UDI/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-UDI",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-UDI/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-UDI",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-UDI/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PEU-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PEU-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-NAME",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-NAME/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-NAME",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-NAME/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-NAME",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-NAME/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-NAME",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-NAME/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-EXP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-EXP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-EXP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-EXP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-EXP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-EXP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-EXP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-EXP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-STSYM",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-STSYM/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-STSYM",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-STSYM/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-STSYM",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-STSYM/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-STSYM",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-STSYM/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-RX",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-RX/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-RX",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-RX/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-RX",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-RX/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-RX",
+    "attribute": "ATT-RX",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-RX/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-MFR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-MFR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-MFR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-MFR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-MFR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-MFR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-MFR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-MFR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-UDI",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-UDI/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-UDI",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-UDI/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-UDI",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-UDI/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-UDI",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-UDI/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-GLREF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-GLREF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-GLREF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-GLREF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-GLREF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-GLREF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-GLREF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-GLREF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "PUS-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/PUS-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-NAME",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-NAME/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-NAME",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-NAME/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-NAME",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-NAME/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-NAME",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-NAME/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-QTY",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-QTY/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-QTY",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-QTY/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-QTY",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-QTY/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-QTY",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-QTY/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-EXP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-EXP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-EXP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-EXP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-EXP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-EXP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-EXP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-EXP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-STSYM",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-STSYM/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-STSYM",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-STSYM/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-STSYM",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-STSYM/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-STSYM",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-STSYM/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MFR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MFR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MFR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MFR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MFR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MFR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MFR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MFR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-AR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-AR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-AR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-AR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-AR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-AR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-AR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-AR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MD",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MD/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MD",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MD/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MD",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MD/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-MD",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-MD/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-UDI",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-UDI/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-UDI",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-UDI/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-UDI",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-UDI/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-UDI",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-UDI/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CEU-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CEU-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-NAME",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-NAME/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-NAME",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-NAME/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-NAME",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-NAME/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-NAME",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-NAME/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-QTY",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-QTY/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-QTY",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-QTY/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-QTY",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-QTY/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-QTY",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-QTY/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-EXP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-EXP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-EXP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-EXP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-EXP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-EXP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-EXP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-EXP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-STSYM",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-STSYM/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-STSYM",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-STSYM/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-STSYM",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-STSYM/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-STSYM",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-STSYM/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-RX",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-RX/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-RX",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-RX/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-RX",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-RX/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-RX",
+    "attribute": "ATT-RX",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-RX/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-MFR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-MFR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-MFR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-MFR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-MFR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-MFR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-MFR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-MFR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-UDI",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-UDI/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-UDI",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-UDI/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-UDI",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-UDI/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-UDI",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-UDI/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-GLREF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-GLREF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-GLREF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-GLREF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-GLREF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-GLREF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-GLREF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-GLREF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "CUS-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/CUS-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-NAME",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-NAME/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-NAME",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-NAME/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-NAME",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-NAME/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-NAME",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-NAME/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-QTY",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-QTY/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-QTY",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-QTY/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-QTY",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-QTY/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-QTY",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-QTY/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-UDI",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-UDI/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-UDI",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-UDI/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-UDI",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-UDI/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-UDI",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-UDI/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-KEEPDRY",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-KEEPDRY/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-KEEPDRY",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-KEEPDRY/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "SHP-KEEPDRY",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/SHP-KEEPDRY/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-DESC",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-DESC/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-DESC",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-DESC/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-DESC",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-DESC/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-DESC",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-DESC/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-INDIC",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-INDIC/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-INDIC",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-INDIC/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-INDIC",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-INDIC/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-INDIC",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-INDIC/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STERIL",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STERIL/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STERIL",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STERIL/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STERIL",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STERIL/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STERIL",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STERIL/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RESIDUE",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RESIDUE/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RESIDUE",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RESIDUE/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RESIDUE",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RESIDUE/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STORAGE",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STORAGE/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STORAGE",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STORAGE/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STORAGE",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STORAGE/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-STORAGE",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-STORAGE/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SYMKEY",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SYMKEY/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SYMKEY",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SYMKEY/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SYMKEY",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SYMKEY/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-SYMKEY",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-SYMKEY/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RX",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RX/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RX",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RX/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RX",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RX/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "IFU-RX",
+    "attribute": "ATT-RX",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/IFU-RX/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-STSYM",
+    "attribute": "ATT-STERILE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-STSYM/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-STSYM",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-STSYM/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-STSYM",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-STSYM/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-STSYM",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-STSYM/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-SU",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-SU/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-SU",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-SU/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-SU",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_linked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-SU/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-SU",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-SU/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-REF",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-REF/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-REF",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-REF/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-REF",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-REF/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-REF",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-REF/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-LOT",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-LOT/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-LOT",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-LOT/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-LOT",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-LOT/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-LOT",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-LOT/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-EXP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-EXP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-EXP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-EXP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-EXP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-EXP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-EXP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-EXP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-MFR",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-MFR/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-MFR",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-MFR/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-MFR",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-MFR/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-MFR",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-MFR/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-TEMP",
+    "attribute": "ATT-STERILE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-TEMP/ATT-STERILE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-TEMP",
+    "attribute": "ATT-STMETHOD",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-TEMP/ATT-STMETHOD",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-TEMP",
+    "attribute": "ATT-SINGLEUSE",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-TEMP/ATT-SINGLEUSE",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "element": "GL-TEMP",
+    "attribute": "ATT-RX",
+    "status": "validated_unlinked",
+    "reviewed_by": [
+      "S. Iyer (fictional)",
+      "A. Rao (fictional)"
+    ],
+    "meta": {
+      "source_system": "Labeling",
+      "record_id": "VAL/GL-TEMP/ATT-RX",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

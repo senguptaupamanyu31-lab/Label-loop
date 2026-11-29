@@ -1,0 +1,257 @@
+[
+  {
+    "item": "LL-100",
+    "attributes": [
+      {
+        "attribute": "ATT-NAME",
+        "name": "Device name",
+        "value": "LL-100 Catheter Kit",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-NAME",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-REF",
+        "name": "Catalogue number",
+        "value": "LL-100",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-REF",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-STERILE",
+        "name": "Sterile",
+        "value": "yes",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-STERILE",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-SINGLEUSE",
+        "name": "Single use",
+        "value": "yes",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-SINGLEUSE",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-RX",
+        "name": "Prescription use (US)",
+        "value": "yes",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-RX",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-MATERIALS",
+        "name": "Materials",
+        "value": "Polyurethane; not made with natural rubber latex",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-MATERIALS",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-SHELFLIFE",
+        "name": "Shelf life (months)",
+        "value": "36",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-SHELFLIFE",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-STORAGE",
+        "name": "Storage temperature",
+        "value": "Store between 5 °C and 30 °C",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-STORAGE",
+          "revision": "C",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-INDICATIONS",
+        "name": "Indications (approved clinical text)",
+        "value": "CB-IFU-INDIC",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-INDICATIONS",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-MD",
+        "name": "Medical device indicator (EU)",
+        "value": "yes",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-MD",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-MFR",
+        "name": "Manufacturer identity",
+        "value": "LL Demo Medical Inc., 1 Example Way, Springfield, USA (fictional)",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-MFR",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-AR",
+        "name": "EU authorised representative",
+        "value": "EU-AR Demo GmbH, Beispielstraße 1, Berlin, DE (fictional)",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-AR",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-QTY-CARTON",
+        "name": "Units per shelf carton",
+        "value": "10",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-QTY-CARTON",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-QTY-SHIP",
+        "name": "Cartons per shipper",
+        "value": "5",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-QTY-SHIP",
+          "revision": "A",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      },
+      {
+        "attribute": "ATT-STMETHOD",
+        "name": "Sterilisation method",
+        "value": "ethylene_oxide",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-STMETHOD",
+          "revision": "B",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-11-30",
+          "superseded": true
+        }
+      },
+      {
+        "attribute": "ATT-STMETHOD",
+        "name": "Sterilisation method",
+        "value": "gamma_irradiation",
+        "meta": {
+          "source_system": "PLM",
+          "record_id": "LL-100/ATT-STMETHOD",
+          "revision": "C",
+          "approval_state": "approved",
+          "retrieved_at": "2026-12-01T09:00:00Z",
+          "effective_from": "2026-12-01",
+          "effective_to": null,
+          "superseded": false
+        }
+      }
+    ],
+    "meta": {
+      "source_system": "PLM",
+      "record_id": "LL-100",
+      "revision": "C",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]

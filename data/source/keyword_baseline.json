@@ -1,0 +1,25 @@
+{
+  "ATT-STMETHOD": [
+    "ethylene oxide",
+    "EtO",
+    "EO sterilis",
+    "sterilised using",
+    "sterilized using",
+    "irradiation",
+    "gamma",
+    "Ethylenoxid",
+    "Gammabestrahlung",
+    "oxyde d'éthylène",
+    "irradiation gamma"
+  ],
+  "meta": {
+    "source_system": "RA",
+    "record_id": "KW-BASELINE",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

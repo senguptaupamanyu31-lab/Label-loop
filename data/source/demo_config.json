@@ -1,0 +1,43 @@
+{
+  "_note": "SYNTHETIC DEMO DATA. Fictional company, device and people.",
+  "demo_clock": "2026-12-01T10:00:00Z",
+  "company": {
+    "name": "LL Demo Medical Inc. (fictional)",
+    "country": "US"
+  },
+  "device": {
+    "model": "LL-100",
+    "name": "LL-100 Catheter Kit (fictional)"
+  },
+  "markets": [
+    "EU",
+    "US"
+  ],
+  "people": {
+    "labeling_lead": "S. Iyer (fictional)",
+    "labeling_specialist": "P. Nair (fictional)",
+    "ra_approver": "A. Rao (fictional)",
+    "qa_approver": "M. Fernandes (fictional)",
+    "data_steward": "D. Kapoor (fictional)",
+    "data_owner_dependencies": "D. Kapoor (fictional)"
+  },
+  "high_risk_attributes": {
+    "attributes": [
+      "ATT-STERILE",
+      "ATT-STMETHOD",
+      "ATT-SINGLEUSE",
+      "ATT-RX"
+    ],
+    "meta": {
+      "source_system": "RA",
+      "record_id": "RA-HRA-01",
+      "revision": "1",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    },
+    "designated_by": "A. Rao (fictional)"
+  }
+}

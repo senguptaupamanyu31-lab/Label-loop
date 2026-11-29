@@ -1,0 +1,38 @@
+[
+  {
+    "market": "EU",
+    "device": "LL-100",
+    "status": "registered (CE, synthetic)",
+    "change_status": {
+      "CO-1042": "pending RA assessment"
+    },
+    "meta": {
+      "source_system": "RIM",
+      "record_id": "RIM-EU-LL100",
+      "revision": "R2",
+      "approval_state": "approved",
+      "retrieved_at": "2026-10-15T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  },
+  {
+    "market": "US",
+    "device": "LL-100",
+    "status": "cleared (synthetic 510(k) K000000, fictional)",
+    "change_status": {
+      "CO-1042": "pending RA assessment"
+    },
+    "meta": {
+      "source_system": "RIM",
+      "record_id": "RIM-US-LL100",
+      "revision": "R5",
+      "approval_state": "approved",
+      "retrieved_at": "2026-12-01T09:00:00Z",
+      "effective_from": "2026-01-01",
+      "effective_to": null,
+      "superseded": false
+    }
+  }
+]
