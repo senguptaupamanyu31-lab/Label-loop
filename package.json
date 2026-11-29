@@ -1,0 +1,11 @@
+{
+  "name": "labelloop",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_engine.js && D5_SIGNED_OFF=team node tests/acceptance.js",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "preview": "npm --prefix app run preview",
+    "e2e": "node tests/e2e.cjs"
+  }
+}
