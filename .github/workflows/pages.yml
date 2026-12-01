@@ -27,6 +27,8 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Artwork unit tests (need app dependencies)
+        run: node tests/test_artwork.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/dist
