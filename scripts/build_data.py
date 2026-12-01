@@ -403,6 +403,39 @@ dump("keyword_baseline.json", {
     "meta": meta("RA", "KW-BASELINE", "1"),
 })
 
+# ---------------------------------------------------------------- approved termbase (Translation; used by R-GL-03)
+dump("termbase.json", {
+    "_note": "Synthetic approved termbase: safety and warning terms that must appear consistently in every language version of a text block.",
+    "languages": ["EN", "DE", "FR"],
+    "terms": [
+        {"id": "T-WARN", "EN": "Warning", "DE": "Warnung", "FR": "Avertissement"},
+        {"id": "T-SINGLEUSE", "EN": "single use", "DE": "Einmalgebrauch", "FR": "usage unique"},
+        {"id": "T-NOREUSE", "EN": "Do not reuse", "DE": "Nicht wiederverwenden", "FR": "Ne pas réutiliser"},
+        {"id": "T-NORESTER", "EN": "Do not resterilise", "DE": "Nicht resterilisieren", "FR": "Ne pas restériliser"},
+        {"id": "T-STERILE", "EN": "sterile", "DE": "steril", "FR": "stérile"},
+        {"id": "T-EO", "EN": "ethylene oxide", "DE": "Ethylenoxid", "FR": "oxyde d'éthylène"},
+        {"id": "T-GAMMA", "EN": "gamma irradiation", "DE": "Gammabestrahlung", "FR": "irradiation gamma"},
+        {"id": "T-KEEPDRY", "EN": "Keep dry", "DE": "Trocken aufbewahren", "FR": "Conserver au sec"},
+        {"id": "T-LATEX", "EN": "natural rubber latex", "DE": "Naturkautschuklatex", "FR": "latex de caoutchouc naturel"},
+        {"id": "T-RESIDUE", "EN": "residues", "DE": "Rückständen", "FR": "résidus"},
+    ],
+    "meta": meta("Translation", "TERMBASE-LL", "1"),
+})
+
+# ---------------------------------------------------------------- approved change vocabulary (rules-based typed-request parser)
+dump("change_vocabulary.json", {
+    "_note": "Synthetic, RA/labeling-approved vocabulary for turning a typed change request into a PROPOSED structured change. A human always confirms.",
+    "products": [{"item": "LL-100", "terms": ["ll-100", "ll100", "ll 100", "catheter kit"]}],
+    "attributes": [
+        {"attribute": "ATT-STMETHOD", "terms": ["sterilisation method", "sterilization method", "sterilisation", "sterilization", "sterilise", "sterilize", "sterilised", "sterilized", "steriliser", "sterilizer"],
+         "values": {"ethylene_oxide": ["ethylene oxide", "ethylene-oxide", "eto", "eo"], "gamma_irradiation": ["gamma irradiation", "gamma radiation", "gamma"]}},
+        {"attribute": "ATT-STORAGE", "terms": ["storage temperature", "storage condition", "storage"], "values": {}},
+    ],
+    "from_cues": ["from", "replace", "replacing", "instead of", "currently", "was"],
+    "to_cues": ["to", "with", "into", "->", "→", "now", "becomes"],
+    "meta": meta("RA", "CHANGE-VOCAB", "1"),
+})
+
 # ---------------------------------------------------------------- T2 illustrative output (S2) -- NOT a live model result
 dump("t2_illustrative_output.json", {
     "_label": "ILLUSTRATIVE OUTPUT - precomputed for the demo, not a live AI result",

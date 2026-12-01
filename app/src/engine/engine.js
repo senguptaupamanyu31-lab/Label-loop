@@ -74,7 +74,7 @@
   // Collections that hold records with Day 8 metadata (list files).
   const LIST_COLLECTIONS = ["plm_change_orders", "plm_packaging", "erp_skus", "rim_registrations", "eqms_changes",
     "labeling_items", "templates", "content_inventories", "content_elements", "content_blocks", "translations",
-    "udi_master", "dependency_links", "mapping_validations"];
+    "udi_master", "dependency_links", "mapping_validations", "template_layouts"];
 
   // ------------------------------------------------------------------ state
   function createState(bundle) {
@@ -162,8 +162,9 @@
       if (list.length > 1) v.attributeProblems.push(`${k}: ${list.length} current revisions`);
       else v.attributes[k] = list[0];
     }
-    for (const single of ["symbol_map", "requirement_library", "freshness_policy", "keyword_baseline"]) {
+    for (const single of ["symbol_map", "requirement_library", "freshness_policy", "keyword_baseline", "termbase", "change_vocabulary"]) {
       const obj = state.src[single];
+      if (!obj && (single === "termbase" || single === "change_vocabulary")) { v[single] = null; continue; } // optional collections
       const m = obj && obj.meta;
       if (single === "requirement_library") {
         v.rules = []; v.udiRules = obj ? obj.udi_trigger_rules : [];
@@ -200,6 +201,78 @@
     if (!co) throw new Error("No current change order could be loaded");
     const at = record(state, user, "labeling_lead", "Change intake confirmed", `${co.id}: ${co.attribute_changes.map((c) => `${c.attribute} ${c.from_value} → ${c.to_value}`).join("; ")}`);
     state.intake = { change_order: co.id, by: user, at };
+  }
+
+  // ---- typed change request (Round 1 stage 1): rules-based parse over the approved change vocabulary.
+  // Produces a PROPOSED structured change only; a released PLM change order must match and the labeling lead confirms.
+  function findTerm(lower, term) {
+    const esc = term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`, "giu");
+    const out = []; let m; while ((m = re.exec(lower))) out.push({ index: m.index, end: m.index + m[0].length, term }); return out;
+  }
+  function parseChangeRequest(state, text) {
+    const v = loadView(state);
+    const voc = v.change_vocabulary;
+    const res = { text: String(text || ""), parser: "rules-based parser over the approved change vocabulary (prototype)", product: null, changes: [], recognised: [], matched_change_order: null, problems: [], status: "incomplete" };
+    if (!voc) { res.problems.push("Approved change vocabulary not available (fail closed)"); return res; }
+    const lower = res.text.toLowerCase();
+    if (!lower.trim()) { res.problems.push("Type a change request first"); return res; }
+    for (const p of voc.products) for (const t of p.terms) if (findTerm(lower, t).length && !res.product) { res.product = p.item; res.recognised.push({ term: t, means: `product ${p.item}` }); }
+    // value mentions, longest term first, no overlaps
+    const all = [];
+    for (const a of voc.attributes) for (const [val, terms] of Object.entries(a.values || {})) for (const t of terms) for (const o of findTerm(lower, t)) all.push(Object.assign(o, { attribute: a.attribute, value: val }));
+    all.sort((x, y) => (y.end - y.index) - (x.end - x.index));
+    const mentions = [];
+    for (const m of all) if (!mentions.some((k) => m.index < k.end && k.index < m.end)) mentions.push(m);
+    mentions.sort((x, y) => x.index - y.index);
+    const named = voc.attributes.filter((a) => a.terms.some((t) => findTerm(lower, t).length));
+    for (const a of named) res.recognised.push({ term: a.terms.find((t) => findTerm(lower, t).length), means: `attribute ${a.attribute}` });
+    const cueAt = (start, end) => {
+      const seg = lower.slice(start, end); let best = null;
+      for (const c of voc.from_cues) for (const o of findTerm(seg, c)) if (!best || o.index > best.index) best = { index: o.index, role: "from" };
+      for (const c of voc.to_cues) { const hits = /[\p{L}]/u.test(c) ? findTerm(seg, c) : (seg.lastIndexOf(c) >= 0 ? [{ index: seg.lastIndexOf(c) }] : []); for (const o of hits) if (!best || o.index > best.index) best = { index: o.index, role: "to" }; }
+      return best && best.role;
+    };
+    const attrs = Array.from(new Set([...named.map((a) => a.attribute), ...mentions.map((m) => m.attribute)]));
+    for (const attr of attrs) {
+      const ms = mentions.filter((m) => m.attribute === attr);
+      const ch = { attribute: attr, from_value: null, to_value: null, inferred_attribute: !named.some((a) => a.attribute === attr) };
+      let prevEnd = 0;
+      for (const m of ms) {
+        res.recognised.push({ term: m.term, means: `${attr} = ${m.value}` });
+        const role = cueAt(prevEnd, m.index); prevEnd = m.end;
+        if (role === "from" && !ch.from_value) ch.from_value = m.value;
+        else if (role === "to" && !ch.to_value) ch.to_value = m.value;
+        else if (!ch.from_value && ms.length > 1 && m === ms[0]) ch.from_value = m.value;
+        else if (!ch.to_value) ch.to_value = m.value;
+      }
+      if (ch.from_value && ch.from_value === ch.to_value) ch.to_value = null;
+      if (!ch.to_value) res.problems.push(`${attr}: new value not recognised in the request`);
+      res.changes.push(ch);
+    }
+    if (!res.product) res.problems.push("Product not recognised");
+    if (!res.changes.length) res.problems.push("No recognised attribute change");
+    const complete = res.changes.filter((c) => c.to_value);
+    if (res.product && complete.length) {
+      const co = v.plm_change_orders.find((c) => c.status === "released" && c.affected_item === res.product &&
+        complete.every((ch) => c.attribute_changes.some((a) => a.attribute === ch.attribute && a.to_value === ch.to_value && (!ch.from_value || a.from_value === ch.from_value))));
+      if (co) res.matched_change_order = { id: co.id, title: co.title, attribute_changes: co.attribute_changes, revision: co.meta.revision };
+      else res.problems.push("No released PLM change order matches this request. LabelLoop cannot start from a typed request alone");
+    }
+    // Fail closed: any unresolved part of the request needs clarification before it can be confirmed.
+    res.status = res.matched_change_order && !res.problems.length ? "match" : res.matched_change_order ? "needs_clarification" : "no_match";
+    return res;
+  }
+  function confirmTypedIntake(state, user, text) {
+    requireRole(state, user, "labeling_lead");
+    const p = parseChangeRequest(state, text); // re-parsed here: the UI's proposal is never trusted
+    if (p.status !== "match") throw new Error(`Cannot confirm: ${p.problems.join("; ") || "no matching released change order"}`);
+    const { co } = changeOrder(state);
+    if (!co || co.id !== p.matched_change_order.id) throw new Error(`Typed request matches ${p.matched_change_order.id}, which is not the change order loaded for analysis`);
+    record(state, user, "labeling_lead", "Typed change request confirmed", `"${p.text}" → ${co.id}: ${p.changes.map((c) => `${c.attribute} ${c.from_value || "(current)"} → ${c.to_value}`).join("; ")} (${p.parser})`);
+    confirmIntake(state, user);
+    state.intake.request = { text: p.text, changes: p.changes, parser: p.parser };
+    return state.intake;
   }
 
   function changedAttributes(state, v) {
@@ -295,7 +368,7 @@
     for (const c of LIST_COLLECTIONS) for (const r of v[c]) add(r, r.market);
     for (const a of Object.values(v.attributes)) add(a);
     for (const r of v.rules) add(r);
-    for (const s of ["symbol_map", "freshness_policy", "keyword_baseline"]) add(v[s]);
+    for (const s of ["symbol_map", "freshness_policy", "keyword_baseline", "termbase", "change_vocabulary"]) add(v[s]);
     const out = recs.map(({ meta, market }) => {
       const age = daysBetween(meta.retrieved_at, state.clock);
       const limit = policy ? policy[meta.source_system] : undefined;
@@ -348,6 +421,7 @@
     const used = {};
     const use = (m) => { if (m) used[m.record_id] = m.revision; };
     use(item && item.meta); use(tpl && tpl.meta);
+    if (tpl) { const cl = currentLayout(v, tpl.template).layout; use(cl && cl.meta); } // artwork layout is a checked input (S9)
     const attrVal = (a) => {
       if (opts.attrOverride && a in opts.attrOverride) return opts.attrOverride[a];
       const r = v.attributes[a]; use(r && r.meta); return r ? r.value : undefined;
@@ -435,10 +509,171 @@
       if (!has) return { applies: false, reason: `No ${at.element_binding} element on this item` };
     }
     if (at.element_field && !rendered.elements.some((e) => e.field === at.element_field)) return { applies: false, reason: `No ${at.element_field} element on this item` };
+    if (at.min_languages && (item.languages || []).length < at.min_languages) return { applies: false, reason: `Single-language item (${(item.languages || []).join(", ")}): no translations to compare` };
+    if (at.min_languages && !rendered.elements.some((e) => e.texts && Object.keys(e.texts).length >= at.min_languages)) return { applies: false, reason: "No multilingual text block on this item: nothing to compare" };
     return { applies: true };
   }
 
+  // ---- translation consistency helpers (R-GL-03): numbers with units, and approved termbase terms
+  const UNIT_RE = /(\d+(?:[.,]\d+)?)\s*(°\s?C|°\s?F|%|mm|cm|ml|mL|kg)?/g;
+  function numberTokens(text) {
+    const out = [];
+    for (const m of String(text).matchAll(UNIT_RE)) out.push(m[1].replace(",", ".") + (m[2] ? " " + m[2].replace(/\s/g, "").replace("mL", "ml") : ""));
+    return out.sort();
+  }
+  // German forms compounds ("Sterilisationsmittel" + "rückständen"), so a DE term may end a longer word;
+  // every other language needs a whole-word match.
+  function hasTerm(text, term, lang) {
+    const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const left = lang === "DE" ? "" : "(?<![\\p{L}])";
+    return new RegExp(`${left}${esc}(?![\\p{L}])`, "iu").test(String(text));
+  }
+  function translationProblems(v, element, texts, langs) {
+    const problems = [];
+    const present = langs.filter((L) => texts[L]);
+    if (present.length < 2 || !texts.EN) return problems;
+    const base = numberTokens(texts.EN).join(", ");
+    for (const L of present) if (L !== "EN") { const t = numberTokens(texts[L]).join(", "); if (t !== base) problems.push(`${element}/${L}: numbers/units [${t || "none"}] differ from EN [${base || "none"}]`); }
+    for (const term of (v.termbase ? v.termbase.terms : [])) {
+      if (!term.EN || !hasTerm(texts.EN, term.EN, "EN")) continue;
+      for (const L of present) if (L !== "EN" && term[L] && !hasTerm(texts[L], term[L], L)) problems.push(`${element}/${L}: '${term.EN}' (${term.id}) should read '${term[L]}'`);
+    }
+    return problems;
+  }
+
+  // ------------------------------------------------------------------ artwork layout (S9, R-GL-04)
+  // Deterministic text fitting on the rendered label. Glyph advance widths are Inter Regular's (the font the
+  // app draws proofs with, kerning off), so "does this text fit its box" is decided here, not by a browser.
+  const INTER_CHARS = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~äöüÄÖÜßéèêàâçÉÈÀôîïëùû°±µ–—’“”…×·";
+  const INTER_ADV = [576,589,954,1297,1314,2011,1319,614,747,747,1026,1355,590,942,590,738,1292,833,1249,1265,1323,1215,1270,1159,1267,1270,590,618,1355,1355,1355,1047,1978,1413,1340,1496,1478,1231,1209,1528,1522,550,1169,1376,1158,1850,1543,1566,1308,1566,1318,1314,1322,1524,1413,2018,1397,1390,1288,747,738,747,965,934,661,1150,1254,1170,1254,1194,758,1256,1211,496,496,1124,496,1794,1210,1228,1254,1254,771,1081,670,1211,1151,1676,1118,1151,1131,873,681,873,1355,1150,1228,1211,1413,1566,1524,1262,1194,1194,1194,1150,1150,1170,1231,1231,1413,1228,496,496,1194,1211,1211,933,1355,1200,1024,2048,534,902,902,1770,1355,590]; // advance widths, units per em 2048
+  const PT_MM = 25.4 / 72;
+  const ADV = {}; for (let i = 0; i < INTER_CHARS.length; i++) ADV[INTER_CHARS[i]] = INTER_ADV[i];
+  const UNKNOWN_ADV = 1413; // width of "A": unknown glyphs are measured wide rather than narrow
+  function textWidthMm(text, pt) { let u = 0; for (const ch of String(text)) u += ADV[ch] !== undefined ? ADV[ch] : UNKNOWN_ADV; return (u / 2048) * pt * PT_MM; }
+  function wrapText(paragraphs, widthMm, pt) {
+    const lines = []; let brokeWord = false;
+    for (const para of paragraphs) {
+      let line = "";
+      for (const word of String(para).split(/\s+/).filter(Boolean)) {
+        const cand = line ? line + " " + word : word;
+        if (textWidthMm(cand, pt) <= widthMm) { line = cand; continue; }
+        if (line) lines.push(line);
+        if (textWidthMm(word, pt) <= widthMm) { line = word; continue; }
+        brokeWord = true; let chunk = ""; // a single word wider than the box: break it (flagged)
+        for (const ch of word) { if (textWidthMm(chunk + ch, pt) > widthMm && chunk) { lines.push(chunk); chunk = ch; } else chunk += ch; }
+        line = chunk;
+      }
+      lines.push(line);
+    }
+    return { lines, brokeWord };
+  }
+  // ECC 200 square symbol size for a GS1 element string (ASCII encodation: digit pairs = 1 codeword, FNC1 = 1).
+  const DM_SIZES = [[10, 3], [12, 5], [14, 8], [16, 12], [18, 18], [20, 22], [22, 30], [24, 36], [26, 44], [32, 62], [36, 86], [40, 114], [44, 144]];
+  function dataMatrixModules(hri) {
+    const m = String(hri || "").match(/\((\d{2,4})\)([^(]*)/g) || [];
+    let cw = 1; // leading FNC1
+    m.forEach((seg, i) => {
+      const [, ai, val] = seg.match(/\((\d{2,4})\)(.*)/);
+      const s = ai + val; let j = 0;
+      while (j < s.length) { if (/\d/.test(s[j]) && /\d/.test(s[j + 1] || "")) { cw++; j += 2; } else { cw += /[\x00-\x7f]/.test(s[j]) ? 1 : 2; j++; } }
+      const fixed = ["01", "17", "11", "13", "15"].includes(ai);
+      if (!fixed && i < m.length - 1) cw++; // FNC1 separator after a variable-length AI
+    });
+    const hit = DM_SIZES.find(([, cap]) => cap >= cw);
+    return { codewords: cw, modules: hit ? hit[0] : null };
+  }
+  function currentLayout(v, template) {
+    const list = (v.template_layouts || []).filter((l) => l.template === template);
+    return list.length === 1 ? { layout: list[0] } : { layout: null, problem: list.length ? `${list.length} current layout records for ${template}` : `No approved layout for ${template}` };
+  }
+  // What prints in an element's box.
+  function printable(v, e) {
+    if (e.error) return { kind: "text", paras: [] };
+    if (e.binding === "udi") return { kind: "barcode", paras: e.hri ? [e.hri] : [], data: e.hri };
+    if (e.binding === "symbol_attr" || e.hardcoded) {
+      const sm = v.symbol_map; const s = sm && Object.values(sm.sterility_by_method).find((x) => x.clause === e.symbol_clause);
+      return { kind: "symbol", paras: [s ? s.short : `[${e.symbol_clause || "?"}]`], clause: e.symbol_clause };
+    }
+    if (e.texts && Object.keys(e.texts).length) { const ls = Object.keys(e.texts); return { kind: "text", paras: ls.map((L) => (ls.length > 1 ? `${L}: ` : "") + e.texts[L]) }; }
+    if (e.entries) return { kind: "text", paras: e.entries.map((x) => `${x.clause} ${x.title}`) };
+    return { kind: "text", paras: [e.text] };
+  }
+  function boxesOverlap(a, b) { const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); return ix > 0.05 && iy > 0.05; }
+
+  // Lay out a rendered proof on its template layout. opts.layout forces a specific layout record.
+  function layoutProof(v, rendered, opts) {
+    opts = opts || {};
+    const found = opts.layout ? { layout: opts.layout } : currentLayout(v, rendered.template);
+    const lay = found.layout;
+    const issues = [];
+    if (!lay) return { layout: null, issues: [{ element: null, type: "no_layout", text: `${found.problem} (fail closed)` }], elements: [] };
+    const pad = lay.padding_mm, lh = lay.line_height;
+    const els = [];
+    for (const e of rendered.elements) {
+      const box = lay.boxes[e.element];
+      const pr = printable(v, e);
+      if (!box) { issues.push({ element: e.element, type: "no_box", text: `${e.element} is rendered but has no position in layout ${lay.layout} rev ${lay.meta.revision} (fail closed)` }); continue; }
+      const out = { element: e.element, kind: pr.kind, box, font_pt: box.font_pt, paras: pr.paras, lines: [], fits: true };
+      const lineMm = box.font_pt * lh * PT_MM;
+      if (box.font_pt < lay.min_font_pt) issues.push({ element: e.element, type: "font", text: `${e.element}: ${box.font_pt} pt is below the layout minimum ${lay.min_font_pt} pt` });
+      if (box.x < 0 || box.y < 0 || box.x + box.w > lay.label.w_mm + 0.01 || box.y + box.h > lay.label.h_mm + 0.01) issues.push({ element: e.element, type: "bounds", text: `${e.element}: box extends beyond the ${lay.label.w_mm} × ${lay.label.h_mm} mm label` });
+      let textX = box.x + pad, textW = box.w - 2 * pad;
+      if (pr.kind === "barcode") {
+        const dm = dataMatrixModules(pr.data);
+        const side = Math.min(box.h - 2 * pad, box.w * 0.4);
+        out.barcode = { x: box.x + pad, y: box.y + pad, side, modules: dm.modules, codewords: dm.codewords, module_mm: dm.modules ? side / dm.modules : 0 };
+        if (!dm.modules) issues.push({ element: e.element, type: "barcode", text: `${e.element}: data too long for a DataMatrix symbol` });
+        else if (out.barcode.module_mm + 1e-9 < lay.barcode.min_module_mm) issues.push({ element: e.element, type: "barcode", text: `${e.element}: DataMatrix module ${out.barcode.module_mm.toFixed(3)} mm is below the minimum ${lay.barcode.min_module_mm} mm (${dm.modules}×${dm.modules} modules in ${side.toFixed(1)} mm)` });
+        textX = box.x + pad + side + 1; textW = box.w - (side + 1) - 2 * pad;
+        out.paras = (pr.data || "").match(/\(\d+\)[^(]*/g) || []; // human-readable text, one AI per line
+      }
+      const wr = wrapText(out.paras, textW, box.font_pt);
+      const capacity = Math.max(0, Math.floor((box.h - 2 * pad) / lineMm + 1e-6));
+      out.lines = wr.lines.map((t, i) => ({ text: t, x: textX, y: box.y + pad + (i + 0.8) * lineMm, visible: i < capacity }));
+      out.need_h_mm = +(wr.lines.length * lineMm + 2 * pad).toFixed(2); out.capacity = capacity;
+      if (pr.kind === "symbol") { out.fits = wr.lines.length === 1 && textWidthMm(pr.paras[0], box.font_pt) <= textW; if (!out.fits) issues.push({ element: e.element, type: "overflow", text: `${e.element}: symbol label “${pr.paras[0]}” does not fit its ${box.w} mm box` }); }
+      else if (wr.lines.length > capacity) {
+        out.fits = false;
+        const hidden = wr.lines.slice(capacity).join(" ");
+        issues.push({ element: e.element, type: "overflow", text: `${e.element}: text needs ${wr.lines.length} lines (${out.need_h_mm} mm), box holds ${capacity} (${box.h} mm); would not print: “${hidden.length > 60 ? hidden.slice(0, 57) + "…" : hidden}”` });
+      }
+      if (wr.brokeWord) issues.push({ element: e.element, type: "overflow", text: `${e.element}: a word is wider than the ${box.w} mm box and had to be broken` });
+      els.push(out);
+    }
+    for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) if (boxesOverlap(els[i].box, els[j].box)) issues.push({ element: els[i].element, type: "overlap", text: `${els[i].element} and ${els[j].element} overlap` });
+    return { layout: { layout: lay.layout, revision: lay.meta.revision, label: lay.label, change_note: lay.change_note || null }, elements: els, issues };
+  }
+
+  // Rendered proof + artwork layout for one item × market. opts as render(); opts.layoutRevision picks a stored revision.
+  function artwork(state, itemId, market, opts) {
+    opts = opts || {};
+    const v = opts.view || loadView(state);
+    const r = render(state, itemId, market, Object.assign({}, opts, { view: v }));
+    let layout = null;
+    if (opts.layoutRevision) {
+      layout = (state.src.template_layouts || []).find((l) => l.template === r.template && l.meta.revision === opts.layoutRevision) || null;
+      if (!layout) return Object.assign(r, { art: { layout: null, elements: [], issues: [{ type: "no_layout", text: `Layout revision ${opts.layoutRevision} not found` }] } });
+    }
+    return Object.assign(r, { art: layoutProof(v, r, { layout }) });
+  }
+
+  function applyLayoutRevision(state, user, fx) {
+    const old = (state.src.template_layouts || []).find((l) => l.layout === fx.layout && !l.meta.superseded);
+    if (!old) throw new Error(`No current layout ${fx.layout}`);
+    if (!revNewer(fx.meta.revision, old.meta.revision)) throw new Error("Layout revision is not newer");
+    old.meta.superseded = true;
+    state.src.template_layouts.push(clone(fx));
+    record(state, user, "labeling_specialist", "Label layout revised", `${fx.layout} rev ${old.meta.revision} → ${fx.meta.revision}: ${fx.change_note}`, fx.meta.retrieved_at);
+  }
+
   const CHECKS = {
+    "CHK-TRANS-CONSIST"(v, item, r) {
+      if (!v.termbase) return { pass: false, detail: "Approved termbase not available (fail closed)" };
+      const blocks = r.elements.filter((e) => e.texts && Object.keys(e.texts).length > 1);
+      const problems = blocks.flatMap((e) => translationProblems(v, e.element, e.texts, item.languages));
+      return { pass: !problems.length, elements: blocks.map((e) => e.element), found: `${blocks.length} multilingual block(s)`,
+        detail: problems.length ? problems.join("; ") : `${blocks.length} multilingual block(s): numbers, units and ${v.termbase.terms.length}-term termbase consistent across ${item.languages.join("/")}` };
+    },
     "CHK-STSYM"(v, item, r) {
       const method = v.attributes["ATT-STMETHOD"] && v.attributes["ATT-STMETHOD"].value;
       const exp = v.symbol_map.sterility_by_method[method];
@@ -490,6 +725,16 @@
       const gt = els.map((e) => (e.hri || "").slice(4, 18));
       return { pass: !problems.length, elements: els.map((e) => e.element), found: gt.join(", "), detail: problems.length ? problems.join("; ") : `GTIN ${gt.join(", ")}: valid check digit, matches DI` };
     },
+  };
+
+  CHECKS["CHK-ART-LAYOUT"] = function (v, item, r) {
+    const a = layoutProof(v, r);
+    const els = a.elements.map((e) => e.element);
+    if (!a.layout) return { pass: false, elements: [], detail: a.issues.map((i) => i.text).join("; ") };
+    const bc = a.elements.filter((e) => e.barcode);
+    return { pass: !a.issues.length, elements: a.issues.length ? uniq(a.issues.map((i) => i.element).filter(Boolean)) : els,
+      expected: `fits ${a.layout.layout} rev ${a.layout.revision}`, found: a.issues.length ? `${a.issues.length} layout issue(s)` : "all fit",
+      detail: a.issues.length ? a.issues.map((i) => i.text).join("; ") : `${els.length} elements fit ${a.layout.layout} rev ${a.layout.revision} (${a.layout.label.w_mm} × ${a.layout.label.h_mm} mm): no overflow or overlap${bc.length ? `; DataMatrix ${bc.map((b) => `${b.barcode.modules}×${b.barcode.modules}, module ${b.barcode.module_mm.toFixed(2)} mm`).join(", ")}` : ""}` };
   };
 
   function evaluateChecks(state, v) {
@@ -677,7 +922,10 @@
         if (!n) continue;
         const show = (e) => (e ? (e.texts && Object.keys(e.texts).length ? Object.entries(e.texts).map(([L, t]) => `${L}: ${t}`).join(" / ") : e.text) : "(none)");
         const id = `${row.item}|${row.market}|${a.element}`;
-        diffs.push({ id, item: row.item, market: row.market, element: a.element, before: show(w), after: show(n), acknowledged: state.acks[id] || null });
+        const after = show(n), ack = state.acks[id] || null;
+        // An acknowledgement counts only for the exact content the reviewer saw.
+        const valid = ack && (ack.after === undefined || ack.after === after);
+        diffs.push({ id, item: row.item, market: row.market, element: a.element, before: show(w), after, acknowledged: valid ? ack : null, stale_ack: ack && !valid ? ack : null });
       }
     }
     const t2 = t2View(state, v).flatMap((t) => t.ai.suggestions.filter((s) => !s.decisions.owner && !(s.decisions.reviewer && s.decisions.reviewer.decision === "reject")));
@@ -687,10 +935,15 @@
     return { diffs, unresolvedT2: t2, ra: raQuestions(state, v), seeded, complete };
   }
 
+  // One difference at a time: there is no bulk acknowledgement in the engine.
   function acknowledge(state, user, diffId) {
     const p = people(state);
     if (![p.labeling_lead, p.labeling_specialist].includes(user)) throw new Error("Only labeling reviewers can acknowledge differences");
-    state.acks[diffId] = { by: user, at: record(state, user, "reviewer", "Difference acknowledged", diffId) };
+    if (typeof diffId !== "string") throw new Error("Acknowledge one difference at a time (a single difference ID)");
+    const d = reviewPack(state).diffs.find((x) => x.id === diffId);
+    if (!d) throw new Error(`No current label difference ${diffId} to acknowledge`);
+    if (d.acknowledged) throw new Error(`${diffId} is already acknowledged`);
+    state.acks[diffId] = { by: user, after: d.after, at: record(state, user, "reviewer", "Difference acknowledged", `${diffId}: ${d.after}`) };
   }
 
   function recordSeededResult(state, user, result) {
@@ -737,6 +990,12 @@
     }
     for (const s of freshness(state, v).stale.filter((s) => !s.market || s.market === market)) add("freshness", `Stale source ${s.system} ${s.record_id} rev ${s.revision}: ${s.reason}`);
     for (const q of raQuestions(state, v).filter((q) => q.market === market && q.status === "open")) add("ra", `RA decision pending: ${q.question}`);
+    // Human review is re-checked at the gate itself (not only when signing): every label difference
+    // acknowledged and the seeded known-error label result recorded.
+    const pack = reviewPack(state, v);
+    const unacked = pack.diffs.filter((d) => !d.acknowledged);
+    if (unacked.length) add("review", `Human review incomplete: ${unacked.length} label difference(s) not acknowledged (${uniq(unacked.map((d) => d.item)).join(", ")})`);
+    if (pack.seeded && !state.seeded) add("review", "Human review incomplete: seeded test-label result not recorded", "S6");
     const ap = state.approval;
     if (!ap || !ap.confirmedAt) add("approval", "Approval not confirmed (simulated e-signature by RA and QA)");
     else if (!run || ap.runId !== run.id) add("approval", `Approval covers ${ap.runId}, not the latest check run; re-approval needed`);
@@ -747,6 +1006,11 @@
   function release(state, user, market) {
     requireRole(state, user, "qa_approver");
     const v = loadView(state);
+    // Independent human-review check, enforced here as well as in gate().
+    const pack = reviewPack(state, v);
+    const unacked = pack.diffs.filter((d) => !d.acknowledged);
+    if (unacked.length) throw new Error(`${market} cannot be released: ${unacked.length} label difference(s) not acknowledged by a labeling reviewer`);
+    if (pack.seeded && !state.seeded) throw new Error(`${market} cannot be released: seeded test-label result not recorded`);
     const g = gate(state, market, v);
     if (g.status !== "RELEASABLE") throw new Error(`${market} is ${g.status}: ${g.conditions.map((c) => c.text).join(" | ")}`);
     const outputs = impact(state, v).filter((r) => r.market === market && r.applicability.status === "applicable")
@@ -757,14 +1021,12 @@
   }
 
   // Release-readiness state for display (Round 2 app). Derived only from gate() and the review pack:
-  // BLOCKED (any non-approval condition, or human review incomplete), READY FOR HUMAN APPROVAL (only the
+  // BLOCKED (any non-approval condition, including incomplete human review), READY FOR HUMAN APPROVAL (only the
   // simulated RA/QA signatures are missing), APPROVAL PENDING (one of two signatures given), RELEASE-READY, RELEASED.
   function readiness(state, market, v) {
     v = v || loadView(state);
     const g = gate(state, market, v);
-    const pack = reviewPack(state, v);
-    const conditions = g.conditions.slice();
-    if (!pack.complete) conditions.push({ type: "review", text: "Human review incomplete: acknowledge every difference and record the seeded-label result", case: null });
+    const conditions = g.conditions.slice(); // gate() already includes human-review conditions
     const blocking = conditions.filter((c) => c.type !== "approval");
     const run = lastRun(state);
     const ap = state.approval && run && state.approval.runId === run.id ? state.approval : null;
@@ -807,6 +1069,6 @@
 
   const api = { createState, loadView, changeOrder, confirmIntake, applicability, completeness, impact, freshness, reimport, render, evaluateChecks, runChecks, lastRun, revisionDrift,
     t2View, t2ReviewerDecision, t2DataOwnerApprove, stewardInventoryUpdate, applyTemplateRevision, applyPlmRevision, raQuestions, recordRaDecision, reviewPack, acknowledge,
-    recordSeededResult, simulatedSign, gate, readiness, release, manifest, util: { sha256, stableStringify, gtinCheckDigitOk, revNewer } };
+    parseChangeRequest, confirmTypedIntake, recordSeededResult, artwork, layoutProof, applyLayoutRevision, simulatedSign, gate, readiness, release, manifest, util: { numberTokens, hasTerm, translationProblems, sha256, stableStringify, gtinCheckDigitOk, revNewer, textWidthMm, wrapText, dataMatrixModules } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelLoop = api;
 })(typeof window !== "undefined" ? window : globalThis);

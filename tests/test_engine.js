@@ -266,5 +266,137 @@ test("readiness: BLOCKED until review done; READY FOR HUMAN APPROVAL; APPROVAL P
   assert.strictEqual(E.readiness(s, "US").label, "RELEASE-READY");
 });
 
+function signedAndReviewed() {
+  const s = happyPath();
+  for (const d of E.reviewPack(s).diffs) E.acknowledge(s, "Spec Y", d.id);
+  E.recordSeededResult(s, "Lead X", "caught");
+  E.simulatedSign(s, "RA Z", "ra_approver");
+  E.simulatedSign(s, "QA W", "qa_approver");
+  assert.strictEqual(E.gate(s, "EU").status, "RELEASABLE");
+  return s;
+}
+
+test("release() rejects an unacknowledged label difference even with every other gate condition clear", () => {
+  const s = signedAndReviewed();
+  const id = E.reviewPack(s).diffs[0].id;
+  delete s.acks[id]; // a difference that is no longer acknowledged after approval
+  const g = E.gate(s, "EU");
+  assert.strictEqual(g.status, "BLOCKED");
+  assert.deepStrictEqual(g.conditions.map((c) => c.type), ["review"]);
+  assert.throws(() => E.release(s, "QA W", "EU"), /not acknowledged/);
+  assert.strictEqual(E.readiness(s, "EU").label, "BLOCKED");
+  assert.ok(!s.releases.EU);
+});
+
+test("release() rejects a missing seeded-label result even with every other gate condition clear", () => {
+  const s = signedAndReviewed();
+  s.seeded = null;
+  assert.deepStrictEqual(E.gate(s, "US").conditions.map((c) => c.type), ["review"]);
+  assert.throws(() => E.release(s, "QA W", "US"), /seeded test-label result not recorded/);
+  assert.ok(!s.releases.US);
+});
+
+test("release() still requires the QA role, both signatures and the latest check run", () => {
+  const s = signedAndReviewed();
+  assert.throws(() => E.release(s, "RA Z", "EU"));
+  E.runChecks(s, "Spec Y"); // new run: old approval no longer covers it
+  assert.throws(() => E.release(s, "QA W", "EU"), /re-approval needed/);
+  E.simulatedSign(s, "RA Z", "ra_approver");
+  assert.throws(() => E.release(s, "QA W", "EU"), /Approval not confirmed/);
+  E.simulatedSign(s, "QA W", "qa_approver");
+  assert.strictEqual(E.release(s, "QA W", "EU").by, "QA W");
+});
+
+test("acknowledge(): one existing, unacknowledged difference at a time, bound to the content seen", () => {
+  const s = happyPath();
+  const diffs = E.reviewPack(s).diffs;
+  assert.throws(() => E.acknowledge(s, "Spec Y", diffs.map((d) => d.id)), /one difference at a time/);
+  assert.throws(() => E.acknowledge(s, "Spec Y", "NOPE|EU|X"), /No current label difference/);
+  assert.throws(() => E.acknowledge(s, "RA Z", diffs[0].id), /Only labeling reviewers/);
+  E.acknowledge(s, "Spec Y", diffs[0].id);
+  assert.throws(() => E.acknowledge(s, "Spec Y", diffs[0].id), /already acknowledged/);
+  assert.strictEqual(s.acks[diffs[0].id].after, diffs[0].after);
+  s.acks[diffs[0].id].after = "content the reviewer saw earlier"; // content changed after acknowledgement
+  const d0 = E.reviewPack(s).diffs.find((d) => d.id === diffs[0].id);
+  assert.strictEqual(d0.acknowledged, null);
+  assert.ok(d0.stale_ack);
+  assert.strictEqual(E.reviewPack(s).complete, false);
+});
+
+// ---- R-GL-03 translation consistency (uses a deep copy of the demo bundle with deliberately broken translations)
+function demoWith(mutate) {
+  const b = JSON.parse(JSON.stringify(require("../data/LabelLoop_synthetic_data_bundle.json")));
+  mutate(b);
+  const s = E.createState(b); const P = b.demo_config.people;
+  E.confirmIntake(s, P.labeling_lead); E.runChecks(s, P.labeling_specialist);
+  return E.lastRun(s).results.filter((r) => r.check === "CHK-TRANS-CONSIST");
+}
+const setText = (b, block, lang, text) => { b.translations.find((t) => t.content_block === block && t.language === lang).text = text; };
+
+test("translation check: passes on the approved demo translations; English-only items not applicable", () => {
+  const r = demoWith(() => {});
+  assert.ok(r.filter((x) => x.status === "PASS").length >= 3);
+  assert.ok(!r.some((x) => x.status === "FAIL"));
+  assert.match(r.find((x) => x.item === "LBL-POUCH-US").detail, /Single-language/);
+});
+
+test("translation check: a changed number or unit in one language fails", () => {
+  const r = demoWith((b) => setText(b, "CB-IFU-STORAGE", "FR", "Conserver entre 5 °C et 25 °C. Conserver au sec."));
+  const ifu = r.find((x) => x.item === "IFU-LL100" && x.market === "EU");
+  assert.strictEqual(ifu.status, "FAIL");
+  assert.match(ifu.detail, /IFU-STORAGE\/FR: numbers\/units \[25 °C, 5 °C\] differ from EN \[30 °C, 5 °C\]/);
+});
+
+test("translation check: a missing warning term fails; German compounds are accepted", () => {
+  const r = demoWith((b) => setText(b, "CB-IFU-SU", "DE", "Nur zum Einmalgebrauch."));
+  const ifu = r.find((x) => x.item === "IFU-LL100" && x.market === "EU");
+  assert.strictEqual(ifu.status, "FAIL");
+  assert.match(ifu.detail, /IFU-SU\/DE: 'Do not reuse' \(T-NOREUSE\) should read 'Nicht wiederverwenden'/);
+  assert.ok(!/IFU-RESIDUE/.test(ifu.detail)); // "Sterilisationsmittelrückständen" contains the DE term
+  assert.ok(E.util.hasTerm("Sterilisationsmittelrückständen", "Rückständen", "DE"));
+  assert.ok(!E.util.hasTerm("Sterilisationsmittelrückständen", "Rückständen", "FR"));
+});
+
+test("translation check: fails closed when the termbase is unavailable", () => {
+  const r = demoWith((b) => { delete b.termbase.meta.approval_state; });
+  assert.ok(r.filter((x) => x.status !== "NA").every((x) => x.status === "FAIL" && /termbase not available/.test(x.detail)));
+});
+
+// ---- typed change request (rules-based parse; a released CO must match; labeling lead confirms)
+function demoState() { const b = JSON.parse(JSON.stringify(require("../data/LabelLoop_synthetic_data_bundle.json"))); return { s: E.createState(b), P: b.demo_config.people }; }
+
+test("typed request: plain English proposes the structured change and matches released CO-1042", () => {
+  const { s } = demoState();
+  for (const t of ["Switch the LL-100 catheter kit from EO sterilisation to gamma irradiation", "LL-100: replace ethylene oxide with gamma", "Move the LL100 kit to gamma radiation sterilization, currently EtO"]) {
+    const p = E.parseChangeRequest(s, t);
+    assert.strictEqual(p.status, "match", t);
+    assert.deepStrictEqual(p.changes.map((c) => [c.attribute, c.from_value, c.to_value]), [["ATT-STMETHOD", "ethylene_oxide", "gamma_irradiation"]]);
+    assert.strictEqual(p.matched_change_order.id, "CO-1042");
+  }
+  assert.ok(s.log.length === 0, "parsing alone records nothing");
+});
+
+test("typed request: wrong direction, unknown product or vague value is not confirmable", () => {
+  const { s, P } = demoState();
+  assert.strictEqual(E.parseChangeRequest(s, "LL-100 sterilisation: gamma -> ethylene oxide").status, "no_match");
+  assert.strictEqual(E.parseChangeRequest(s, "Update the IFU font").status, "no_match");
+  const vague = E.parseChangeRequest(s, "Change sterilization of LL-100 to gamma, and the storage temperature");
+  assert.strictEqual(vague.status, "needs_clarification");
+  assert.throws(() => E.confirmTypedIntake(s, P.labeling_lead, "Update the IFU font"), /Cannot confirm/);
+  assert.throws(() => E.confirmTypedIntake(s, P.labeling_lead, vague.text), /Cannot confirm/);
+  assert.ok(!s.intake);
+});
+
+test("typed request: only the labeling lead confirms; engine re-parses and starts intake on the PLM record", () => {
+  const { s, P } = demoState();
+  const t = "Switch the LL-100 catheter kit from EO sterilisation to gamma irradiation";
+  assert.throws(() => E.confirmTypedIntake(s, P.ra_approver, t));
+  E.confirmTypedIntake(s, P.labeling_lead, t);
+  assert.strictEqual(s.intake.change_order, "CO-1042");
+  assert.strictEqual(s.intake.request.text, t);
+  assert.ok(s.log.some((l) => l.action === "Typed change request confirmed"));
+  assert.ok(s.log.some((l) => l.action === "Change intake confirmed"));
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

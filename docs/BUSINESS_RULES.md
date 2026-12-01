@@ -8,6 +8,11 @@ Every rule below is implemented in `app/src/engine/engine.js`. The function name
 - More than one current revision of the same PLM attribute is a conflict and blocks.
 - If the high-risk attribute list itself is unusable, every attribute is treated as high-risk.
 
+## 1b. Typed change request — `parseChangeRequest`, `confirmTypedIntake`
+- A rules-based parser over the approved `change_vocabulary` finds the product, the attribute and the from/to values (cue words decide direction) and proposes a structured change. Parsing records nothing.
+- The proposal must match a released PLM change order exactly (product, attribute, new value, and old value if stated). Anything unresolved → needs clarification; no match → cannot start. LabelLoop never starts from a typed request alone.
+- Only the labeling lead can confirm; the engine re-parses the text at confirmation and then confirms intake on the PLM record. The structured confirmation remains as the fallback.
+
 ## 2. Applicability first — `applicability`
 - An item × market pair is applicable only if the item's template lists the market **and** an ERP SKU containing the item's packaging level is sold there.
 - Template lists the market but no matching SKU is sold → `conflict` (data owner must resolve; blocks).
@@ -35,7 +40,7 @@ For each applicable pair and each changed attribute:
 - Every input record and revision used is recorded, including attributes reached through approved links, for the release-time re-check.
 
 ## 7. Deterministic checks — `evaluateChecks`, `runChecks`, `CHECKS`
-Ten configured rules (`requirement_library`), each with its own check:
+Eleven configured rules (`requirement_library`), each with its own check:
 
 | Check | Rule | What it verifies |
 |---|---|---|
@@ -48,6 +53,8 @@ Ten configured rules (`requirement_library`), each with its own check:
 | CHK-RX-US | R-US-02 | "Rx only" present where ATT-RX = yes |
 | CHK-GLOSS-US | R-US-03 | Symbols-glossary reference present (presence check) |
 | CHK-UDI | R-GL-02 | GS1 parse, GTIN check digit, DI matches the UDI master for the packaging level |
+| CHK-ART-LAYOUT | R-GL-04 (internal quality rule) | On the current approved layout (`template_layouts`), every rendered element has a box; text, wrapped with Inter Regular metrics, fits its box (lines that would not print are quoted); boxes do not overlap or leave the label; text is at least the layout minimum (6 pt); the DataMatrix module size is at least the printer-spec minimum (0.25 mm, synthetic). No layout, or two current layouts → FAIL (fail closed). The layout revision is a checked input, so a layout change after checks triggers the release-time re-check (S9) |
+| CHK-TRANS-CONSIST | R-GL-03 (internal quality rule) | Every multilingual text block carries the same numbers and units in every language, and the approved termbase equivalent of each safety/warning term found in the English text (German compounds accepted). English-only items, and items with no multilingual block, are Not applicable. No termbase → FAIL (fail closed) |
 
 - Result is PASS, FAIL or NOT APPLICABLE with the reason (wrong item type, outside the demo packaging-level scope, not sterile barrier, attribute condition, no such element).
 - A check that throws is a FAIL (fail closed). Nothing can override a FAIL except fixing the source and re-running.
@@ -64,14 +71,15 @@ Ten configured rules (`requirement_library`), each with its own check:
 - Only the RA approver can record a decision; it needs a decision and a rationale and can create a reminder.
 
 ## 10. Human review — `reviewPack`, `acknowledge`, `recordSeededResult`
-- Every affected element's before/after must be acknowledged by a labeling reviewer.
+- Every affected element's before/after must be acknowledged by a labeling reviewer, **one difference at a time**: `acknowledge()` takes a single existing, unacknowledged difference ID. There is no bulk acknowledgement in the engine or the UI.
+- Each acknowledgement stores the content the reviewer saw; if that content changes, the acknowledgement no longer counts.
 - The seeded known-error label (S6) result, caught or missed, must be recorded. It is never releasable.
 
 ## 11. Simulated approval — `simulatedSign`
 - Requires a check run and a complete review pack. RA and QA each sign; the approval is tied to the check run ID. A new run needs new signatures. Signatures are marked simulated everywhere.
 
 ## 12. Release gate — `gate`, `readiness`, `release`, `revisionDrift`
-The gate for a market lists every open condition: intake not confirmed, rejected records, attribute conflicts, applicability conflicts, Cannot determine items and open undetermined elements, no check run, failed checks, **release-time re-check** (any input revision the last run used has changed), stale sources, open RA questions, missing or outdated approvals.
+The gate for a market lists every open condition: intake not confirmed, rejected records, attribute conflicts, applicability conflicts, Cannot determine items and open undetermined elements, no check run, failed checks, **release-time re-check** (any input revision the last run used has changed), stale sources, open RA questions, **incomplete human review** (any unacknowledged label difference, or the seeded-label result not recorded), missing or outdated approvals. `release()` also checks human review independently before evaluating the gate, so it cannot release on an incomplete review even if called directly.
 
 Display states (`readiness`):
 - **BLOCKED** — any condition other than approval, or human review incomplete

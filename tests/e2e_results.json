@@ -105,6 +105,16 @@
   "detail": ""
  },
  {
+  "name": "No bulk 'Acknowledge all' control exists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Each difference acknowledged individually (one click per difference)",
+  "ok": true,
+  "detail": "12 clicks for 12 differences"
+ },
+ {
   "name": "READY FOR HUMAN APPROVAL after review complete",
   "ok": true,
   "detail": ""
@@ -116,6 +126,31 @@
  },
  {
   "name": "RELEASE-READY after both simulated signatures",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Engine release() rejects unacknowledged difference with all other conditions clear",
+  "ok": true,
+  "detail": "review | EU cannot be released: 1 label difference(s) not acknowledged by a labeling reviewer"
+ },
+ {
+  "name": "UI shows BLOCKED with human-review condition and disables release (unacknowledged difference)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Engine release() rejects missing seeded-label result with all other conditions clear",
+  "ok": true,
+  "detail": "review | EU cannot be released: seeded test-label result not recorded"
+ },
+ {
+  "name": "UI shows BLOCKED with human-review condition and disables release (missing seeded-label result)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Restored state is RELEASE-READY again",
   "ok": true,
   "detail": ""
  },
@@ -157,7 +192,7 @@
  {
   "name": "PDF export is a real PDF",
   "ok": true,
-  "detail": "741742 bytes"
+  "detail": "776339 bytes"
  },
  {
   "name": "State persists across reload",
@@ -166,6 +201,26 @@
  },
  {
   "name": "Reset returns to initial state",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Typed request in the wrong direction finds no released change order; confirm disabled",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Typed request proposes ATT-STMETHOD ethylene_oxide → gamma_irradiation matching CO-1042",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Proposing alone records nothing (human confirmation required)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Labeling lead confirmation starts intake and is logged",
   "ok": true,
   "detail": ""
  },

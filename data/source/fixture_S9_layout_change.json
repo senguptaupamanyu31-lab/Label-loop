@@ -1,0 +1,113 @@
+{
+  "_label": "S9 seeded scenario (synthetic): an artwork-only layout change; no text record changes",
+  "layout": "LAY-POUCH-EU",
+  "template": "TPL-POUCH-EU",
+  "label": {
+    "w_mm": 80,
+    "h_mm": 102.2
+  },
+  "padding_mm": 0.6,
+  "line_height": 1.2,
+  "min_font_pt": 6,
+  "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+  },
+  "boxes": {
+    "PEU-NAME": {
+      "x": 3,
+      "y": 3,
+      "w": 74,
+      "h": 7,
+      "font_pt": 9
+    },
+    "PEU-REF": {
+      "x": 3,
+      "y": 11.2,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-LOT": {
+      "x": 3,
+      "y": 18.1,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-EXP": {
+      "x": 3,
+      "y": 25,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-STSYM": {
+      "x": 48.2,
+      "y": 31.9,
+      "w": 22,
+      "h": 7,
+      "font_pt": 8
+    },
+    "PEU-STTXT": {
+      "x": 3,
+      "y": 31.9,
+      "w": 44,
+      "h": 11.6,
+      "font_pt": 7
+    },
+    "PEU-SU": {
+      "x": 3,
+      "y": 44.7,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-MFR": {
+      "x": 3,
+      "y": 51.6,
+      "w": 74,
+      "h": 8.7,
+      "font_pt": 7
+    },
+    "PEU-AR": {
+      "x": 3,
+      "y": 61.5,
+      "w": 74,
+      "h": 8.7,
+      "font_pt": 7
+    },
+    "PEU-MD": {
+      "x": 3,
+      "y": 71.4,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-UDI": {
+      "x": 3,
+      "y": 78.3,
+      "w": 74,
+      "h": 14,
+      "font_pt": 7
+    },
+    "PEU-TEMP": {
+      "x": 3,
+      "y": 93.5,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    }
+  },
+  "change_note": "Artwork agency moved the sterility symbol beside the sterilisation statement to save label height; statement box narrowed to 44 mm (checked against the current EO wording), height unchanged",
+  "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-POUCH-EU",
+    "revision": "2",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T12:30:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

@@ -99,6 +99,14 @@ rules = [
          "801.20, 801.40; Art. 27", "law+issuing agency", "current",
          "The UDI on each label and each higher-level device package must parse as valid GS1 data, have a correct GTIN check digit, and match the UDI master DI for its packaging level. Shipping containers whose contents vary are exempt (21 CFR 801.20(c) and 830.3; MDR Annex VI Part C 3.2); the demo shipper is a fixed-quantity package with its own DI, so it is checked.",
          {"element_binding": "udi"}, "CHK-UDI", True),
+    rule("R-GL-03", ["EU", "US"], "Internal quality rule (supports EU MDR Annex I 23.1 and Art. 10(11) language provisions)", "n/a",
+         "internal quality rule", "LabelLoop demo rule set 1",
+         "Every language version of a text block must carry the same numbers and units and the approved termbase equivalent of each safety or warning term found in the English text.",
+         {"item_type": ["label", "ifu"], "min_languages": 2, "packaging_levels": UNIT_SALES}, "CHK-TRANS-CONSIST", True),
+    rule("R-GL-04", ["EU", "US"], "Internal quality rule (supports EU MDR Annex I 23.1(a) legibility and 21 CFR 801.15 prominence of required statements)", "n/a",
+         "internal quality rule", "LabelLoop demo rule set 1",
+         "On the approved artwork layout every element must have a position, every line of text must fit inside its box (nothing truncated), boxes must not overlap or leave the label, text must be at least the layout's minimum size, and the UDI DataMatrix module size must be at least the printer specification's minimum.",
+         {}, "CHK-ART-LAYOUT", True),
 ]
 
 udi_trigger_rules = [

@@ -23,9 +23,9 @@ An independent review run on an **earlier copy of the data bundle** disputed AK-
 
 The dataset was not edited to force any expected result. The one change after review (the policy wording for AK-49, and the S5 validation record for AK-09/10) adds records the scenarios needed; the answer key outcomes were not changed.
 
-## Test record (actually run, 30 Nov 2026)
+## Test record (actually run; latest 1 Dec 2026)
 
-- Engine unit tests (separate mini data set, not the demo data): **20 passed, 0 failed** (`node tests/test_engine.js`).
+- Engine unit tests (separate mini data set, not the demo data): **23 passed, 0 failed** (`node tests/test_engine.js`).
 - Acceptance run on the demo data vs the answer key: **48 rows MATCH automatically, 7 rows compared by hand** (`D5_SIGNED_OFF=<name> node tests/acceptance.js`, report in `tests/acceptance_report.csv`).
 - Browser end-to-end test of the deployed app: see `docs/TEST_REPORT.md`.
 

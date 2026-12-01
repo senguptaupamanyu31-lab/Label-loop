@@ -1,0 +1,113 @@
+{
+  "_label": "S9 remedy (synthetic): corrected layout revision",
+  "layout": "LAY-POUCH-EU",
+  "template": "TPL-POUCH-EU",
+  "label": {
+    "w_mm": 80,
+    "h_mm": 108.1
+  },
+  "padding_mm": 0.6,
+  "line_height": 1.2,
+  "min_font_pt": 6,
+  "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+  },
+  "boxes": {
+    "PEU-NAME": {
+      "x": 3,
+      "y": 3,
+      "w": 74,
+      "h": 7,
+      "font_pt": 9
+    },
+    "PEU-REF": {
+      "x": 3,
+      "y": 11.2,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-LOT": {
+      "x": 3,
+      "y": 18.1,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-EXP": {
+      "x": 3,
+      "y": 25,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-STSYM": {
+      "x": 48.2,
+      "y": 31.9,
+      "w": 22,
+      "h": 7,
+      "font_pt": 8
+    },
+    "PEU-STTXT": {
+      "x": 3,
+      "y": 31.9,
+      "w": 44,
+      "h": 17.5,
+      "font_pt": 7
+    },
+    "PEU-SU": {
+      "x": 3,
+      "y": 50.6,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-MFR": {
+      "x": 3,
+      "y": 57.5,
+      "w": 74,
+      "h": 8.7,
+      "font_pt": 7
+    },
+    "PEU-AR": {
+      "x": 3,
+      "y": 67.4,
+      "w": 74,
+      "h": 8.7,
+      "font_pt": 7
+    },
+    "PEU-MD": {
+      "x": 3,
+      "y": 77.3,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    },
+    "PEU-UDI": {
+      "x": 3,
+      "y": 84.2,
+      "w": 74,
+      "h": 14,
+      "font_pt": 7
+    },
+    "PEU-TEMP": {
+      "x": 3,
+      "y": 99.4,
+      "w": 74,
+      "h": 5.7,
+      "font_pt": 7
+    }
+  },
+  "change_note": "Corrected layout: sterilisation statement box height 11.6 → 17.5 mm so every language version prints in full",
+  "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-POUCH-EU",
+    "revision": "3",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T12:45:00Z",
+    "effective_from": "2026-12-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

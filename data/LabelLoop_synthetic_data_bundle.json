@@ -1,4 +1,84 @@
 {
+ "change_vocabulary": {
+  "_note": "Synthetic, RA/labeling-approved vocabulary for turning a typed change request into a PROPOSED structured change. A human always confirms.",
+  "products": [
+   {
+    "item": "LL-100",
+    "terms": [
+     "ll-100",
+     "ll100",
+     "ll 100",
+     "catheter kit"
+    ]
+   }
+  ],
+  "attributes": [
+   {
+    "attribute": "ATT-STMETHOD",
+    "terms": [
+     "sterilisation method",
+     "sterilization method",
+     "sterilisation",
+     "sterilization",
+     "sterilise",
+     "sterilize",
+     "sterilised",
+     "sterilized",
+     "steriliser",
+     "sterilizer"
+    ],
+    "values": {
+     "ethylene_oxide": [
+      "ethylene oxide",
+      "ethylene-oxide",
+      "eto",
+      "eo"
+     ],
+     "gamma_irradiation": [
+      "gamma irradiation",
+      "gamma radiation",
+      "gamma"
+     ]
+    }
+   },
+   {
+    "attribute": "ATT-STORAGE",
+    "terms": [
+     "storage temperature",
+     "storage condition",
+     "storage"
+    ],
+    "values": {}
+   }
+  ],
+  "from_cues": [
+   "from",
+   "replace",
+   "replacing",
+   "instead of",
+   "currently",
+   "was"
+  ],
+  "to_cues": [
+   "to",
+   "with",
+   "into",
+   "->",
+   "→",
+   "now",
+   "becomes"
+  ],
+  "meta": {
+   "source_system": "RA",
+   "record_id": "CHANGE-VOCAB",
+   "revision": "1",
+   "approval_state": "approved",
+   "retrieved_at": "2026-12-01T09:00:00Z",
+   "effective_from": "2026-01-01",
+   "effective_to": null,
+   "superseded": false
+  }
+ },
  "content_blocks": [
   {
    "content_block": "CB-STERIL-ethylene_oxide",
@@ -3454,6 +3534,232 @@
    "revision": "D",
    "approval_state": "approved",
    "retrieved_at": "2026-12-01T12:00:00Z",
+   "effective_from": "2026-12-01",
+   "effective_to": null,
+   "superseded": false
+  }
+ },
+ "fixture_S9_layout_change": {
+  "_label": "S9 seeded scenario (synthetic): an artwork-only layout change; no text record changes",
+  "layout": "LAY-POUCH-EU",
+  "template": "TPL-POUCH-EU",
+  "label": {
+   "w_mm": 80,
+   "h_mm": 102.2
+  },
+  "padding_mm": 0.6,
+  "line_height": 1.2,
+  "min_font_pt": 6,
+  "barcode": {
+   "symbology": "GS1 DataMatrix",
+   "min_module_mm": 0.25
+  },
+  "boxes": {
+   "PEU-NAME": {
+    "x": 3,
+    "y": 3,
+    "w": 74,
+    "h": 7,
+    "font_pt": 9
+   },
+   "PEU-REF": {
+    "x": 3,
+    "y": 11.2,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-LOT": {
+    "x": 3,
+    "y": 18.1,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-EXP": {
+    "x": 3,
+    "y": 25,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-STSYM": {
+    "x": 48.2,
+    "y": 31.9,
+    "w": 22,
+    "h": 7,
+    "font_pt": 8
+   },
+   "PEU-STTXT": {
+    "x": 3,
+    "y": 31.9,
+    "w": 44,
+    "h": 11.6,
+    "font_pt": 7
+   },
+   "PEU-SU": {
+    "x": 3,
+    "y": 44.7,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-MFR": {
+    "x": 3,
+    "y": 51.6,
+    "w": 74,
+    "h": 8.7,
+    "font_pt": 7
+   },
+   "PEU-AR": {
+    "x": 3,
+    "y": 61.5,
+    "w": 74,
+    "h": 8.7,
+    "font_pt": 7
+   },
+   "PEU-MD": {
+    "x": 3,
+    "y": 71.4,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-UDI": {
+    "x": 3,
+    "y": 78.3,
+    "w": 74,
+    "h": 14,
+    "font_pt": 7
+   },
+   "PEU-TEMP": {
+    "x": 3,
+    "y": 93.5,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   }
+  },
+  "change_note": "Artwork agency moved the sterility symbol beside the sterilisation statement to save label height; statement box narrowed to 44 mm (checked against the current EO wording), height unchanged",
+  "meta": {
+   "source_system": "Labeling",
+   "record_id": "LAY-POUCH-EU",
+   "revision": "2",
+   "approval_state": "approved",
+   "retrieved_at": "2026-12-01T12:30:00Z",
+   "effective_from": "2026-12-01",
+   "effective_to": null,
+   "superseded": false
+  }
+ },
+ "fixture_S9_layout_fix": {
+  "_label": "S9 remedy (synthetic): corrected layout revision",
+  "layout": "LAY-POUCH-EU",
+  "template": "TPL-POUCH-EU",
+  "label": {
+   "w_mm": 80,
+   "h_mm": 108.1
+  },
+  "padding_mm": 0.6,
+  "line_height": 1.2,
+  "min_font_pt": 6,
+  "barcode": {
+   "symbology": "GS1 DataMatrix",
+   "min_module_mm": 0.25
+  },
+  "boxes": {
+   "PEU-NAME": {
+    "x": 3,
+    "y": 3,
+    "w": 74,
+    "h": 7,
+    "font_pt": 9
+   },
+   "PEU-REF": {
+    "x": 3,
+    "y": 11.2,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-LOT": {
+    "x": 3,
+    "y": 18.1,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-EXP": {
+    "x": 3,
+    "y": 25,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-STSYM": {
+    "x": 48.2,
+    "y": 31.9,
+    "w": 22,
+    "h": 7,
+    "font_pt": 8
+   },
+   "PEU-STTXT": {
+    "x": 3,
+    "y": 31.9,
+    "w": 44,
+    "h": 17.5,
+    "font_pt": 7
+   },
+   "PEU-SU": {
+    "x": 3,
+    "y": 50.6,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-MFR": {
+    "x": 3,
+    "y": 57.5,
+    "w": 74,
+    "h": 8.7,
+    "font_pt": 7
+   },
+   "PEU-AR": {
+    "x": 3,
+    "y": 67.4,
+    "w": 74,
+    "h": 8.7,
+    "font_pt": 7
+   },
+   "PEU-MD": {
+    "x": 3,
+    "y": 77.3,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   },
+   "PEU-UDI": {
+    "x": 3,
+    "y": 84.2,
+    "w": 74,
+    "h": 14,
+    "font_pt": 7
+   },
+   "PEU-TEMP": {
+    "x": 3,
+    "y": 99.4,
+    "w": 74,
+    "h": 5.7,
+    "font_pt": 7
+   }
+  },
+  "change_note": "Corrected layout: sterilisation statement box height 11.6 → 17.5 mm so every language version prints in full",
+  "meta": {
+   "source_system": "Labeling",
+   "record_id": "LAY-POUCH-EU",
+   "revision": "3",
+   "approval_state": "approved",
+   "retrieved_at": "2026-12-01T12:45:00Z",
    "effective_from": "2026-12-01",
    "effective_to": null,
    "superseded": false
@@ -9570,6 +9876,72 @@
      "effective_to": null,
      "superseded": false
     }
+   },
+   {
+    "rule": "R-GL-03",
+    "jurisdiction": [
+     "EU",
+     "US"
+    ],
+    "source": "Internal quality rule (supports EU MDR Annex I 23.1 and Art. 10(11) language provisions)",
+    "clause": "n/a",
+    "source_type": "internal quality rule",
+    "edition": "LabelLoop demo rule set 1",
+    "rule_text": "Every language version of a text block must carry the same numbers and units and the approved termbase equivalent of each safety or warning term found in the English text.",
+    "applies_to": {
+     "item_type": [
+      "label",
+      "ifu"
+     ],
+     "min_languages": 2,
+     "packaging_levels": [
+      "PKG-POUCH",
+      "PKG-CARTON"
+     ]
+    },
+    "check": "CHK-TRANS-CONSIST",
+    "high_risk": true,
+    "approved_by": "A. Rao (fictional)",
+    "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+    "prototype_scope": "full check",
+    "meta": {
+     "source_system": "RA",
+     "record_id": "R-GL-03",
+     "revision": "1",
+     "approval_state": "approved",
+     "retrieved_at": "2026-12-01T09:00:00Z",
+     "effective_from": "2026-01-01",
+     "effective_to": null,
+     "superseded": false
+    }
+   },
+   {
+    "rule": "R-GL-04",
+    "jurisdiction": [
+     "EU",
+     "US"
+    ],
+    "source": "Internal quality rule (supports EU MDR Annex I 23.1(a) legibility and 21 CFR 801.15 prominence of required statements)",
+    "clause": "n/a",
+    "source_type": "internal quality rule",
+    "edition": "LabelLoop demo rule set 1",
+    "rule_text": "On the approved artwork layout every element must have a position, every line of text must fit inside its box (nothing truncated), boxes must not overlap or leave the label, text must be at least the layout's minimum size, and the UDI DataMatrix module size must be at least the printer specification's minimum.",
+    "applies_to": {},
+    "check": "CHK-ART-LAYOUT",
+    "high_risk": true,
+    "approved_by": "A. Rao (fictional)",
+    "independent_review_by": "R. Menon (fictional, second RA reviewer)",
+    "prototype_scope": "full check",
+    "meta": {
+     "source_system": "RA",
+     "record_id": "R-GL-04",
+     "revision": "1",
+     "approval_state": "approved",
+     "retrieved_at": "2026-12-01T09:00:00Z",
+     "effective_from": "2026-01-01",
+     "effective_to": null,
+     "superseded": false
+    }
    }
   ],
   "udi_trigger_rules": [
@@ -9751,6 +10123,687 @@
    }
   ]
  },
+ "template_layouts": [
+  {
+   "layout": "LAY-POUCH-EU",
+   "template": "TPL-POUCH-EU",
+   "label": {
+    "w_mm": 80,
+    "h_mm": 110.4
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "PEU-NAME": {
+     "x": 3,
+     "y": 3,
+     "w": 74,
+     "h": 7,
+     "font_pt": 9
+    },
+    "PEU-REF": {
+     "x": 3,
+     "y": 11.2,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PEU-LOT": {
+     "x": 3,
+     "y": 18.1,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PEU-EXP": {
+     "x": 3,
+     "y": 25,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PEU-STSYM": {
+     "x": 3,
+     "y": 31.9,
+     "w": 22,
+     "h": 7,
+     "font_pt": 8
+    },
+    "PEU-STTXT": {
+     "x": 3,
+     "y": 40.1,
+     "w": 74,
+     "h": 11.6,
+     "font_pt": 7
+    },
+    "PEU-SU": {
+     "x": 3,
+     "y": 52.9,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PEU-MFR": {
+     "x": 3,
+     "y": 59.8,
+     "w": 74,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "PEU-AR": {
+     "x": 3,
+     "y": 69.7,
+     "w": 74,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "PEU-MD": {
+     "x": 3,
+     "y": 79.6,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PEU-UDI": {
+     "x": 3,
+     "y": 86.5,
+     "w": 74,
+     "h": 14,
+     "font_pt": 7
+    },
+    "PEU-TEMP": {
+     "x": 3,
+     "y": 101.7,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-POUCH-EU",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-POUCH-US",
+   "template": "TPL-POUCH-US",
+   "label": {
+    "w_mm": 80,
+    "h_mm": 97.6
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "PUS-NAME": {
+     "x": 3,
+     "y": 3,
+     "w": 74,
+     "h": 7,
+     "font_pt": 9
+    },
+    "PUS-REF": {
+     "x": 3,
+     "y": 11.2,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PUS-LOT": {
+     "x": 3,
+     "y": 18.1,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PUS-EXP": {
+     "x": 3,
+     "y": 25,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PUS-STSYM": {
+     "x": 3,
+     "y": 31.9,
+     "w": 22,
+     "h": 7,
+     "font_pt": 8
+    },
+    "PUS-SU": {
+     "x": 3,
+     "y": 40.1,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PUS-RX": {
+     "x": 3,
+     "y": 47,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "PUS-MFR": {
+     "x": 3,
+     "y": 53.9,
+     "w": 74,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "PUS-UDI": {
+     "x": 3,
+     "y": 63.8,
+     "w": 74,
+     "h": 14,
+     "font_pt": 7
+    },
+    "PUS-GLREF": {
+     "x": 3,
+     "y": 79,
+     "w": 74,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "PUS-TEMP": {
+     "x": 3,
+     "y": 88.9,
+     "w": 74,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-POUCH-US",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-CARTON-EU",
+   "template": "TPL-CARTON-EU",
+   "label": {
+    "w_mm": 100,
+    "h_mm": 104.5
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "CEU-NAME": {
+     "x": 3,
+     "y": 3,
+     "w": 94,
+     "h": 7,
+     "font_pt": 9
+    },
+    "CEU-REF": {
+     "x": 3,
+     "y": 11.2,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-QTY": {
+     "x": 3,
+     "y": 18.1,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-LOT": {
+     "x": 3,
+     "y": 25,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-EXP": {
+     "x": 3,
+     "y": 31.9,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-STSYM": {
+     "x": 3,
+     "y": 38.8,
+     "w": 22,
+     "h": 7,
+     "font_pt": 8
+    },
+    "CEU-SU": {
+     "x": 3,
+     "y": 47,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-MFR": {
+     "x": 3,
+     "y": 53.9,
+     "w": 94,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "CEU-AR": {
+     "x": 3,
+     "y": 63.8,
+     "w": 94,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "CEU-MD": {
+     "x": 3,
+     "y": 73.7,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CEU-UDI": {
+     "x": 3,
+     "y": 80.6,
+     "w": 94,
+     "h": 14,
+     "font_pt": 7
+    },
+    "CEU-TEMP": {
+     "x": 3,
+     "y": 95.8,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-CARTON-EU",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-CARTON-US",
+   "template": "TPL-CARTON-US",
+   "label": {
+    "w_mm": 100,
+    "h_mm": 104.5
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "CUS-NAME": {
+     "x": 3,
+     "y": 3,
+     "w": 94,
+     "h": 7,
+     "font_pt": 9
+    },
+    "CUS-REF": {
+     "x": 3,
+     "y": 11.2,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-QTY": {
+     "x": 3,
+     "y": 18.1,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-LOT": {
+     "x": 3,
+     "y": 25,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-EXP": {
+     "x": 3,
+     "y": 31.9,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-STSYM": {
+     "x": 3,
+     "y": 38.8,
+     "w": 22,
+     "h": 7,
+     "font_pt": 8
+    },
+    "CUS-SU": {
+     "x": 3,
+     "y": 47,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-RX": {
+     "x": 3,
+     "y": 53.9,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "CUS-MFR": {
+     "x": 3,
+     "y": 60.8,
+     "w": 94,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "CUS-UDI": {
+     "x": 3,
+     "y": 70.7,
+     "w": 94,
+     "h": 14,
+     "font_pt": 7
+    },
+    "CUS-GLREF": {
+     "x": 3,
+     "y": 85.9,
+     "w": 94,
+     "h": 8.7,
+     "font_pt": 7
+    },
+    "CUS-TEMP": {
+     "x": 3,
+     "y": 95.8,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-CARTON-US",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-SHIPPER",
+   "template": "TPL-SHIPPER",
+   "label": {
+    "w_mm": 100,
+    "h_mm": 62.7
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "SHP-NAME": {
+     "x": 3,
+     "y": 3,
+     "w": 94,
+     "h": 7,
+     "font_pt": 9
+    },
+    "SHP-REF": {
+     "x": 3,
+     "y": 11.2,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "SHP-QTY": {
+     "x": 3,
+     "y": 18.1,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "SHP-LOT": {
+     "x": 3,
+     "y": 25,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "SHP-UDI": {
+     "x": 3,
+     "y": 31.9,
+     "w": 94,
+     "h": 14,
+     "font_pt": 7
+    },
+    "SHP-TEMP": {
+     "x": 3,
+     "y": 47.1,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "SHP-KEEPDRY": {
+     "x": 3,
+     "y": 54,
+     "w": 94,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-SHIPPER",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-IFU",
+   "template": "TPL-IFU",
+   "label": {
+    "w_mm": 105,
+    "h_mm": 183.9
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "IFU-DESC": {
+     "x": 3,
+     "y": 3,
+     "w": 99,
+     "h": 37.2,
+     "font_pt": 10
+    },
+    "IFU-INDIC": {
+     "x": 3,
+     "y": 41.4,
+     "w": 99,
+     "h": 23.3,
+     "font_pt": 8
+    },
+    "IFU-STERIL": {
+     "x": 3,
+     "y": 65.9,
+     "w": 99,
+     "h": 23.3,
+     "font_pt": 8
+    },
+    "IFU-RESIDUE": {
+     "x": 3,
+     "y": 90.4,
+     "w": 99,
+     "h": 26.6,
+     "font_pt": 8
+    },
+    "IFU-SU": {
+     "x": 3,
+     "y": 118.2,
+     "w": 99,
+     "h": 13.1,
+     "font_pt": 8
+    },
+    "IFU-STORAGE": {
+     "x": 3,
+     "y": 132.5,
+     "w": 99,
+     "h": 13.1,
+     "font_pt": 8
+    },
+    "IFU-SYMKEY": {
+     "x": 3,
+     "y": 146.8,
+     "w": 99,
+     "h": 26.6,
+     "font_pt": 8
+    },
+    "IFU-RX": {
+     "x": 3,
+     "y": 174.6,
+     "w": 99,
+     "h": 6.3,
+     "font_pt": 8
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-IFU",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  },
+  {
+   "layout": "LAY-GLOSSARY-US",
+   "template": "TPL-GLOSSARY-US",
+   "label": {
+    "w_mm": 105,
+    "h_mm": 54.4
+   },
+   "padding_mm": 0.6,
+   "line_height": 1.2,
+   "min_font_pt": 6,
+   "barcode": {
+    "symbology": "GS1 DataMatrix",
+    "min_module_mm": 0.25
+   },
+   "boxes": {
+    "GL-STSYM": {
+     "x": 3,
+     "y": 3,
+     "w": 22,
+     "h": 7,
+     "font_pt": 8
+    },
+    "GL-SU": {
+     "x": 3,
+     "y": 11.2,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "GL-REF": {
+     "x": 3,
+     "y": 18.1,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "GL-LOT": {
+     "x": 3,
+     "y": 25,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "GL-EXP": {
+     "x": 3,
+     "y": 31.9,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "GL-MFR": {
+     "x": 3,
+     "y": 38.8,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    },
+    "GL-TEMP": {
+     "x": 3,
+     "y": 45.7,
+     "w": 99,
+     "h": 5.7,
+     "font_pt": 7
+    }
+   },
+   "change_note": "Initial approved layout",
+   "meta": {
+    "source_system": "Labeling",
+    "record_id": "LAY-GLOSSARY-US",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+   }
+  }
+ ],
  "templates": [
   {
    "template": "TPL-POUCH-EU",
@@ -9954,6 +11007,86 @@
    }
   }
  ],
+ "termbase": {
+  "_note": "Synthetic approved termbase: safety and warning terms that must appear consistently in every language version of a text block.",
+  "languages": [
+   "EN",
+   "DE",
+   "FR"
+  ],
+  "terms": [
+   {
+    "id": "T-WARN",
+    "EN": "Warning",
+    "DE": "Warnung",
+    "FR": "Avertissement"
+   },
+   {
+    "id": "T-SINGLEUSE",
+    "EN": "single use",
+    "DE": "Einmalgebrauch",
+    "FR": "usage unique"
+   },
+   {
+    "id": "T-NOREUSE",
+    "EN": "Do not reuse",
+    "DE": "Nicht wiederverwenden",
+    "FR": "Ne pas réutiliser"
+   },
+   {
+    "id": "T-NORESTER",
+    "EN": "Do not resterilise",
+    "DE": "Nicht resterilisieren",
+    "FR": "Ne pas restériliser"
+   },
+   {
+    "id": "T-STERILE",
+    "EN": "sterile",
+    "DE": "steril",
+    "FR": "stérile"
+   },
+   {
+    "id": "T-EO",
+    "EN": "ethylene oxide",
+    "DE": "Ethylenoxid",
+    "FR": "oxyde d'éthylène"
+   },
+   {
+    "id": "T-GAMMA",
+    "EN": "gamma irradiation",
+    "DE": "Gammabestrahlung",
+    "FR": "irradiation gamma"
+   },
+   {
+    "id": "T-KEEPDRY",
+    "EN": "Keep dry",
+    "DE": "Trocken aufbewahren",
+    "FR": "Conserver au sec"
+   },
+   {
+    "id": "T-LATEX",
+    "EN": "natural rubber latex",
+    "DE": "Naturkautschuklatex",
+    "FR": "latex de caoutchouc naturel"
+   },
+   {
+    "id": "T-RESIDUE",
+    "EN": "residues",
+    "DE": "Rückständen",
+    "FR": "résidus"
+   }
+  ],
+  "meta": {
+   "source_system": "Translation",
+   "record_id": "TERMBASE-LL",
+   "revision": "1",
+   "approval_state": "approved",
+   "retrieved_at": "2026-12-01T09:00:00Z",
+   "effective_from": "2026-01-01",
+   "effective_to": null,
+   "superseded": false
+  }
+ },
  "translations": [
   {
    "content_block": "CB-STERIL-ethylene_oxide",

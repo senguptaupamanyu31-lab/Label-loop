@@ -1,0 +1,80 @@
+{
+  "_note": "Synthetic, RA/labeling-approved vocabulary for turning a typed change request into a PROPOSED structured change. A human always confirms.",
+  "products": [
+    {
+      "item": "LL-100",
+      "terms": [
+        "ll-100",
+        "ll100",
+        "ll 100",
+        "catheter kit"
+      ]
+    }
+  ],
+  "attributes": [
+    {
+      "attribute": "ATT-STMETHOD",
+      "terms": [
+        "sterilisation method",
+        "sterilization method",
+        "sterilisation",
+        "sterilization",
+        "sterilise",
+        "sterilize",
+        "sterilised",
+        "sterilized",
+        "steriliser",
+        "sterilizer"
+      ],
+      "values": {
+        "ethylene_oxide": [
+          "ethylene oxide",
+          "ethylene-oxide",
+          "eto",
+          "eo"
+        ],
+        "gamma_irradiation": [
+          "gamma irradiation",
+          "gamma radiation",
+          "gamma"
+        ]
+      }
+    },
+    {
+      "attribute": "ATT-STORAGE",
+      "terms": [
+        "storage temperature",
+        "storage condition",
+        "storage"
+      ],
+      "values": {}
+    }
+  ],
+  "from_cues": [
+    "from",
+    "replace",
+    "replacing",
+    "instead of",
+    "currently",
+    "was"
+  ],
+  "to_cues": [
+    "to",
+    "with",
+    "into",
+    "->",
+    "→",
+    "now",
+    "becomes"
+  ],
+  "meta": {
+    "source_system": "RA",
+    "record_id": "CHANGE-VOCAB",
+    "revision": "1",
+    "approval_state": "approved",
+    "retrieved_at": "2026-12-01T09:00:00Z",
+    "effective_from": "2026-01-01",
+    "effective_to": null,
+    "superseded": false
+  }
+}

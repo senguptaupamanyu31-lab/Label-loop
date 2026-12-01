@@ -10,7 +10,7 @@ function fresh(): Any {
 function load(): Any {
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) { const st = JSON.parse(raw); if (st && st.src && st.src.template_layouts) return st; } // saved before the artwork layouts existed: start fresh
   } catch { /* storage unavailable or corrupt: start fresh */ }
   return fresh();
 }
@@ -134,19 +134,23 @@ export function useStore() {
 export function useActions() {
   const { S, P, F, act, d } = useStore();
   return {
-    confirmIntake: () => act(`Change intake confirmed by ${P.labeling_lead} (labeling lead, fictional)`, () => E.confirmIntake(S, P.labeling_lead)),
-    runChecks: () => act(`Stage 4 checks run by ${P.labeling_specialist} (fictional)`, () => E.runChecks(S, P.labeling_specialist)),
+    confirmIntake: () => act(`Change intake confirmed by ${P.labeling_lead}, labeling lead`, () => E.confirmIntake(S, P.labeling_lead)),
+    confirmTyped: (text: string) => act(`Typed change request confirmed by ${P.labeling_lead}, labeling lead; intake started on the PLM change order`, () => E.confirmTypedIntake(S, P.labeling_lead, text)),
+    runChecks: () => act(`Stage 4 checks run by ${P.labeling_specialist}`, () => E.runChecks(S, P.labeling_specialist)),
     t2Accept: (el: string) => act(`Reviewer acceptance recorded for ${el}. Not a link yet: data-owner approval still needed`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "accept", F.fixture_S2_decisions.reviewer_acceptance.reason)),
     t2Reject: (el: string, reason: string) => act(`Suggestion for ${el} rejected by the reviewer`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "reject", reason)),
     ownerApprove: () => act(`Data owner ${P.data_owner_dependencies} approved the versioned link; impact recomputed`, () => E.t2DataOwnerApprove(S, P.data_owner_dependencies, F.fixture_S2_decisions.data_owner_approval)),
     stewardS5: () => act(`Data steward updated the shipper inventory (rev ${F.fixture_S5_inventory_update.meta.revision}) with its validation record`, () => E.stewardInventoryUpdate(S, P.data_steward, F.fixture_S5_inventory_update)),
     templateFixS3: () => act(`Template ${F.fixture_S3_template_fix.template} revised to rev ${F.fixture_S3_template_fix.revision}. Re-run checks to verify`, () => E.applyTemplateRevision(S, P.labeling_specialist, F.fixture_S3_template_fix)),
     reimportS4: () => act("Re-import of the stale EU RIM record evaluated against the freshness policy", () => { const r = E.reimport(S, P.data_steward, F.fixture_S4_rim_reimport); if (!r.every((x: Any) => x.accepted)) throw new Error("Re-import rejected: " + r.flatMap((x: Any) => x.reasons).join("; ")); }),
-    raDecide: (m: string) => act(`RA decision recorded for ${m} by ${P.ra_approver} (fictional, from the predefined decision fixture)`, () => E.recordRaDecision(S, P.ra_approver, m, F.fixture_S7_ra_decision.decisions[m])),
+    raDecide: (m: string) => act(`RA decision recorded for ${m} by ${P.ra_approver}, from the predefined decision fixture`, () => E.recordRaDecision(S, P.ra_approver, m, F.fixture_S7_ra_decision.decisions[m])),
     ack: (id: string) => act("Difference acknowledged", () => E.acknowledge(S, P.labeling_specialist, id)),
-    ackAll: () => act("All differences acknowledged", () => { for (const x of d.pack.diffs) if (!x.acknowledged) E.acknowledge(S, P.labeling_specialist, x.id); }),
+    // Demo guide helper: acknowledges the NEXT single difference only (no bulk acknowledgement).
+    ackNext: () => { const x = d.pack.diffs.find((y: Any) => !y.acknowledged); return act(x ? `Difference acknowledged: ${x.item} × ${x.market} · ${x.element}` : "Nothing left to acknowledge", () => { if (!x) throw new Error("Every difference is already acknowledged"); E.acknowledge(S, P.labeling_specialist, x.id); }); },
     seeded: (r: "caught" | "missed") => act(`Seeded test label result recorded: ${r}`, () => E.recordSeededResult(S, P.labeling_lead, r)),
     sign: (role: "ra_approver" | "qa_approver") => act(`SIMULATED ${role === "ra_approver" ? "RA" : "QA"} e-signature recorded (not a validated signature)`, () => E.simulatedSign(S, P[role], role)),
+    layoutS9: () => act(`${F.fixture_S9_layout_change.layout} revised to rev ${F.fixture_S9_layout_change.meta.revision} (artwork-only change; no text record changed). Re-run checks`, () => E.applyLayoutRevision(S, P.labeling_specialist, F.fixture_S9_layout_change)),
+    layoutFixS9: () => act(`${F.fixture_S9_layout_fix.layout} corrected to rev ${F.fixture_S9_layout_fix.meta.revision}. Re-run checks to verify`, () => E.applyLayoutRevision(S, P.labeling_specialist, F.fixture_S9_layout_fix)),
     plmBumpS8: () => act(`PLM revised ${F.fixture_S8_plm_revision_bump.attribute} to rev ${F.fixture_S8_plm_revision_bump.meta.revision} after checks (simulated source change)`, () => E.applyPlmRevision(S, "PLM (simulated)", F.fixture_S8_plm_revision_bump)),
     release: (m: string) => act(`${m} released by ${P.qa_approver} after the gate re-checked every condition`, () => E.release(S, P.qa_approver, m)),
   };

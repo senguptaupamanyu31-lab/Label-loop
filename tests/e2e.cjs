@@ -75,8 +75,14 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   check("S7: both RA questions decided by RA", (await p.locator('[data-testid="ra-EU"]').innerText()).includes("decided") && (await p.locator('[data-testid="ra-US"]').innerText()).includes("decided"));
   await go("/release"); t = await text();
   check("Readiness still BLOCKED until human review complete", t.includes("Human review incomplete"));
-  // ack, seeded
-  await doStep(); await doStep();
+  // ack (one difference per click, no bulk acknowledgement), then seeded
+  await go("/review");
+  check("No bulk 'Acknowledge all' control exists", (await p.getByText(/Acknowledge all/i).count()) === 0);
+  const nDiffs = await p.locator('table:has(th:text("Before")) tbody tr').count();
+  let ackClicks = 0;
+  while (true) { await go("/guide"); const nxt = await p.locator('[data-testid="step-ack"]').evaluate((el) => el.className.includes("bg-yellow")); if (!nxt) break; await doStep(); ackClicks++; if (ackClicks > 60) break; }
+  check("Each difference acknowledged individually (one click per difference)", ackClicks === nDiffs && nDiffs > 0, `${ackClicks} clicks for ${nDiffs} differences`);
+  await doStep();
   await go("/release"); t = await text();
   check("READY FOR HUMAN APPROVAL after review complete", (t.match(/READY FOR HUMAN APPROVAL/g) || []).length >= 2);
   await doStep(); await go("/release"); t = await text();
@@ -84,6 +90,25 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   await doStep(); await go("/release"); t = await text();
   check("RELEASE-READY after both simulated signatures", (t.match(/RELEASE-READY/g) || []).length >= 2);
   await shot("07_release_ready");
+  // Negative: engine rejects release when human review is incomplete, even with every other condition clear
+  const KEY = "labelloop-demo-state-v2";
+  const saved = await p.evaluate((k) => localStorage.getItem(k), KEY);
+  for (const [name, mutate] of [["unacknowledged difference", "const id = Object.keys(st.acks)[0]; delete st.acks[id];"], ["missing seeded-label result", "st.seeded = null;"]]) {
+    const r = await p.evaluate(({ k, m }) => {
+      const st = JSON.parse(localStorage.getItem(k)); (new Function("st", m))(st);
+      localStorage.setItem(k, JSON.stringify(st));
+      const E = window.LabelLoop; const qa = st.src.demo_config.people.qa_approver;
+      const types = E.gate(st, "EU").conditions.map((c) => c.type);
+      let err = null; try { E.release(st, qa, "EU"); } catch (e) { err = e.message; }
+      return { types, err, released: !!st.releases.EU };
+    }, { k: KEY, m: mutate });
+    await p.reload(); await go("/release"); t = await text();
+    check(`Engine release() rejects ${name} with all other conditions clear`, r.err && /cannot be released/.test(r.err) && !r.released && r.types.join() === "review", `${r.types.join()} | ${r.err}`);
+    check(`UI shows BLOCKED with human-review condition and disables release (${name})`, (t.match(/BLOCKED/g) || []).length >= 2 && /Human review incomplete/.test(t) && await p.locator('[data-testid="release-EU"]').isDisabled());
+    await p.evaluate(({ k, v }) => localStorage.setItem(k, v), { k: KEY, v: saved }); await p.reload(); await p.waitForTimeout(300);
+  }
+  await go("/release"); t = await text();
+  check("Restored state is RELEASE-READY again", (t.match(/RELEASE-READY/g) || []).length >= 2);
   // S8
   await doStep(); await go("/release"); t = await text();
   check("S8: PLM change after checks blocks both markets via release-time re-check", (t.match(/BLOCKED/g) || []).length >= 2 && t.includes("Release-time re-check: inputs changed since RUN-2"));
@@ -113,6 +138,19 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   check("State persists across reload", (await text()).includes("Walkthrough complete"));
   await p.locator('[data-testid="reset"]').click(); await p.waitForTimeout(400);
   check("Reset returns to initial state", (await text()).includes("Next step: Confirm change intake"));
+  // Typed change request (after reset): wrong request cannot be confirmed; correct one starts intake on CO-1042
+  await go("/intake");
+  await p.fill('[data-testid="typed-request"]', "LL-100 sterilisation: gamma -> ethylene oxide");
+  await p.locator('[data-testid="typed-propose"]').click(); await p.waitForTimeout(200);
+  check("Typed request in the wrong direction finds no released change order; confirm disabled", /no matching released change order/i.test(await p.locator('[data-testid="typed-proposal"]').innerText()) && await p.locator('[data-testid="typed-confirm"]').isDisabled());
+  await p.fill('[data-testid="typed-request"]', "Switch the LL-100 catheter kit from EO sterilisation to gamma irradiation");
+  await p.locator('[data-testid="typed-propose"]').click(); await p.waitForTimeout(200);
+  const prop = await p.locator('[data-testid="typed-proposal"]').innerText();
+  check("Typed request proposes ATT-STMETHOD ethylene_oxide → gamma_irradiation matching CO-1042", /matches released CO-1042/i.test(prop) && prop.includes("ethylene_oxide") && prop.includes("gamma_irradiation"));
+  check("Proposing alone records nothing (human confirmation required)", (await text()).includes("Next step: Confirm change intake"));
+  await p.locator('[data-testid="typed-confirm"]').click(); await p.waitForTimeout(400);
+  await go("/evidence"); t = await text();
+  check("Labeling lead confirmation starts intake and is logged", t.includes("Typed change request confirmed") && t.includes("Change intake confirmed"));
   check("No page or console errors", errs.length === 0, errs.join(" | "));
   fs.writeFileSync(`${OUT}/e2e_results.json`, JSON.stringify(results, null, 1));
   console.log(`\n${results.filter((r) => r.ok).length} passed, ${results.filter((r) => !r.ok).length} failed`);

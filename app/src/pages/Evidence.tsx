@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import { Download, FileJson, FileText } from "lucide-react";
+import { FileJson, FileText, Fingerprint } from "lucide-react";
 import { useStore } from "../lib/store";
 import { E } from "../lib/engine";
 import { evidencePdf } from "../lib/pdf";
-import { Button, Card, KV, Note, PageHead, Pill, ReadinessBadge, SimTag } from "../components/ui";
+import { Button, Card, JumpNav, KV, Meta, Note, PageHead, ReadinessBadge, SimTag, StatusBadge } from "../components/ui";
+import { DataTable } from "../components/DataTable";
 
 function download(name: string, blob: Blob) {
   const url = URL.createObjectURL(blob);
@@ -15,6 +16,8 @@ export default function Evidence() {
   const { S, d, version } = useStore();
   const m = useMemo(() => E.manifest(S), [version]); // eslint-disable-line react-hooks/exhaustive-deps
   const stamp = m.generated_at.replace(/[-:]/g, "").slice(0, 13);
+  const src = m.source_records.map((r: any, i: number) => ({ ...r, _i: String(i) }));
+  const log = m.decisions.map((l: any, i: number) => ({ ...l, _i: String(i) }));
   return (
     <div>
       <PageHead crumb="Evidence pack" title="Evidence pack"
@@ -22,51 +25,88 @@ export default function Evidence() {
         right={<>
           <Button kind="secondary" icon={<FileJson size={15} />} onClick={() => download(`labelloop-evidence-${stamp}.json`, new Blob([JSON.stringify(m, null, 2)], { type: "application/json" }))} testId="dl-json">Download JSON</Button>
           <Button icon={<FileText size={15} />} onClick={() => download(`labelloop-evidence-${stamp}.pdf`, evidencePdf(m).output("blob"))} testId="dl-pdf">Download PDF</Button>
+        </>}
+        meta={<>
+          <Meta k="Change order">{m.change_order ? <span className="font-mono">{m.change_order}</span> : <StatusBadge tone="amber">intake not confirmed</StatusBadge>}</Meta>
+          <Meta k="Generated at"><span className="font-mono text-[12px]">{m.generated_at}</span> <span className="text-ink-muted font-normal">(demo clock)</span></Meta>
+          {m.gates.map((g: any) => <Meta key={g.market} k={`${g.market} gate`}><ReadinessBadge label={d.readiness[g.market].label} /></Meta>)}
+          <Meta k="Decisions logged"><span className="num">{m.decisions.length}</span></Meta>
+          <Meta k="Check runs">{m.check_runs.map((r: any) => r.id).join(", ") || "none"}</Meta>
         </>} />
       <Note tone="orange">Prototype evidence on synthetic data. It is not a production-compliant audit trail: hashes are SHA-256 of each input collection and of the manifest, computed in the browser; nothing is cryptographically signed or chained, and approvals are simulated.</Note>
 
-      <div className="grid grid-cols-12 gap-4 mt-4">
-        <Card className="col-span-12 lg:col-span-6" title="Record">
+      <div className="mt-4" />
+      <JumpNav items={[
+        { id: "ev-summary", label: "Summary" }, { id: "ev-impact", label: "Impact", count: m.impact.length },
+        { id: "ev-sources", label: "Sources", count: m.source_records.length }, { id: "ev-hashes", label: "Input hashes", count: m.input_hashes.length },
+        { id: "ev-rules", label: "Requirements", count: m.rules.length }, { id: "ev-log", label: "Decision log", count: m.decisions.length },
+      ]} />
+
+      <div className="grid grid-cols-12 gap-4">
+        <Card id="ev-summary" className="col-span-12 lg:col-span-6" title="Record">
           <KV k="Title" v={m.title} />
-          <KV k="Change order" v={m.change_order || <Pill tone="amber">intake not confirmed</Pill>} />
+          <KV k="Change order" v={m.change_order || <StatusBadge tone="amber">intake not confirmed</StatusBadge>} />
           <KV k="Product / markets" v="LL-100 Catheter Kit (fictional) · EU, US" />
           <KV k="Generated at" v={<span className="mono">{m.generated_at} (demo clock)</span>} />
-          <KV k="Manifest SHA-256" v={<span className="mono break-all" data-testid="manifest-hash">{m.manifest_sha256}</span>} />
+          <KV k={<span className="flex items-center gap-1"><Fingerprint size={13} aria-hidden />Manifest SHA-256</span>} v={<span className="mono break-all bg-canvas border border-line rounded px-1.5 py-0.5 inline-block" data-testid="manifest-hash">{m.manifest_sha256}</span>} />
           <KV k="Check runs" v={m.check_runs.map((r: any) => r.id).join(", ") || "none"} />
           <KV k="Decisions logged" v={m.decisions.length} />
         </Card>
         <Card className="col-span-12 lg:col-span-6" title="Release-readiness result">
-          {m.gates.map((g: any) => <KV key={g.market} k={g.market} v={<span className="flex items-center gap-2"><ReadinessBadge label={d.readiness[g.market].label} /><span className="text-[12px] text-slate-500">gate {g.status} · {g.open_conditions} open gate condition(s)</span></span>} />)}
+          {m.gates.map((g: any) => <KV key={g.market} k={g.market} v={<span className="flex flex-wrap items-center gap-2"><ReadinessBadge label={d.readiness[g.market].label} /><span className="text-[12px] text-ink-muted">gate {g.status} · {g.open_conditions} open gate condition(s)</span></span>} />)}
           <KV k="RA decisions" v={Object.keys(m.ra_decisions).length ? Object.entries(m.ra_decisions).map(([k, v]: any) => `${k}: ${v.decision}`).join(" · ") : "none"} />
           <KV k="Approval" v={m.approval ? <span>{m.approval.signatures.map((s: any) => `${s.role} ${s.by}`).join(", ")} on {m.approval.runId} <SimTag>simulated</SimTag></span> : "none"} />
           <KV k="Seeded label" v={m.seeded_label ? `${m.seeded_label.result} (${m.seeded_label.by})` : "not recorded"} />
           <KV k="AI (T2)" v={`${m.t2.note}: ${m.t2.suggestions.map((s: any) => `${s.element} ${s.status}`).join("; ")}`} />
         </Card>
 
-        <Card className="col-span-12" pad={false} title="Impact classifications">
-          <table className="tbl"><thead><tr><th>Item</th><th>Market</th><th>Applicability</th><th>Outcome</th><th>Affected</th><th>Undetermined</th><th>Proof</th></tr></thead>
-            <tbody>{m.impact.map((r: any) => <tr key={r.item + r.market}><td className="mono">{r.item}</td><td>{r.market}</td><td>{r.applicability}</td><td>{r.outcome || "–"}</td><td className="mono">{r.affected.join(", ")}</td><td className="mono">{r.undetermined.join(", ")}</td><td className="text-[12px]">{r.proof}</td></tr>)}</tbody></table>
+        <Card id="ev-impact" className="col-span-12" pad={false} title="Impact classifications">
+          <DataTable rows={m.impact} rowKey={(r: any) => r.item + r.market} search={(r: any) => `${r.item} ${r.market} ${r.outcome || ""}`} searchLabel="Search item or outcome"
+            cols={[
+              { key: "i", header: "Item", cell: (r: any) => <span className="mono whitespace-nowrap">{r.item}</span>, sort: (r: any) => r.item },
+              { key: "m", header: "Market", cell: (r: any) => r.market, sort: (r: any) => r.market },
+              { key: "a", header: "Applicability", cell: (r: any) => r.applicability },
+              { key: "o", header: "Outcome", cell: (r: any) => r.outcome || "–", sort: (r: any) => r.outcome || "" },
+              { key: "af", header: "Affected", cell: (r: any) => <span className="mono">{r.affected.join(", ")}</span> },
+              { key: "u", header: "Undetermined", cell: (r: any) => <span className="mono">{r.undetermined.join(", ")}</span> },
+              { key: "p", header: "Proof", className: "text-[12px] min-w-[200px]", cell: (r: any) => r.proof },
+            ]} />
         </Card>
 
-        <Card className="col-span-12 lg:col-span-6" pad={false} title="Source systems, records and revisions" sub={`${m.source_records.length} records · ${m.rejected_records.length} rejected`}>
-          <div className="max-h-[360px] overflow-y-auto"><table className="tbl"><thead className="sticky top-0"><tr><th>System</th><th>Record</th><th>Rev</th><th>Retrieved</th><th /></tr></thead>
-            <tbody>{m.source_records.map((r: any, i: number) => <tr key={i}><td>{r.system}</td><td className="mono">{r.record_id}</td><td className="mono">{r.revision}</td><td className="mono">{r.retrieved_at}</td><td>{r.stale && <Pill tone="red">stale</Pill>}</td></tr>)}</tbody></table></div>
+        <Card id="ev-sources" className="col-span-12 xl:col-span-6" pad={false} title="Source systems, records and revisions" sub={`${m.source_records.length} records · ${m.rejected_records.length} rejected`}>
+          <DataTable rows={src} rowKey={(r: any) => r._i} maxHeight="420px" search={(r: any) => `${r.system} ${r.record_id}`} searchLabel="Search system or record"
+            cols={[
+              { key: "s", header: "System", cell: (r: any) => r.system, sort: (r: any) => r.system },
+              { key: "r", header: "Record", cell: (r: any) => <span className="mono">{r.record_id}</span>, sort: (r: any) => r.record_id },
+              { key: "v", header: "Rev", cell: (r: any) => <span className="mono">{r.revision}</span> },
+              { key: "t", header: "Retrieved", cell: (r: any) => <span className="mono whitespace-nowrap">{r.retrieved_at}</span>, sort: (r: any) => r.retrieved_at },
+              { key: "x", header: "", cell: (r: any) => r.stale && <StatusBadge tone="red">stale</StatusBadge> },
+            ]} />
         </Card>
-        <Card className="col-span-12 lg:col-span-6" pad={false} title="Input hashes (SHA-256)" sub="One per source collection and fixture">
-          <div className="max-h-[360px] overflow-y-auto"><table className="tbl"><thead className="sticky top-0"><tr><th>Collection</th><th>SHA-256</th></tr></thead>
-            <tbody>{m.input_hashes.map((f: any) => <tr key={f.file}><td className="mono">{f.file}</td><td className="mono text-[11px] break-all">{f.sha256}</td></tr>)}</tbody></table></div>
+        <Card id="ev-hashes" className="col-span-12 xl:col-span-6" pad={false} title="Input hashes (SHA-256)" sub="One per source collection and fixture">
+          <DataTable rows={m.input_hashes} rowKey={(f: any) => f.file} maxHeight="420px" search={(f: any) => f.file} searchLabel="Search collection"
+            cols={[
+              { key: "f", header: "Collection", cell: (f: any) => <span className="mono">{f.file}</span>, sort: (f: any) => f.file },
+              { key: "h", header: "SHA-256", className: "min-w-[240px]", cell: (f: any) => <span className="mono text-[11px] break-all">{f.sha256}</span> },
+            ]} />
         </Card>
 
-        <Card className="col-span-12" pad={false} title="Applicable requirements (rule versions)">
-          <table className="tbl"><thead><tr><th>Rule</th><th>Rev</th><th>Edition</th><th>Prototype scope</th></tr></thead><tbody>{m.rules.map((r: any) => <tr key={r.rule}><td className="mono">{r.rule}</td><td>{r.revision}</td><td>{r.edition}</td><td>{r.scope}</td></tr>)}</tbody></table>
+        <Card id="ev-rules" className="col-span-12" pad={false} title="Applicable requirements (rule versions)">
+          <div tabIndex={0} className="scroll-x"><table className="tbl"><thead><tr><th>Rule</th><th>Rev</th><th>Edition</th><th>Prototype scope</th></tr></thead><tbody>{m.rules.map((r: any) => <tr key={r.rule}><td className="mono whitespace-nowrap">{r.rule}</td><td>{r.revision}</td><td>{r.edition}</td><td className="min-w-[220px]">{r.scope}</td></tr>)}</tbody></table></div>
         </Card>
 
-        <Card className="col-span-12" pad={false} title="Decision log" sub="Every action, by fictional user and role">
-          <table className="tbl"><thead><tr><th>At</th><th>User</th><th>Role</th><th>Action</th><th>Detail</th></tr></thead>
-            <tbody>{m.decisions.length === 0 ? <tr><td colSpan={5} className="text-slate-500">No decisions yet.</td></tr> : m.decisions.map((l: any, i: number) => <tr key={i}><td className="mono whitespace-nowrap">{l.at}</td><td>{l.user}</td><td>{l.role}</td><td className="font-semibold">{l.action}</td><td className="text-[12px]">{l.detail}</td></tr>)}</tbody></table>
+        <Card id="ev-log" className="col-span-12" pad={false} title="Decision log" sub="Every action, by fictional user and role">
+          <DataTable rows={log} rowKey={(l: any) => l._i} empty="No decisions yet." search={(l: any) => `${l.user} ${l.role} ${l.action} ${l.detail}`} searchLabel="Search decisions"
+            cols={[
+              { key: "at", header: "At", cell: (l: any) => <span className="mono whitespace-nowrap">{l.at}</span>, sort: (l: any) => l.at },
+              { key: "u", header: "User", cell: (l: any) => l.user, sort: (l: any) => l.user },
+              { key: "r", header: "Role", cell: (l: any) => l.role, sort: (l: any) => l.role },
+              { key: "a", header: "Action", cell: (l: any) => <span className="font-semibold">{l.action}</span> },
+              { key: "d", header: "Detail", className: "text-[12px] min-w-[220px]", cell: (l: any) => l.detail },
+            ]} />
         </Card>
       </div>
-      <div className="mt-3 text-[12px] text-slate-500 flex items-center gap-1"><Download size={12} />Exports contain exactly the manifest shown here.</div>
+      <div className="mt-3 text-[12px] text-ink-muted">Exports contain exactly the manifest shown here.</div>
     </div>
   );
 }
