@@ -100,6 +100,7 @@ test("S9 on a fully released-ready state blocks EU release until fixed, re-check
   E.t2DataOwnerApprove(s, P.data_owner_dependencies, fx.fixture_S2_decisions.data_owner_approval);
   E.applyTemplateRevision(s, P.labeling_specialist, fx.fixture_S3_template_fix);
   for (const [m, d] of Object.entries(fx.fixture_S7_ra_decision.decisions)) E.recordRaDecision(s, P.ra_approver, m, d);
+  E.reimport(s, P.data_steward, fx.fixture_S10_rim_clearance.records);
   E.runChecks(s, P.labeling_specialist);
   for (const d of E.reviewPack(s).diffs) E.acknowledge(s, P.labeling_lead, d.id);
   E.recordSeededResult(s, P.labeling_lead, "caught");

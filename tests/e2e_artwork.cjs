@@ -55,6 +55,21 @@ const check = (name, ok, info) => { results.push({ name, ok: !!ok, info: info ||
   await go("/guide");
   check("Guide lists S9 as walked through", /S9[\s\S]{0,300}Walked through/.test(await p.evaluate(() => document.body.innerText)));
 
+  // live similarity ranker (3 Dec 2026)
+  await go("/review");
+  await p.waitForSelector('[data-testid="live-ranker"][data-neural="1"]', { timeout: 120000 }).catch(() => {});
+  const rk = await p.locator('[data-testid="live-ranker"] > .scroll-x tbody tr').evaluateAll((rs) => rs.map((r) => Array.from(r.cells).map((c) => c.innerText.trim())));
+  check("Live ranker lists IFU-RESIDUE first by the neural and the lexical score, marked not validated", rk.length >= 2 && rk[0][1] === "IFU-RESIDUE" && parseFloat(rk[0][2]) > parseFloat(rk[1][2]) && parseFloat(rk[0][3]) > parseFloat(rk[1][3]) && /not validated/i.test(rk[0][4]), JSON.stringify(rk.slice(0, 2)));
+
+  const ev = await p.locator('[data-testid="ranker-eval"]').innerText();
+  const evn = ev.replace(/\s+/g, " ");
+  check("Ranker leave-one-out result is shown with counts for the baseline and the neural model", /41 \/ 55 first/.test(evn) && /34 \/ 59 first/.test(evn) && /Neural model[^|]*49 \/ 55 first/.test(evn), evn.slice(0, 400));
+  // replay of 21 synthetic change orders
+  await go("/guide"); await p.click('[data-testid="replay-run"]'); await p.waitForSelector('[data-testid="replay-summary"]', { timeout: 30000 });
+  const rs = (await p.locator('[data-testid="replay-summary"]').innerText()).replace(/\s+/g, " ");
+  const rrows = await p.locator('[data-testid="replay-table"] tbody tr').count();
+  check("Replay runs in the browser: 21 change orders, 13 / 15 seeded defects blocked, 0 / 6 false alarms", rrows === 21 && /13 \/ 15/.test(rs) && /0 \/ 6/.test(rs) && /6 \/ 6/.test(rs), rs);
+
   // phone width
   await p.setViewportSize({ width: 375, height: 800 }); await go("/labels"); await ready();
   const ow = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

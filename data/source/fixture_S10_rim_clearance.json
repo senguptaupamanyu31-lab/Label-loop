@@ -1,0 +1,41 @@
+{
+  "_label": "S10 (synthetic): RIM records re-imported after Regulatory Affairs recorded clearance of CO-1042 in RIM. Fictional clearance; no real regulatory decision.",
+  "records": [
+    {
+      "market": "EU",
+      "device": "LL-100",
+      "status": "registered (CE, synthetic)",
+      "change_status": {
+        "CO-1042": "cleared"
+      },
+      "meta": {
+        "source_system": "RIM",
+        "record_id": "RIM-EU-LL100",
+        "revision": "R4",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T11:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    },
+    {
+      "market": "US",
+      "device": "LL-100",
+      "status": "cleared (synthetic 510(k) K000000, fictional)",
+      "change_status": {
+        "CO-1042": "cleared"
+      },
+      "meta": {
+        "source_system": "RIM",
+        "record_id": "RIM-US-LL100",
+        "revision": "R6",
+        "approval_state": "approved",
+        "retrieved_at": "2026-12-01T11:00:00Z",
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "superseded": false
+      }
+    }
+  ]
+}

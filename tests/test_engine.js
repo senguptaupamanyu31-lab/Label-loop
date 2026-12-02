@@ -46,7 +46,7 @@ function mini() {
       attr("ATT-STERILE", "yes"), attr("ATT-RX", "yes"), attr("ATT-STORAGE", "Store below 30 C", "C"), attr("ATT-AR", "AR GmbH, Berlin")] }],
     plm_packaging: [{ level: "PK-1", sterile_barrier: true, meta: M("PLM", "PK-1") }, { level: "PK-2", sterile_barrier: false, meta: M("PLM", "PK-2") }, { level: "PK-3", sterile_barrier: false, meta: M("PLM", "PK-3") }],
     erp_skus: [{ sku: "S-1", packaging_levels: ["PK-1", "PK-2"], sold_in: ["EU", "US"], meta: M("ERP", "S-1") }, { sku: "S-3", packaging_levels: ["PK-3"], sold_in: ["EU"], meta: M("ERP", "S-3") }],
-    rim_registrations: [{ market: "EU", meta: M("RIM", "RIM-EU-T", "R1") }, { market: "US", meta: M("RIM", "RIM-US-T", "R1") }],
+    rim_registrations: [{ market: "EU", change_status: { "CO-T": "cleared" }, meta: M("RIM", "RIM-EU-T", "R1") }, { market: "US", change_status: { "CO-T": "cleared" }, meta: M("RIM", "RIM-US-T", "R1") }],
     eqms_changes: [], labeling_items: items,
     templates: items.map((i) => ({ template: i.template, item: i.item, slots: [...slots[i.item]], overrides: {}, meta: M("Labeling", i.template, "1") })),
     content_inventories: items.map((i) => ({ item: i.item, expected_elements: slots[i.item], meta: M("Labeling", "INV-" + i.item) })),
@@ -396,6 +396,177 @@ test("typed request: only the labeling lead confirms; engine re-parses and start
   assert.strictEqual(s.intake.request.text, t);
   assert.ok(s.log.some((l) => l.action === "Typed change request confirmed"));
   assert.ok(s.log.some((l) => l.action === "Change intake confirmed"));
+});
+
+// ---- 3 Dec 2026: regulatory clearance gate (S10), segregation of duties, live ranker
+const demo = () => { const b = JSON.parse(JSON.stringify(require("../data/LabelLoop_synthetic_data_bundle.json"))); return { s: E.createState(b), b, P: b.demo_config.people }; };
+function demoReady(o) {
+  const { s, P } = o, fx = s.src;
+  E.confirmIntake(s, P.labeling_lead);
+  E.reimport(s, P.data_steward, fx.fixture_S4_rim_reimport);
+  E.stewardInventoryUpdate(s, P.data_steward, fx.fixture_S5_inventory_update);
+  E.t2ReviewerDecision(s, P.labeling_lead, fx.fixture_S2_decisions.reviewer_acceptance.element, "accept", "relevant");
+  E.t2DataOwnerApprove(s, P.data_owner_dependencies, fx.fixture_S2_decisions.data_owner_approval);
+  E.applyTemplateRevision(s, P.labeling_specialist, fx.fixture_S3_template_fix);
+  for (const [m, d] of Object.entries(fx.fixture_S7_ra_decision.decisions)) E.recordRaDecision(s, P.ra_approver, m, d);
+  E.runChecks(s, P.labeling_specialist);
+  for (const d of E.reviewPack(s).diffs) E.acknowledge(s, P.labeling_lead, d.id);
+  E.recordSeededResult(s, P.labeling_lead, "caught");
+}
+test("S10: a change not cleared in RIM blocks release in each market even with every approval given", () => {
+  const o = demo(); demoReady(o); const { s, P } = o;
+  E.simulatedSign(s, P.ra_approver, "ra_approver"); E.simulatedSign(s, P.qa_approver, "qa_approver");
+  for (const m of ["EU", "US"]) {
+    const c = E.gate(s, m).conditions;
+    assert.deepStrictEqual(c.map((x) => x.type), ["clearance"], m + ": " + c.map((x) => x.text).join(" | "));
+    assert.match(c[0].text, /pending RA assessment/);
+    assert.strictEqual(E.readiness(s, m).label, "BLOCKED");
+    assert.throws(() => E.release(s, P.qa_approver, m), /BLOCKED/);
+  }
+  E.reimport(s, P.data_steward, [s.src.fixture_S10_rim_clearance.records[0]]); // EU only
+  assert.strictEqual(E.readiness(s, "EU").label, "RELEASE-READY");
+  assert.strictEqual(E.readiness(s, "US").label, "BLOCKED");
+  E.reimport(s, P.data_steward, [s.src.fixture_S10_rim_clearance.records[1]]);
+  E.release(s, P.qa_approver, "EU"); E.release(s, P.qa_approver, "US");
+  assert.ok(s.releases.EU && s.releases.US);
+});
+test("S10 fails closed: no status for the change, or no RIM record, blocks", () => {
+  const o = demo(); const { s } = o;
+  s.src.rim_registrations.find((r) => r.market === "US").change_status = {};
+  assert.match(E.gate(s, "US").conditions.find((c) => c.type === "clearance").text, /none recorded/);
+  s.src.rim_registrations = s.src.rim_registrations.filter((r) => r.market !== "EU");
+  assert.match(E.gate(s, "EU").conditions.find((c) => c.type === "clearance").text, /no single current RIM record/);
+});
+test("segregation of duties: reviewer cannot approve own acceptance as data owner", () => {
+  const o = demo(); const { s, b, P } = o;
+  s.src.demo_config.people.data_owner_dependencies = P.labeling_lead;
+  E.confirmIntake(s, P.labeling_lead);
+  E.t2ReviewerDecision(s, P.labeling_lead, s.src.fixture_S2_decisions.reviewer_acceptance.element, "accept", "relevant");
+  assert.throws(() => E.t2DataOwnerApprove(s, P.labeling_lead, s.src.fixture_S2_decisions.data_owner_approval), /Segregation of duties/);
+});
+test("segregation of duties: an author or reviewer cannot sign; RA and QA must differ", () => {
+  let o = demo(); o.s.src.demo_config.people.ra_approver = o.P.labeling_specialist; o.P = o.s.src.demo_config.people; demoReady(o);
+  assert.throws(() => E.simulatedSign(o.s, o.P.ra_approver, "ra_approver"), /cannot approve it/);
+  o = demo(); o.s.src.demo_config.people.qa_approver = o.P.ra_approver; o.P = o.s.src.demo_config.people; demoReady(o);
+  E.simulatedSign(o.s, o.P.ra_approver, "ra_approver");
+  assert.throws(() => E.simulatedSign(o.s, o.P.qa_approver, "qa_approver"), /different people/);
+});
+test("live ranker: computed, deterministic, puts the one open element first, changes no outcome", () => {
+  const { s } = demo();
+  const before = JSON.stringify(E.impact(s));
+  const r = E.rankCandidates(s)[0], r2 = E.rankCandidates(s)[0];
+  assert.deepStrictEqual(r, r2);
+  assert.strictEqual(r.ranked[0].element, "IFU-RESIDUE");
+  assert.ok(r.ranked[0].score > 3 * r.ranked[1].score, `${r.ranked[0].score} vs ${r.ranked[1].score}`);
+  assert.strictEqual(r.ranked.filter((x) => x.status.startsWith("not validated")).length, 1);
+  assert.strictEqual(JSON.stringify(E.impact(s)), before);
+  // it responds to the text: remove the word and the score collapses
+  const blk = s.src.content_blocks.find((x) => JSON.stringify(x).includes("sterilant"));
+  const s2 = JSON.parse(JSON.stringify(s)); s2.src.translations.forEach((t) => { if (typeof t.text === "string") t.text = t.text.replace(/sterilant/g, "process"); });
+  s2.src.content_blocks.forEach((x) => { for (const k of Object.keys(x)) if (typeof x[k] === "string") x[k] = x[k].replace(/sterilant/g, "process"); });
+  const after = E.rankCandidates(s2)[0].ranked.find((x) => x.element === "IFU-RESIDUE");
+  assert.ok(!after || after.score < r.ranked[0].score / 2, JSON.stringify(after));
+});
+
+test("replay: 21 synthetic change orders; clean ones raise no false alarm; seeded defects blocked except the two documented residual-risk cases", () => {
+  const b = JSON.parse(JSON.stringify(require("../data/LabelLoop_synthetic_data_bundle.json")));
+  const r = E.replay(b);
+  assert.strictEqual(r.cases.filter((c) => c.error).length, 0, r.cases.filter((c) => c.error).map((c) => c.error).join("; "));
+  assert.deepStrictEqual([r.summary.change_orders, r.summary.clean, r.summary.clean_false_alarms, r.summary.clean_affected_correct], [21, 6, 0, 6]);
+  assert.deepStrictEqual([r.summary.seeded, r.summary.detected], [15, 13]);
+  const missed = r.cases.filter((c) => c.seeded && !c.detected);
+  assert.deepStrictEqual(missed.map((c) => c.limit).sort(), ["R2", "R3"]); // free-text dependencies with wrong or missing mapping data
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(E.replay(b).summary)), JSON.parse(JSON.stringify(r.summary))); // deterministic
+});
+test("gaps found by the replay stay fixed: unreconciled inventory on an affected item, and a bound element without a link", () => {
+  const { s } = demo();
+  const inv = s.src.content_inventories.find((x) => x.item === "LBL-POUCH-US"); inv.expected_elements = inv.expected_elements.filter((e) => e !== "PUS-RX");
+  assert.ok(E.gate(s, "US").conditions.some((c) => c.type === "impact" && /LBL-POUCH-US: content inventory not reconciled/.test(c.text)));
+  const o = demo(); o.s.src.dependency_links = o.s.src.dependency_links.filter((l) => !(l.from === "ATT-STMETHOD" && l.to_element === "GL-STSYM"));
+  o.s.src.mapping_validations = o.s.src.mapping_validations.filter((m) => !(m.element === "GL-STSYM" && m.attribute === "ATT-STMETHOD"));
+  o.s.src.mapping_validations.push({ element: "GL-STSYM", attribute: "ATT-STMETHOD", status: "validated_unlinked", reviewed_by: ["x", "y"], meta: JSON.parse(JSON.stringify(o.s.src.mapping_validations[0].meta)) });
+  assert.ok(E.gate(o.s, "US").conditions.some((c) => /GL-STSYM.*bound to ATT-STMETHOD/.test(c.text)));
+});
+test("ranker evaluation: leave-one-link-out counts are computed and stable", () => {
+  const { s } = demo();
+  const ev = E.evaluateRanker(s);
+  assert.deepStrictEqual([ev.warm.trials, ev.warm.top1, ev.warm.top3], [55, 41, 49]);
+  assert.deepStrictEqual([ev.cold.trials, ev.cold.top1, ev.cold.top3], [59, 34, 40]);
+});
+
+
+// ---- optional neural scores (3 Dec 2026). The engine never loads a model: these tests pass in toy vectors.
+// The real model is exercised in tests/test_ai.mjs.
+const toyVec = (t) => { const v = new Array(24).fill(0), x = String(t).toLowerCase(); for (let i = 0; i + 3 <= x.length; i++) { let h = 0; for (const ch of x.slice(i, i + 3)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; v[h % 24] += 1; } const n = Math.sqrt(v.reduce((a, y) => a + y * y, 0)) || 1; return v.map((y) => y / n); };
+test("ranker with supplied vectors: adds a neural rank, fuses it with the lexical rank, explains itself, and falls back when a vector is missing", () => {
+  const { s } = demo();
+  const before = JSON.stringify(E.impact(s));
+  const plain = E.rankCandidates(s)[0];
+  const r = E.rankCandidates(s, null, toyVec)[0];
+  assert.strictEqual(plain.neural, false); assert.strictEqual(r.neural, true);
+  assert.strictEqual(r.ranked.length, r.candidates); // every unlinked element is listed, not only lexical hits
+  for (const x of r.ranked) for (const k of ["rank", "rank_neural", "rank_lexical"]) assert.ok(Number.isInteger(x[k]) && x[k] >= 1 && x[k] <= r.candidates, `${x.element} ${k} ${x[k]}`);
+  assert.deepStrictEqual(r.ranked.map((x) => x.rank), r.ranked.map((x) => x.rank).slice().sort((a, b) => a - b)); // ordered by the fused rank
+  const lex = Object.fromEntries(plain.ranked.map((x) => [x.element, x.score]));
+  for (const x of r.ranked) assert.strictEqual(x.score, lex[x.element] || 0); // the lexical score is untouched by the vectors
+  assert.ok(r.ranked.every((x) => x.nearest && typeof x.nearest.text === "string" && Array.isArray(x.shared_words)));
+  // identical vectors for every text: all neural scores tie, ties count against the ranker, so the lexical order decides
+  const flat = E.rankCandidates(s, null, () => [1, 0, 0])[0];
+  assert.ok(flat.ranked.every((x) => x.rank_neural === flat.candidates));
+  assert.strictEqual(flat.ranked[0].element, "IFU-RESIDUE");
+  // a vector that singles out one element makes it the neural favourite and moves it up the fused order
+  const target = r.ranked[r.ranked.length - 1], parts = new Set();
+  const spy = (t) => { parts.add(t); return [0, 1, 0]; }; E.rankCandidates(s, null, spy);
+  const docTexts = new Set(r.ranked.map((x) => x.text));
+  const favour = (t) => (t === target.text || !docTexts.has(t) ? [1, 0, 0] : [0, 1, 0]);
+  const fav = E.rankCandidates(s, null, favour)[0];
+  assert.strictEqual(fav.ranked.find((x) => x.element === target.element).rank_neural <= fav.ranked.filter((x) => x.text === target.text).length, true);
+  // one missing vector: no neural result at all, never a partial one
+  const holes = (t) => (t === r.ranked[3].text ? undefined : toyVec(t));
+  assert.strictEqual(E.rankCandidates(s, null, holes)[0].neural, false);
+  assert.deepStrictEqual(E.rankCandidates(s, null, holes)[0].ranked, plain.ranked);
+  assert.strictEqual(JSON.stringify(E.impact(s)), before); // ranking changes no outcome
+  assert.strictEqual(E.elementTexts(s).length, 68);
+  const need = E.rankerTexts(s); assert.ok(need.length >= 40 && new Set(need).size === need.length && E.elementTexts(s).every((d) => need.includes(d.text))); // unique, and covers every element text
+});
+test("ranker evaluation with supplied vectors: neural and combined results beside the unchanged lexical one", () => {
+  const { s } = demo();
+  const a = E.evaluateRanker(s), b = E.evaluateRanker(s, null, toyVec);
+  assert.strictEqual(a.neural, null); assert.strictEqual(a.hybrid, null);
+  assert.deepStrictEqual([b.warm.top1, b.warm.top3, b.cold.top1, b.cold.top3], [41, 49, 34, 40]);
+  for (const k of ["neural", "hybrid"]) { assert.strictEqual(b[k].warm.trials, 55); assert.strictEqual(b[k].cold.trials, 59); assert.ok(b[k].warm.top1 <= b[k].warm.top3 && b[k].warm.top3 <= 55); }
+  assert.ok(b.trials.every((t) => t.rank_neural >= 1 && t.rank_hybrid >= 1 && t.rank_neural <= t.candidates));
+});
+test("reviewer decision can carry what the on-device model showed; the manifest says so; outcomes never depend on it", () => {
+  const run = { model: "Xenova/all-MiniLM-L6-v2", sha256: "a".repeat(64), runtime: "test", element: "IFU-RESIDUE", position: 1, candidates: 60, neural: 0.601, rank_neural: 1, lexical: 0.219, rank_lexical: 1, top_open_candidate: "IFU-RESIDUE" };
+  const a = demo(), b = demo(), c = demo();
+  E.t2ReviewerDecision(a.s, a.P.labeling_lead, "IFU-RESIDUE", "accept", "relevant");
+  E.t2ReviewerDecision(b.s, b.P.labeling_lead, "IFU-RESIDUE", "accept", "relevant", run);
+  E.t2ReviewerDecision(c.s, c.P.labeling_lead, "IFU-RESIDUE", "accept", "relevant", Object.assign({}, run, { sha256: "not-a-hash" })); // malformed evidence is dropped
+  const ma = E.manifest(a.s), mb = E.manifest(b.s), mc = E.manifest(c.s);
+  assert.deepStrictEqual([ma.t2.ran_live, ma.t2.note], [false, "T2: illustrative output, not a live model run"]);
+  assert.deepStrictEqual([mc.t2.ran_live, mc.t2.note], [false, "T2: illustrative output, not a live model run"]);
+  assert.strictEqual(mb.t2.ran_live, true);
+  assert.deepStrictEqual(mb.t2.model_runs.map((r) => [r.model, r.sha256, r.element, r.position, r.candidates]), [["Xenova/all-MiniLM-L6-v2", "a".repeat(64), "IFU-RESIDUE", 1, 60]]);
+  assert.ok(/on-device model Xenova\/all-MiniLM-L6-v2 placed it 1 of 60/.test(b.s.log[b.s.log.length - 1].detail));
+  assert.ok(!/on-device model/.test(a.s.log[a.s.log.length - 1].detail));
+  assert.strictEqual(a.s.t2["IFU-RESIDUE"].reviewer.model_run, undefined);
+  assert.strictEqual(JSON.stringify(E.impact(a.s)), JSON.stringify(E.impact(b.s))); // evidence only
+  assert.deepStrictEqual(E.gate(a.s, "EU").conditions.map((x) => x.type), E.gate(b.s, "EU").conditions.map((x) => x.type));
+  // evidence for a different element is refused
+  const d = demo(); E.t2ReviewerDecision(d.s, d.P.labeling_lead, "IFU-RESIDUE", "accept", "relevant", Object.assign({}, run, { element: "GL-MFR" }));
+  assert.strictEqual(d.s.t2["IFU-RESIDUE"].reviewer.model_run, undefined);
+});
+test("replay: the ranker measurement is optional, covers the five hidden-link cases and never changes the replay result", () => {
+  const b = () => JSON.parse(JSON.stringify(require("../data/LabelLoop_synthetic_data_bundle.json")));
+  const first = E.replay(b());
+  assert.strictEqual(first.ai, null); assert.ok(first.ai_texts.length > 20);
+  assert.deepStrictEqual(first.cases.filter((c) => c.target).map((c) => c.id), ["CO-R07", "CO-R18", "CO-R19", "CO-R20", "CO-R21"]);
+  const r = E.replay(b(), toyVec);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(r.summary)), JSON.parse(JSON.stringify(first.summary)));
+  assert.strictEqual(r.ai.hidden_link_cases, 5);
+  assert.deepStrictEqual(r.ai.missed_by_rules.map((m) => m.id), ["CO-R20", "CO-R21"]);
+  assert.ok(r.cases.filter((c) => c.ai).every((c) => c.ai.rank >= 1 && c.ai.rank <= c.ai.candidates));
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

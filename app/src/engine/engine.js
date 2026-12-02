@@ -1,6 +1,6 @@
 /* LabelLoop prototype engine — SYNTHETIC DEMO.
  * Deterministic logic only: applicability, impact, completeness, freshness, Stage 4 checks,
- * T2 decision flow (AI output is precomputed and labelled illustrative), RA decision state,
+ * T2 decision flow (the suggestion is a recorded fixture; an optional on-device model ranking can be attached to the reviewer's decision), RA decision state,
  * review pack, simulated approval, release gate with release-time re-check, evidence manifest.
  * Runs unchanged in the browser (global LabelLoop) and in Node (module.exports).
  * Principle: AI proposes. Deterministic checks verify. Humans release.
@@ -314,6 +314,10 @@
     const linked = v.dependency_links.some((l) => l.from === attr && l.to_element === el);
     if (linked) return { status: "linked" };
     const val = v.mapping_validations.find((m) => m.element === el && m.attribute === attr);
+    // Structural cross-check (found by the replay, 3 Dec 2026): the labeling record binds this element to the attribute,
+    // so a missing link is a data conflict, whatever a validation record says and whether or not the attribute is high-risk.
+    const rec = v.elementsById && v.elementsById[el];
+    if (rec && rec.binding && rec.binding.attribute === attr) return { status: "undetermined", reason: `${el} is bound to ${attr} in the labeling record but has no approved dependency link (conflict)` };
     if (v.isHighRisk(attr)) {
       if (val && val.status === "validated_unlinked") return { status: "validated_unlinked" };
       if (val && val.status === "validated_linked") return { status: "undetermined", reason: "Validation says linked but no approved link exists" };
@@ -827,11 +831,227 @@
     return out;
   }
 
-  function t2ReviewerDecision(state, user, element, decision, reason) {
+  // Live candidate ranker. Two scores per unlinked element:
+  //   lexical: TF-IDF cosine similarity on character 4-grams (classical statistical NLP, the baseline);
+  //   neural:  cosine similarity of sentence embeddings, when the caller supplies vec(text) -> unit vector.
+  // The engine never loads a model. In the browser the vectors come from an on-device model (app/src/engine/embedder.mjs);
+  // without them the function behaves exactly as before. The two ranks are combined by reciprocal rank fusion.
+  // The ranker only orders elements for a human to look at. It creates no link, validation or outcome.
+  function grams(text) { const out = {}; for (const w of String(text).toLowerCase().replace(/[^a-z\u00e0-\u00ff]+/g, " ").split(" ").filter((x) => x.length > 2)) { const p = "_" + w + "_"; for (let i = 0; i + 4 <= p.length; i++) { const g = p.slice(i, i + 4); out[g] = (out[g] || 0) + 1; } } return out; }
+  const RRF_K = 60; // reciprocal rank fusion constant (Cormack, Clarke and Buettcher 2009); the usual default, not tuned on this data
+  const vdot = (a, b) => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i] * b[i]; return t; };
+  function vcentroid(vs) { const o = new Array(vs[0].length).fill(0); for (const x of vs) for (let i = 0; i < o.length; i++) o[i] += x[i]; const n = Math.sqrt(o.reduce((t, x) => t + x * x, 0)) || 1; return o.map((x) => x / n); }
+  // pessimistic competition rank: ties count against the ranker; with zeroLast a zero score ranks last
+  const prank = (scores, i, zeroLast) => (zeroLast && !(scores[i] > 0) ? scores.length : scores.filter((x) => x >= scores[i]).length);
+  const vecAll = (vec, texts) => { if (typeof vec !== "function") return null; const o = texts.map((t) => vec(t)); return o.every((x) => x && x.length) ? o : null; };
+  const elText = (e) => (e.texts && (e.texts.EN || Object.values(e.texts)[0])) || (e.entries ? e.entries.map((x) => x.title).join(" ") : e.text) || "";
+  function rankerInputs(state, v, c) {
+    const a = c.attribute;
+    const imp = impact(state, v).filter((r) => r.applicability.status !== "not_applicable");
+    const pairs = uniq(imp.map((r) => r.item)).map((it) => ({ it, mk: imp.find((r) => r.item === it).market }));
+    const docs = [], seed = [];
+    const sm = a === "ATT-STMETHOD" && v.symbol_map ? v.symbol_map.sterility_by_method : {};
+    for (const { it, mk } of pairs) {
+      const now = render(state, it, mk, { view: v }), was = render(state, it, mk, { view: v, attrOverride: { [a]: c.from_value } });
+      for (const e of now.elements) {
+        const st = elementStatus(v, e.element, a);
+        if (st.status === "linked") { seed.push(elText(e)); const w = was.elements.find((x) => x.element === e.element); if (w) seed.push(elText(w)); }
+        else docs.push({ element: e.element, item: it, status: st.status === "validated_unlinked" ? "validated as unrelated" : "not validated (open)", text: elText(e) });
+      }
+    }
+    const attr = v.attributes[a] || {};
+    const head = [attr.name || a, c.from_value, c.to_value].concat(Object.values(sm).map((x) => x.title)).join(" ").replace(/_/g, " ");
+    return { docs, head, seed };
+  }
+  function rankCandidates(state, v, vec, opts) {
+    v = v || loadView(state); opts = opts || {};
+    const out = [];
+    for (const c of changedAttributes(state, v).filter((c) => opts.all_attributes || v.isHighRisk(c.attribute))) {
+      const a = c.attribute;
+      const { docs, head, seed } = rankerInputs(state, v, c);
+      const query = [head].concat(seed).join(" ").replace(/_/g, " ");
+      const all = docs.map((d) => grams(d.text)); const q = grams(query);
+      const df = {}; for (const g of all) for (const k of Object.keys(g)) df[k] = (df[k] || 0) + 1;
+      const idf = (k) => Math.log((all.length + 1) / ((df[k] || 0) + 1)) + 1;
+      const norm = (g) => Math.sqrt(Object.keys(g).reduce((s, k) => s + Math.pow(g[k] * idf(k), 2), 0)) || 1;
+      const qn = norm(q);
+      docs.forEach((d, i) => { const g = all[i]; let dot = 0; for (const k of Object.keys(g)) if (q[k]) dot += g[k] * idf(k) * q[k] * idf(k); d.score = +(dot / (norm(g) * qn)).toFixed(3); });
+      const lexMethod = "TF-IDF cosine similarity on character 4-grams of the English text; query = attribute name, old and new values, their symbol titles and the text of already-linked elements";
+      const parts = [head].concat(seed), pv = vecAll(vec, parts), dv = vecAll(vec, docs.map((d) => d.text));
+      if (!pv || !dv || !docs.length) {
+        out.push({ attribute: a, neural: false, method: lexMethod, candidates: docs.length, ranked: docs.filter((d) => d.score > 0).sort((x, y) => y.score - x.score || (x.element < y.element ? -1 : 1)) });
+        continue;
+      }
+      // neural: the query vector is the mean of the vectors of the same pieces the lexical query is built from
+      const qv = vcentroid(pv), uparts = uniq(parts), qg = grams(query);
+      const lex = docs.map((d) => d.score), neu = docs.map((d, i) => vdot(dv[i], qv));
+      docs.forEach((d, i) => {
+        d.neural = +neu[i].toFixed(3); d.rank_lexical = prank(lex, i, true); d.rank_neural = prank(neu, i, false);
+        d.rrf = 1 / (RRF_K + d.rank_lexical) + 1 / (RRF_K + d.rank_neural);
+        let best = null; for (const t of uparts) { const sim = vdot(dv[i], vec(t)); if (!best || sim > best.similarity) best = { text: t, similarity: sim }; }
+        d.nearest = { text: best.text, similarity: +best.similarity.toFixed(3) };
+        const contrib = uniq(String(d.text).toLowerCase().replace(/[^a-z\u00e0-\u00ff]+/g, " ").split(" ").filter((w) => w.length > 2)).map((w) => { const g = grams(w); return { w, c: Object.keys(g).reduce((t, k) => t + (qg[k] ? g[k] * idf(k) * qg[k] * idf(k) : 0), 0) }; }).filter((x) => x.c > 0).sort((x, y) => y.c - x.c);
+        d.shared_words = contrib.filter((x) => x.c >= 0.25 * contrib[0].c).slice(0, 3).map((x) => x.w);
+      });
+      const fused = docs.map((d) => d.rrf); docs.forEach((d, i) => { d.rank = prank(fused, i, false); });
+      out.push({ attribute: a, neural: true, method: lexMethod, neural_method: "cosine similarity of sentence embeddings; query vector = mean of the embeddings of the same pieces (attribute name with old and new values and symbol titles, and each already-linked element)", fusion: `reciprocal rank fusion of the lexical and neural ranks (k = ${RRF_K})`, candidates: docs.length, query_parts: uparts.length,
+        ranked: docs.slice().sort((x, y) => x.rank - y.rank || y.neural - x.neural || (x.element < y.element ? -1 : 1)) });
+    }
+    return out;
+  }
+  // English text of every element on every applicable labelling item, once per element.
+  function elementTexts(state, v) {
+    v = v || loadView(state);
+    const imp = impact(state, v).filter((r) => r.applicability.status !== "not_applicable"), docs = {};
+    for (const it of uniq(imp.map((r) => r.item))) for (const e of render(state, it, imp.find((r) => r.item === it).market, { view: v }).elements) docs[e.element] = { element: e.element, item: it, text: elText(e) };
+    return Object.values(docs);
+  }
+  // Every text the ranker and its evaluation need a vector for, in the current state.
+  function rankerTexts(state, v, opts) {
+    v = v || loadView(state); opts = opts || {};
+    const texts = [];
+    for (const c of changedAttributes(state, v).filter((c) => opts.all_attributes || v.isHighRisk(c.attribute))) { const r = rankerInputs(state, v, c); texts.push(r.head, ...r.seed, ...r.docs.map((d) => d.text)); }
+    if (!opts.live_only) {
+      for (const d of elementTexts(state, v)) texts.push(d.text);
+      for (const a of Object.keys(v.attributes)) texts.push(`${v.attributes[a].name || a} ${String(v.attributes[a].value).replace(/_/g, " ")}`);
+    }
+    return uniq(texts);
+  }
+
+  // ------------------------------------------------------------------ ranker evaluation and synthetic replay (3 Dec 2026)
+  // Leave-one-link-out: hide one approved link at a time and see where the ranker places the hidden element.
+  function evaluateRanker(state, v, vec) {
+    v = v || loadView(state);
+    const docs = {}; for (const d of elementTexts(state, v)) docs[d.element] = d;
+    const ids = Object.keys(docs), G = {}; ids.forEach((id) => (G[id] = grams(docs[id].text)));
+    const df = {}; for (const id of ids) for (const k of Object.keys(G[id])) df[k] = (df[k] || 0) + 1;
+    const idf = (k) => Math.log((ids.length + 1) / ((df[k] || 0) + 1)) + 1;
+    const norm = (g) => Math.sqrt(Object.keys(g).reduce((t, k) => t + Math.pow(g[k] * idf(k), 2), 0)) || 1;
+    const sim = (g, q, qn) => { let dot = 0; for (const k of Object.keys(g)) if (q[k]) dot += g[k] * idf(k) * q[k] * idf(k); return dot / (norm(g) * qn); };
+    const baseOf = (a) => `${v.attributes[a].name || a} ${String(v.attributes[a].value).replace(/_/g, " ")}`;
+    const dvs = vecAll(vec, ids.map((id) => docs[id].text)), bvs = vecAll(vec, Object.keys(v.attributes).map(baseOf));
+    const neural = !!(dvs && bvs), V = {}; if (neural) ids.forEach((id, i) => (V[id] = dvs[i]));
+    const trials = [];
+    for (const a of Object.keys(v.attributes)) {
+      const linked = uniq(v.dependency_links.filter((l) => l.from === a && docs[l.to_element]).map((l) => l.to_element));
+      if (linked.length < 1) continue;
+      const base = baseOf(a);
+      for (const hidden of linked) {
+        for (const mode of ["warm", "cold"]) {
+          // warm: other linked elements on OTHER labelling items seed the query; cold: attribute name and value only
+          const seeds = mode === "warm" ? linked.filter((e) => e !== hidden && docs[e].item !== docs[hidden].item) : [];
+          if (mode === "warm" && !seeds.length) continue;
+          const q = grams(base + " " + seeds.map((e) => docs[e].text).join(" ")), qn = norm(q);
+          const cands = ids.filter((id) => !linked.includes(id) || id === hidden);
+          const lex = cands.map((id) => sim(G[id], q, qn)), h = cands.indexOf(hidden);
+          const t = { attribute: a, hidden, mode, rank: prank(lex, h, true), candidates: cands.length }; // ties count against the ranker
+          if (neural) {
+            const qv = vcentroid([vec(base)].concat(seeds.map((e) => V[e])));
+            const neu = cands.map((id) => vdot(V[id], qv));
+            const fused = cands.map((id, i) => 1 / (RRF_K + prank(lex, i, true)) + 1 / (RRF_K + prank(neu, i, false)));
+            t.rank_neural = prank(neu, h, false); t.rank_hybrid = prank(fused, h, false);
+          }
+          trials.push(t);
+        }
+      }
+    }
+    const sum = (mode, key) => { const t = trials.filter((x) => x.mode === mode), r = t.map((x) => x[key]).sort((x, y) => x - y); return { trials: t.length, top1: t.filter((x) => x[key] <= 1).length, top3: t.filter((x) => x[key] <= 3).length, top5: t.filter((x) => x[key] <= 5).length, median_rank: r.length ? r[Math.floor((r.length - 1) / 2)] : null, mean_rank: r.length ? +(r.reduce((n, x) => n + x, 0) / r.length).toFixed(2) : null, avg_candidates: t.length ? Math.round(t.reduce((n, x) => n + x.candidates, 0) / t.length) : 0 }; };
+    return { warm: sum("warm", "rank"), cold: sum("cold", "rank"),
+      neural: neural ? { warm: sum("warm", "rank_neural"), cold: sum("cold", "rank_neural") } : null,
+      hybrid: neural ? { warm: sum("warm", "rank_hybrid"), cold: sum("cold", "rank_hybrid") } : null,
+      trials, note: "Synthetic labels share wording across items, which makes the warm setting easy. Not evidence of accuracy on real labels." };
+  }
+
+  // Replay of synthetic change orders with seeded defects. Each case starts from a clean, fully resolved state.
+  function replay(bundle, vec) {
+    const P = bundle.demo_config.people;
+    const base = createState(bundle); const fx = base.src;
+    confirmIntake(base, P.labeling_lead);
+    reimport(base, P.data_steward, fx.fixture_S4_rim_reimport);
+    stewardInventoryUpdate(base, P.data_steward, fx.fixture_S5_inventory_update);
+    t2ReviewerDecision(base, P.labeling_lead, fx.fixture_S2_decisions.reviewer_acceptance.element, "accept", "relevant");
+    t2DataOwnerApprove(base, P.data_owner_dependencies, fx.fixture_S2_decisions.data_owner_approval);
+    applyTemplateRevision(base, P.labeling_specialist, fx.fixture_S3_template_fix);
+    reimport(base, P.data_steward, fx.fixture_S10_rim_clearance.records);
+    const NEW = { "ATT-STMETHOD": "ethylene_oxide", "ATT-STORAGE": fx.fixture_S8_plm_revision_bump.new_value, "ATT-NAME": "LL-100 Catheter Kit Plus", "ATT-MFR": "LL Demo Medical Inc., 9 Sample Road, Springfield, USA (fictional)", "ATT-AR": "EU-AR Demo GmbH, Musterweg 7, Berlin, DE (fictional)", "ATT-MATERIALS": "Silicone; not made with natural rubber latex" };
+    const setChange = (st, n, attr) => {
+      const recs = st.src.plm_items[0].attributes; const cur = recs.find((r) => r.attribute === attr && !r.meta.superseded);
+      const rev = String.fromCharCode(cur.meta.revision.charCodeAt(0) + 1), id = `CO-R${String(n).padStart(2, "0")}`;
+      recs.filter((r) => r.attribute === attr).forEach((r) => (r.meta.superseded = true));
+      recs.push(Object.assign(clone(cur), { value: NEW[attr], meta: Object.assign(clone(cur.meta), { revision: rev, superseded: false }) }));
+      const co = st.src.plm_change_orders[0]; co.id = id; co.meta.record_id = id; co.title = `Replay: change ${attr}`;
+      co.attribute_changes = [{ attribute: attr, from_value: cur.value, to_value: NEW[attr], from_revision: cur.meta.revision, to_revision: rev }];
+      st.intake.change_order = id; st.ra = {}; st.t2 = st.t2 || {};
+      st.src.rim_registrations.forEach((r) => { r.change_status = Object.assign({}, r.change_status, { [id]: "cleared" }); });
+      return id;
+    };
+    // reference: which items carry an element derived from the attribute (the data's design mapping)
+    const refItems = (st, attr) => uniq(st.src.content_elements.filter((e) => e.derived_from.includes(attr)).map((e) => e.item)).sort();
+    const cases = [
+      ...Object.keys(NEW).map((a) => ({ attr: a, defect: null, name: `Clean change of ${a}` })),
+      { attr: "ATT-STMETHOD", name: "High-risk link removed (PEU-STTXT)", expect: "impact", target: "PEU-STTXT", defect: (st) => { st.src.dependency_links = st.src.dependency_links.filter((l) => !(l.from === "ATT-STMETHOD" && l.to_element === "PEU-STTXT")); st.src.mapping_validations = st.src.mapping_validations.filter((m) => !(m.element === "PEU-STTXT" && m.attribute === "ATT-STMETHOD")); } },
+      { attr: "ATT-STMETHOD", name: "Rendered element missing from inventory (pouch US)", expect: "impact", defect: (st) => { const i = st.src.content_inventories.find((x) => x.item === "LBL-POUCH-US"); i.expected_elements = i.expected_elements.filter((e) => e !== "PUS-RX"); } },
+      { attr: "ATT-STMETHOD", name: "Symbol hard-coded in a template (carton EU)", expect: "checks", defect: (st) => { st.src.templates.find((t) => t.template === "TPL-CARTON-EU" && !t.meta.superseded).overrides = { "CEU-STSYM": { type: "literal_symbol", clause: "5.2.4" } }; } },
+      { attr: "ATT-STMETHOD", name: "French translation of the new statement missing", expect: "checks", defect: (st) => { st.src.translations = st.src.translations.filter((t) => !(t.content_block === "CB-STERIL-ethylene_oxide" && t.language === "FR")); } },
+      { attr: "ATT-STORAGE", name: "Wrong UDI check digit in the UDI master (carton)", expect: "checks", defect: (st) => { const u = st.src.udi_master.find((x) => x.packaging_level === "PKG-CARTON"); u.di = u.di.slice(0, 13) + ((Number(u.di[13]) + 1) % 10); } },
+      { attr: "ATT-STORAGE", name: "Layout box too small for the text (pouch EU)", expect: "checks", defect: (st) => { st.src.template_layouts.find((l) => l.template === "TPL-POUCH-EU" && !l.meta.superseded).boxes["PEU-TEMP"].h = 2; } },
+      { attr: "ATT-NAME", name: "Stale ERP record", expect: "freshness", defect: (st) => { st.src.erp_skus[0].meta.retrieved_at = "2026-10-01T09:00:00Z"; } },
+      { attr: "ATT-NAME", name: "Unapproved translation record", expect: "metadata", defect: (st) => { st.src.translations.find((t) => t.language === "DE").meta.approval_state = "draft"; } },
+      { attr: "ATT-MFR", name: "Two current PLM records for the changed attribute", expect: "metadata", defect: (st) => { const r = st.src.plm_items[0].attributes; const c = r.find((x) => x.attribute === "ATT-MFR" && !x.meta.superseded); r.push(Object.assign(clone(c), { value: "Conflicting address", meta: Object.assign(clone(c.meta), { revision: "Z" }) })); } },
+      { attr: "ATT-AR", name: "Change not cleared in RIM (EU)", expect: "clearance", defect: (st, id) => { st.src.rim_registrations.find((r) => r.market === "EU" && !r.meta.superseded).change_status[id] = "pending RA assessment"; } },
+      { attr: "ATT-AR", name: "Source revised after checks (storage text)", expect: "recheck", after: (st) => { applyPlmRevision(st, "PLM (simulated)", fx.fixture_S8_plm_revision_bump); } },
+      { attr: "ATT-STORAGE", name: "Bound symbol on a non-high-risk attribute: link removed (PEU-TEMP)", expect: "impact", target: "PEU-TEMP", defect: (st) => { st.src.dependency_links = st.src.dependency_links.filter((l) => !(l.from === "ATT-STORAGE" && l.to_element === "PEU-TEMP")); } },
+      { attr: "ATT-STMETHOD", name: "Bound symbol: link removed and wrongly validated as unrelated (GL-STSYM)", expect: "impact", target: "GL-STSYM", defect: (st) => { st.src.dependency_links = st.src.dependency_links.filter((l) => !(l.from === "ATT-STMETHOD" && l.to_element === "GL-STSYM")); st.src.mapping_validations = st.src.mapping_validations.filter((m) => !(m.element === "GL-STSYM" && m.attribute === "ATT-STMETHOD")); st.src.mapping_validations.push({ element: "GL-STSYM", attribute: "ATT-STMETHOD", status: "validated_unlinked", reviewed_by: ["x", "y"], meta: clone(st.src.mapping_validations[0].meta) }); } },
+      { attr: "ATT-STMETHOD", name: "Free-text dependency wrongly validated as unrelated (IFU-RESIDUE)", expect: "impact", limit: "R2", target: "IFU-RESIDUE", defect: (st) => { st.src.dependency_links = st.src.dependency_links.filter((l) => !(l.from === "ATT-STMETHOD" && l.to_element === "IFU-RESIDUE")); st.src.mapping_validations = st.src.mapping_validations.filter((m) => !(m.element === "IFU-RESIDUE" && m.attribute === "ATT-STMETHOD")); st.src.mapping_validations.push({ element: "IFU-RESIDUE", attribute: "ATT-STMETHOD", status: "validated_unlinked", reviewed_by: ["x", "y"], meta: clone(st.src.mapping_validations[0].meta) }); } },
+      { attr: "ATT-MATERIALS", name: "Free-text dependency on a non-high-risk attribute: link removed (IFU-RESIDUE)", expect: "impact", limit: "R3", target: "IFU-RESIDUE", defect: (st) => { st.src.dependency_links = st.src.dependency_links.filter((l) => !(l.from === "ATT-MATERIALS" && l.to_element === "IFU-RESIDUE")); } },
+    ];
+    const out = [], aiTexts = [];
+    cases.forEach((c, i) => {
+      const st = clone(base); const id = setChange(st, i + 1, c.attr);
+      if (c.defect) c.defect(st, id);
+      let error = null, res = null, ai = null;
+      try {
+        runChecks(st, P.labeling_specialist);
+        if (c.after) c.after(st);
+        const v = loadView(st); const imp = impact(st, v);
+        const affected = uniq(imp.filter((r) => r.outcome === "affected").map((r) => r.item)).sort();
+        const conds = ["EU", "US"].flatMap((m) => gate(st, m, v).conditions).filter((x) => !["review", "approval", "ra"].includes(x.type));
+        res = { affected, types: uniq(conds.map((x) => x.type)).sort(), example: conds[0] ? conds[0].text : "" };
+        // Hidden-link cases: where does the candidate ranker place the element whose link was removed?
+        // Measured only. The ranker orders candidates for a person; it never changes an outcome or the gate.
+        if (c.target) {
+          aiTexts.push(...rankerTexts(st, v, { all_attributes: true, live_only: true }));
+          const rk = rankCandidates(st, v, vec, { all_attributes: true })[0];
+          const hit = rk && rk.neural ? rk.ranked.find((x) => x.element === c.target) : null;
+          if (hit) ai = { target: c.target, candidates: rk.candidates, rank_lexical: hit.rank_lexical, rank_neural: hit.rank_neural, rank: hit.rank, status: hit.status };
+        }
+      } catch (e) { error = e.message; }
+      const ref = refItems(base, c.attr);
+      const seeded = !!(c.defect || c.after);
+      const detected = seeded ? !!res && res.types.includes(c.expect) : null;
+      const falseAlarm = !seeded && !!res && res.types.length > 0;
+      const affectedOk = !!res && JSON.stringify(res.affected) === JSON.stringify(ref);
+      out.push({ id, attribute: c.attr, name: c.name, seeded, expect: c.expect || null, limit: c.limit || null, detected, false_alarm: falseAlarm, reference_items: ref, affected_items: res ? res.affected : [], affected_matches_reference: affectedOk, blocking_types: res ? res.types : [], example: res ? res.example : "", target: c.target || null, ai, error });
+    });
+    const seeded = out.filter((x) => x.seeded), clean = out.filter((x) => !x.seeded);
+    const hid = out.filter((x) => x.ai);
+    const aiSum = hid.length ? { hidden_link_cases: hid.length, top1: hid.filter((x) => x.ai.rank <= 1).length, top3: hid.filter((x) => x.ai.rank <= 3).length, neural_top1: hid.filter((x) => x.ai.rank_neural <= 1).length, lexical_top1: hid.filter((x) => x.ai.rank_lexical <= 1).length,
+      missed_by_rules: hid.filter((x) => !x.detected).map((x) => ({ id: x.id, target: x.ai.target, rank: x.ai.rank, rank_neural: x.ai.rank_neural, rank_lexical: x.ai.rank_lexical, candidates: x.ai.candidates, status: x.ai.status })),
+      note: "For the seeded cases that hide a dependency link: the rank the candidate ranker gives the hidden element among all unlinked elements. Measured only; the ranker never blocks or releases." } : null;
+    return { cases: out, ai_texts: uniq(aiTexts), ai: aiSum, summary: { change_orders: out.length, seeded: seeded.length, detected: seeded.filter((x) => x.detected).length, missed: seeded.filter((x) => !x.detected).map((x) => `${x.id} ${x.name}${x.limit ? ` (residual risk ${x.limit})` : ""}`), clean: clean.length, clean_false_alarms: clean.filter((x) => x.false_alarm).length, clean_affected_correct: clean.filter((x) => x.affected_matches_reference).length } };
+  }
+
+  // modelRun (optional): what an on-device model ranking showed for this element when the reviewer decided.
+  // The engine cannot re-run a model, so the values are stored as reported by the browser and labelled that way.
+  // They are evidence only: the decision, the link and the outcome never depend on them.
+  function t2ReviewerDecision(state, user, element, decision, reason, modelRun) {
     requireRole(state, user, "labeling_lead");
     if (decision === "reject" && !(reason && reason.trim())) throw new Error("Rejecting a T2 suggestion requires a reason");
-    const at = record(state, user, "labeling_lead", decision === "accept" ? "T2 suggestion accepted as relevant (reviewer acceptance)" : "T2 suggestion rejected", `${element}${reason ? ": " + reason : ""}`);
-    state.t2[element] = Object.assign(state.t2[element] || {}, { reviewer: { decision, reason, by: user, at } });
+    const m = modelRun && modelRun.model && /^[0-9a-f]{64}$/.test(String(modelRun.sha256)) && modelRun.element === element
+      ? { model: String(modelRun.model), sha256: String(modelRun.sha256), runtime: modelRun.runtime ? String(modelRun.runtime) : null, element, position: Number(modelRun.position), candidates: Number(modelRun.candidates), neural: Number(modelRun.neural), rank_neural: Number(modelRun.rank_neural), lexical: Number(modelRun.lexical), rank_lexical: Number(modelRun.rank_lexical), top_open_candidate: modelRun.top_open_candidate ? String(modelRun.top_open_candidate) : null }
+      : null;
+    const at = record(state, user, "labeling_lead", decision === "accept" ? "T2 suggestion accepted as relevant (reviewer acceptance)" : "T2 suggestion rejected", `${element}${reason ? ": " + reason : ""}${m ? ` · on-device model ${m.model} placed it ${m.position} of ${m.candidates}` : ""}`);
+    state.t2[element] = Object.assign(state.t2[element] || {}, { reviewer: Object.assign({ decision, reason, by: user, at }, m ? { model_run: m } : {}) });
   }
 
   function t2DataOwnerApprove(state, user, approval) {
@@ -839,6 +1059,7 @@
     const el = approval.new_link.to_element;
     const d = state.t2[el];
     if (!d || !d.reviewer || d.reviewer.decision !== "accept") throw new Error("Data-owner approval needs a prior reviewer acceptance");
+    if (d.reviewer.by === user) throw new Error("Segregation of duties: the reviewer who accepted a suggestion cannot also approve it as data owner");
     const linkId = approval.meta.record_id;
     state.src.dependency_links.push({ link: linkId, from: approval.new_link.from, to_element: el, meta: clone(approval.meta), approved_by: user });
     state.src.mapping_validations.push({ element: el, attribute: approval.new_link.from, status: approval.validation_status, reviewed_by: [d.reviewer.by, user], meta: Object.assign(clone(approval.meta), { record_id: `VAL/${el}/${approval.new_link.from}` }) });
@@ -960,6 +1181,9 @@
     if (!reviewPack(state).complete) throw new Error("Review pack is not complete (acknowledge every difference and record the seeded-label result)");
     if (!state.approval || state.approval.runId !== run.id) state.approval = { runId: run.id, signatures: [], confirmedAt: null, simulated: true };
     if (state.approval.signatures.some((s) => s.role === role)) return state.approval;
+    // Segregation of duties: author ≠ approver, and RA and QA must be different people.
+    if (state.log.some((l) => l.user === user && ["labeling_specialist", "labeling_lead"].includes(l.role))) throw new Error("Segregation of duties: a person who prepared or reviewed this change (labeling roles) cannot approve it");
+    if (state.approval.signatures.some((s) => s.by === user)) throw new Error("Segregation of duties: RA and QA approvals must come from different people");
     const at = record(state, user, role, "SIMULATED e-signature (not a validated signature)", `eQMS change record CR-77 (simulated), covering check run ${run.id}`);
     state.approval.signatures.push({ role, by: user, at });
     if (state.approval.signatures.length === 2) state.approval.confirmedAt = at;
@@ -978,7 +1202,10 @@
     for (const r of imp) {
       if (r.applicability.status === "conflict") add("applicability", `${r.item}: ${r.applicability.rule}`);
       if (r.outcome === "cannot_determine") add("impact", `${r.item}: cannot determine (${r.reasons.join("; ")})`);
-      else for (const u of r.undetermined) add("impact", `${u.element} (${r.item}): cannot determine; ${u.reason}`);
+      else {
+        for (const u of r.undetermined) add("impact", `${u.element} (${r.item}): cannot determine; ${u.reason}`);
+        if (r.completeness && r.completeness.reconciled === false) add("impact", `${r.item}: content inventory not reconciled with the template (${r.completeness.reason})`); // found by the replay, 3 Dec 2026
+      }
     }
     const run = lastRun(state);
     if (!run) add("checks", "Stage 4 checks not run");
@@ -989,6 +1216,13 @@
       if (drift.length) add("recheck", `Release-time re-check: inputs changed since ${run.id}. Re-run checks for ${drift.map((d) => d.item).join(", ")} (${uniq(drift.flatMap((d) => d.changes)).join("; ")})`);
     }
     for (const s of freshness(state, v).stale.filter((s) => !s.market || s.market === market)) add("freshness", `Stale source ${s.system} ${s.record_id} rev ${s.revision}: ${s.reason}`);
+    // Regulatory clearance of the change itself (S10): read from the market's current RIM record; anything but "cleared" blocks (fail closed).
+    const co0 = state.intake ? state.intake.change_order : ((v.plm_change_orders || [])[0] || {}).id;
+    if (co0) {
+      const rim = (v.rim_registrations || []).filter((x) => x.market === market);
+      const st = rim.length === 1 ? (rim[0].change_status || {})[co0] : undefined;
+      if (st !== "cleared") add("clearance", `Regulatory clearance of ${co0} not recorded in RIM for ${market} (RIM status: ${rim.length !== 1 ? "no single current RIM record" : st ? `"${st}"` : "none recorded"}). Labels for an uncleared change cannot be released`, "S10");
+    }
     for (const q of raQuestions(state, v).filter((q) => q.market === market && q.status === "open")) add("ra", `RA decision pending: ${q.question}`);
     // Human review is re-checked at the gate itself (not only when signing): every label difference
     // acknowledged and the seeded known-error label result recorded.
@@ -1055,7 +1289,13 @@
       rules: v.rules.map((r) => ({ rule: r.rule, revision: r.meta.revision, edition: r.edition, scope: r.prototype_scope })),
       impact: impact(state, v).map((r) => ({ item: r.item, market: r.market, applicability: r.applicability.status, outcome: r.outcome, affected: r.affected.map((a) => a.element), undetermined: r.undetermined.map((u) => u.element), proof: r.proof })),
       check_runs: state.checkRuns.map((run) => ({ id: run.id, at: run.at, by: run.by, results: run.results.map((c) => ({ item: c.item, market: c.market, check: c.check, rule: c.rule, rule_revision: c.rule_revision, status: c.status, detail: c.detail })) })),
-      t2: { ran_live: false, note: "T2: illustrative output, not a live model run", suggestions: t2.flatMap((t) => t.ai.suggestions.map((s) => ({ element: s.element, status: s.status }))) },
+      t2: (() => {
+        const sug = t2.flatMap((t) => t.ai.suggestions), list = sug.map((s) => ({ element: s.element, status: s.status }));
+        const runs = sug.map((s) => s.decisions && s.decisions.reviewer && s.decisions.reviewer.model_run).filter(Boolean);
+        return runs.length
+          ? { ran_live: true, note: "T2: candidate ranking computed on the reviewer's device by a sentence-embedding model when the reviewer decided, as reported by the browser. The model only orders candidates; it approves nothing", model_runs: runs, suggestions: list }
+          : { ran_live: false, note: "T2: illustrative output, not a live model run", suggestions: list };
+      })(),
       ra_decisions: state.ra, reminders: state.reminders,
       seeded_label: state.seeded,
       approval: state.approval ? Object.assign({ note: "Simulated e-signature; not a validated signature" }, state.approval) : null,
@@ -1069,6 +1309,6 @@
 
   const api = { createState, loadView, changeOrder, confirmIntake, applicability, completeness, impact, freshness, reimport, render, evaluateChecks, runChecks, lastRun, revisionDrift,
     t2View, t2ReviewerDecision, t2DataOwnerApprove, stewardInventoryUpdate, applyTemplateRevision, applyPlmRevision, raQuestions, recordRaDecision, reviewPack, acknowledge,
-    parseChangeRequest, confirmTypedIntake, recordSeededResult, artwork, layoutProof, applyLayoutRevision, simulatedSign, gate, readiness, release, manifest, util: { numberTokens, hasTerm, translationProblems, sha256, stableStringify, gtinCheckDigitOk, revNewer, textWidthMm, wrapText, dataMatrixModules } };
+    parseChangeRequest, confirmTypedIntake, recordSeededResult, artwork, layoutProof, applyLayoutRevision, rankCandidates, rankerTexts, elementTexts, evaluateRanker, replay, simulatedSign, gate, readiness, release, manifest, util: { numberTokens, hasTerm, translationProblems, sha256, stableStringify, gtinCheckDigitOk, revNewer, textWidthMm, wrapText, dataMatrixModules } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.LabelLoop = api;
 })(typeof window !== "undefined" ? window : globalThis);

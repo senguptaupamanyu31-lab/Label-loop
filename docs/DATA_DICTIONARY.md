@@ -1,6 +1,6 @@
 # Data dictionary
 
-Source: `data/LabelLoop_synthetic_data_bundle.json` (34 collections), built by `scripts/build_data.py` and `scripts/build_rules.py` into `data/source/*.json`. All values are synthetic; every person, company, registration and decision is fictional.
+Source: `data/LabelLoop_synthetic_data_bundle.json` (35 collections), built by `scripts/build_data.py` and `scripts/build_rules.py` into `data/source/*.json`. All values are synthetic; every person, company, registration and decision is fictional.
 
 ## The data contract (`meta`)
 
@@ -56,9 +56,10 @@ Every record read from a source system carries:
 | `fixture_S6_seeded_label` | S6 | Seeded copy of the US pouch label reading "LL-100 Cathter Kit" |
 | `fixture_S7_ra_decision` | S7 | Predefined fictional RA decisions for EU and US |
 | `fixture_S8_plm_revision_bump` | S8 | ATT-STORAGE rev D arriving after checks |
+| `fixture_S10_rim_clearance` | S10 | RIM-EU rev R4 and RIM-US rev R6 with CO-1042 marked cleared (fictional) |
 | `fixture_S9_layout_change` | S9 | LAY-POUCH-EU rev 2: sterility symbol moved beside the statement, statement box narrowed to 44 mm (checked against the EO wording) |
 | `fixture_S9_layout_fix` | S9 | LAY-POUCH-EU rev 3: statement box height corrected so every language prints |
-| `t2_illustrative_output` | S2 | Precomputed AI suggestion, labelled illustrative |
+| `t2_illustrative_output` | S2 | Recorded T2 suggestion for CO-1042. In the browser the on-device model reproduces its ranking live; shown as illustrative only when the model cannot load |
 
 ## User decisions
 

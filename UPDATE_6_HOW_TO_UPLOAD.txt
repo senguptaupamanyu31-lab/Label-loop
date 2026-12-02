@@ -1,0 +1,24 @@
+LabelLoop update 6 (3 Dec 2026): on-device AI model
+
+This zip holds every file changed since the artwork version, so it also contains updates 4 and 5.
+If you have not uploaded update 5 yet, you only need this one.
+
+HOW TO UPLOAD (GitHub website)
+1. Unzip. You get the folders app, data, docs, scripts, tests and the file README.md.
+2. Open the repository on github.com, press "Add file" > "Upload files".
+3. Drag app, data, docs, scripts, tests and README.md onto the page (all at once is fine: 43 files).
+   One of them is large: app/public/models/all-MiniLM-L6-v2/model_quantized.onnx (22 MB).
+   Wait until every file shows as uploaded before you press "Commit changes".
+4. Commit to main. No change to .github/workflows/pages.yml is needed.
+
+WHAT TO CHECK AFTERWARDS
+- Actions tab: the run is green.
+  "Acceptance run" still ends with { MATCH: 48, MANUAL: 7 }.
+  "Build the app" ends with "7 passed, 0 failed" (the on-device model tests).
+  If the build fails with "model file missing", the 22 MB file did not upload: upload it again.
+- Live site: after a few seconds the header chip (wide screens) or Demo guide > "On-device AI model"
+  says "AI model on this device". Review & approval > S2 then shows "placed 1 of 60, computed on this device".
+- Before presenting, open the site once on the presenting laptop so the 38 MB download is cached.
+
+NOT PART OF THE UPLOAD
+- This text file (it does no harm if it is uploaded too).

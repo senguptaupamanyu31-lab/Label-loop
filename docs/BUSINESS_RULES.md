@@ -53,6 +53,8 @@ Eleven configured rules (`requirement_library`), each with its own check:
 | CHK-RX-US | R-US-02 | "Rx only" present where ATT-RX = yes |
 | CHK-GLOSS-US | R-US-03 | Symbols-glossary reference present (presence check) |
 | CHK-UDI | R-GL-02 | GS1 parse, GTIN check digit, DI matches the UDI master for the packaging level |
+| Gate: regulatory clearance (S10) | RIM record per market | The market's single current RIM record must carry `change_status[<change order>] = "cleared"`. Pending, missing status or no record → blocked (fail closed). LabelLoop only reads RIM; clearance is recorded there by Regulatory Affairs |
+| Segregation of duties | Engine | Data-owner approver ≠ reviewer who accepted the suggestion; RA/QA signer has no labeling-role action on the change; RA signer ≠ QA signer |
 | CHK-ART-LAYOUT | R-GL-04 (internal quality rule) | On the current approved layout (`template_layouts`), every rendered element has a box; text, wrapped with Inter Regular metrics, fits its box (lines that would not print are quoted); boxes do not overlap or leave the label; text is at least the layout minimum (6 pt); the DataMatrix module size is at least the printer-spec minimum (0.25 mm, synthetic). No layout, or two current layouts → FAIL (fail closed). The layout revision is a checked input, so a layout change after checks triggers the release-time re-check (S9) |
 | CHK-TRANS-CONSIST | R-GL-03 (internal quality rule) | Every multilingual text block carries the same numbers and units in every language, and the approved termbase equivalent of each safety/warning term found in the English text (German compounds accepted). English-only items, and items with no multilingual block, are Not applicable. No termbase → FAIL (fail closed) |
 
@@ -61,7 +63,8 @@ Eleven configured rules (`requirement_library`), each with its own check:
 
 ## 8. T2 AI suggestion — `t2View`, `t2ReviewerDecision`, `t2DataOwnerApprove`
 - Rules narrow the scope to inventoried elements not yet validated for the high-risk changed attribute; a rules-only keyword baseline is computed alongside.
-- The AI output is precomputed and labelled illustrative (`live: false`).
+- The suggestion is a recorded fixture (`live: false` in the engine). In the browser an on-device model ranks the candidates and reproduces it; the engine never loads a model and no rule reads a model score.
+- `t2ReviewerDecision` accepts an optional model-run record (model id, SHA-256, position, scores). It is stored with the decision as evidence only when well formed and for the same element; decisions, links and outcomes never depend on it.
 - Reviewer (labeling lead) accepts, or rejects with a mandatory reason. Acceptance changes nothing.
 - Only the data owner, after an acceptance, can approve; that creates a versioned link and validation record, and impact is recomputed.
 - AI cannot approve a link, declare unaffected, decide applicability, clear a check, make a UDI decision or release.
@@ -89,4 +92,4 @@ Display states (`readiness`):
 - **RELEASED** — QA released it; the gate was re-evaluated at that moment
 
 ## 13. Evidence — `manifest`
-SHA-256 of every input collection (stable JSON), source records and revisions, rules and versions, impact, every check run, T2 status (`ran_live: false`), RA decisions, seeded-label result, approval (marked simulated), gate results, releases and the full decision log, plus a SHA-256 of the manifest itself. Nothing is signed or chained.
+SHA-256 of every input collection (stable JSON), source records and revisions, rules and versions, impact, every check run, T2 status (`ran_live: false`, or `true` with the recorded model run when the reviewer decided with the on-device ranking available), RA decisions, seeded-label result, approval (marked simulated), gate results, releases and the full decision log, plus a SHA-256 of the manifest itself. Nothing is signed or chained.

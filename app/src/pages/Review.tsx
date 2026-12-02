@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Sparkles, ShieldAlert, Check, X, PenLine, Database, Eye, CheckCircle2, Circle, ListChecks, Diff, ChevronRight } from "lucide-react";
 import { useActions, useStore } from "../lib/store";
 import { E } from "../lib/engine";
 import { Button, Card, KV, Note, PageHead, Pill, SimTag, StatusBadge, cx } from "../components/ui";
 import { Timeline } from "../components/Timeline";
+import { AiChip, LiveBadge, RankerEval, TryModel } from "../components/AiModel";
+import { AI_MODEL, useAi, vec } from "../lib/ai";
 
 type Task = { text: string; done: boolean; to: string };
 
@@ -31,6 +33,14 @@ export default function Review() {
   const a = useActions();
   const [reason, setReason] = useState("");
   const t2 = d.t2[0];
+  // The engine ranks with the lexical baseline alone until the on-device model has embedded every text it needs
+  // (the layout keeps those vectors warm); from then on each call also carries the neural score.
+  const ai = useAi();
+  const rankEval = useMemo(() => E.evaluateRanker(S, d.v, vec), [d, ai.phase, ai.vectors]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rank = useMemo(() => E.rankCandidates(S, d.v, vec)[0], [d, ai.phase, ai.vectors]); // eslint-disable-line react-hooks/exhaustive-deps
+  const docs = useMemo(() => E.elementTexts(S, d.v), [d]); // eslint-disable-line react-hooks/exhaustive-deps
+  const live = !!(rank && rank.neural);
+  const topOpen = live ? rank.ranked.find((x: any) => x.status.startsWith("not")) : null;
   const s5 = F.fixture_S5_inventory_update;
   const shipInv = S.src.content_inventories.find((c: any) => c.item === s5.item && !c.meta.superseded);
   const s5Done = shipInv.expected_elements.includes(s5.add_element);
@@ -91,8 +101,8 @@ export default function Review() {
         <div className="col-span-12 xl:col-span-9 space-y-4 min-w-0">
           {/* S2: T2 suggestion */}
           <Card id="sec-t2" icon={<Sparkles size={15} className="text-ai" />} title="S2 · Proposed dependency (T2)"
-            sub="Rules narrow the scope → bounded retrieval → AI ranks → reviewer accepts → data owner approves. Acceptance alone changes nothing."
-            right={<SimTag>AI output illustrative</SimTag>}>
+            sub="Rules narrow the scope → bounded retrieval → AI ranks → reviewer accepts → data owner approves. Acceptance alone changes nothing. The ranking model runs on this device."
+            right={<div className="flex flex-wrap items-center gap-2 justify-end"><AiChip />{!live && <SimTag>Suggestion recorded, not live</SimTag>}</div>}>
             {t2 && <>
               <div className="grid grid-cols-3 gap-2 mb-3 text-[12px]">
                 {[["Elements in applicable inventories", t2.coverage.inventoried], ["Validated unlinked (excluded)", t2.coverage.validated], ["Retrieved for review", t2.coverage.retrieved]].map(([k, v]) => (
@@ -101,10 +111,15 @@ export default function Review() {
               </div>
               {t2.ai.suggestions.map((s: any) => {
                 const rev = s.decisions.reviewer, own = s.decisions.owner, rejected = rev && rev.decision === "reject";
+                const pos = live ? rank.ranked.findIndex((x: any) => x.element === s.element) : -1;
+                const hit = pos >= 0 ? rank.ranked[pos] : null;
+                const lexHit = !live && rank ? rank.ranked.find((x: any) => x.element === s.element) : null;
+                const mr = rev && rev.model_run;
                 return (
                   <div key={s.element} className="border border-ai-line rounded-md" data-testid="t2-card">
                     <div className="flex flex-wrap items-center gap-2 px-3 py-2 bg-ai-bg/60 border-b border-ai-line rounded-t-md">
-                      <Pill tone="violet">AI proposal · rank {s.rank}</Pill><span className="mono font-semibold">{s.element}</span><span className="text-ink-muted text-[12px]">on {s.item}</span>
+                      <Pill tone="violet">{hit ? `AI proposal · placed ${pos + 1} of ${rank.candidates}` : `AI proposal · rank ${s.rank}`}</Pill><span className="mono font-semibold">{s.element}</span><span className="text-ink-muted text-[12px]">on {s.item}</span>
+                      <LiveBadge live={!!hit} />
                       <span className="ml-auto"><StatusBadge tone={s.status.startsWith("link approved") ? "green" : s.status.startsWith("rejected") ? "slate" : "amber"}>{s.status}</StatusBadge></span>
                     </div>
                     <div className="p-3">
@@ -113,15 +128,35 @@ export default function Review() {
                         { label: "Reviewer acceptance", state: rejected ? "stopped" : rev ? "done" : "now" },
                         { label: "Data-owner approval (versioned link)", state: rejected ? "stopped" : own ? "done" : rev ? "now" : "todo" },
                       ]} />
-                      <blockquote className="mt-3 text-[13px] bg-canvas border-l-2 border-ai pl-3 py-2 pr-2 italic">“{s.passage}”</blockquote>
+                      <blockquote className="mt-3 text-[13px] bg-canvas border-l-2 border-ai pl-3 py-2 pr-2 italic">“{hit ? hit.text : s.passage}”</blockquote>
                       <div className="mt-2">
                         <KV k="Proposed link" v={<span className="mono">{s.proposed_link.from} → {s.proposed_link.to_element}</span>} />
-                        <KV k="Model's stated reason" v={s.reason} />
+                        {hit ? <KV k="Why the model ranks it here" v={<span data-testid="t2-why">Closest in meaning to already-linked text “{hit.nearest.text}” (similarity <span className="num">{hit.nearest.similarity.toFixed(3)}</span>). Neural score <span className="num">{hit.neural.toFixed(3)}</span>, rank {hit.rank_neural}; lexical baseline <span className="num">{hit.score.toFixed(3)}</span>, rank {hit.rank_lexical}{hit.shared_words.length ? <>; word overlap with the change: <span className="mono">{hit.shared_words.join(", ")}</span></> : null}. Computed from the scores, not written by a model.</span>} />
+                          : mr ? <KV k="Model ranking at the decision" v={<span data-testid="t2-why">When the reviewer decided, the on-device model <span className="mono">{mr.model}</span> placed this element {mr.position} of {mr.candidates} (neural <span className="num">{Number(mr.neural).toFixed(3)}</span>, rank {mr.rank_neural}; lexical <span className="num">{Number(mr.lexical).toFixed(3)}</span>, rank {mr.rank_lexical}). Stored with the decision.</span>} />
+                          : <KV k="Recorded reason" v={<span data-testid="t2-why">{s.reason} <span className="text-ink-muted">(pre-written with the recorded suggestion; shown because the on-device model {own ? "ranking was not recorded with the decision" : "has not loaded"}{lexHit ? `; the lexical baseline places this element ${rank.ranked.indexOf(lexHit) + 1} of ${rank.candidates}` : ""})</span></span>} />}
+                        {live && topOpen && !own && <KV k="Live check" v={topOpen.element === s.element
+                          ? <span className="text-ok-fg" data-testid="t2-live-check">The on-device model's top open candidate is <span className="mono">{topOpen.element}</span>: the same element as the recorded suggestion.</span>
+                          : <span className="text-warn-fg" data-testid="t2-live-check">The on-device model's top open candidate is <span className="mono">{topOpen.element}</span>, which differs from the recorded suggestion shown here.</span>} />}
                         <KV k="In retrieved set" v={s.inRetrievedSet ? "yes (element not yet validated)" : "no"} />
                         <KV k="Rules-only keyword baseline" v={t2.baseline.filter((b: any) => b.suggested).map((b: any) => `${b.element} (${b.keywords.join(", ")})`).join("; ") || "no keyword hits"} />
                         <KV k="Reviewer decision" v={rev ? `${rev.decision} by ${rev.by} at ${rev.at}${rev.reason ? ` · ${rev.reason}` : ""}` : "none yet"} />
                         <KV k="Data-owner approval" v={own ? `${own.link} approved by ${own.by} at ${own.at}` : "none yet"} />
                       </div>
+                      {rank && (
+                        <div className="mt-3 border border-line rounded-md" data-testid="live-ranker" data-neural={live ? "1" : "0"}>
+                          <div className="flex flex-wrap items-center gap-2 px-3 py-2 bg-[#F8FAFC] border-b border-line"><span className="eyebrow">Live candidate ranker</span><Pill tone="green">computed now in your browser</Pill>
+                            {live ? <Pill tone="violet">neural language model + lexical baseline</Pill> : <Pill tone="slate">lexical baseline only · {ai.phase === "error" ? "model not loaded" : "model loading"}</Pill>}
+                            <span className="ml-auto text-[11.5px] text-ink-muted num">{rank.candidates} unlinked elements scored</span></div>
+                          <div className="scroll-x" tabIndex={0}><table className="tbl"><thead><tr><th>#</th><th>Element</th>{live && <th>Neural similarity</th>}<th>Lexical baseline</th><th>Mapping status</th><th>English text</th></tr></thead>
+                            <tbody>{rank.ranked.slice(0, 5).map((x: any, i: number) => (
+                              <tr key={x.element} className={x.status.startsWith("not") ? "[&>td]:bg-warn-bg/60" : ""}><td className="num">{i + 1}</td><td className="mono whitespace-nowrap">{x.element}</td>
+                                {live && <td className="whitespace-nowrap"><span className="inline-block h-2 rounded bg-ai align-middle mr-1.5" style={{ width: `${Math.max(4, Math.round(Math.max(0, x.neural) * 70))}px` }} /><span className="num">{x.neural.toFixed(3)}</span></td>}
+                                <td className="whitespace-nowrap"><span className="inline-block h-2 rounded bg-brand-600 align-middle mr-1.5" style={{ width: `${Math.max(4, Math.round((x.score / Math.max(0.001, ...rank.ranked.map((y: any) => y.score))) * 50))}px` }} /><span className="num">{x.score.toFixed(3)}</span></td>
+                                <td>{x.status.startsWith("not") ? <StatusBadge tone="amber">{x.status}</StatusBadge> : <StatusBadge tone="slate">{x.status}</StatusBadge>}</td><td className="text-[12px] min-w-[220px]">{x.text}</td></tr>))}</tbody></table></div>
+                          <div className="px-3 py-2 text-[11.5px] text-ink-muted border-t border-line">{live ? <>Neural: {rank.neural_method}, from <span className="mono">{AI_MODEL.id}</span> running in this tab. Lexical: {rank.method}. Order: {rank.fusion}. </> : <>{rank.method}. </>}The ranker only orders elements for a person to look at: it creates no link and changes no outcome.</div>
+                          <RankerEval ev={rankEval} />
+                        </div>
+                      )}
                       {!own && !rejected && (
                         <div className="grid md:grid-cols-2 gap-3 mt-3">
                           <div className="border border-line rounded-md p-3">
@@ -143,7 +178,8 @@ export default function Review() {
                   </div>
                 );
               })}
-              <div className="mt-3 text-[12px] text-ink-muted">{t2.ai.label}. AI may propose a link. It cannot approve a link, declare an item unaffected, decide applicability, clear a failed check, make a UDI decision or authorise release.</div>
+              <div className="mt-3"><TryModel docs={docs} /></div>
+              <div className="mt-3 text-[12px] text-ink-muted" data-testid="t2-label">{live ? "The suggestion is the recorded T2 output for CO-1042; the ranking, scores and explanation on this card are computed live by the on-device model" : t2.ai.label}. AI may propose a link. It cannot approve a link, declare an item unaffected, decide applicability, clear a failed check, make a UDI decision or authorise release.</div>
             </>}
           </Card>
 

@@ -1,0 +1,177 @@
+[
+ {
+  "name": "Model loads in the browser and passes its SHA-256 check",
+  "ok": true,
+  "detail": "3059 ms, phase ready"
+ },
+ {
+  "name": "Live ranker: IFU-RESIDUE first, neural 0.601 and lexical 0.219, far above the next candidate",
+  "ok": true,
+  "detail": "[[\"1\",\"IFU-RESIDUE\",\"0.601\",\"0.219\",\"not validated (open)\",\"Warning: the device may contain trace sterilant residues. Flush before use as described in section 5.\"],[\"2\",\"GL-MFR\",\"0.348\",\"0.056\",\"validated as unrelated\",\"[Manufacturer 5.1.1]\"]]"
+ },
+ {
+  "name": "Suggestion card is driven by the live model: placed 1 of 60, computed on this device",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Explanation is computed from scores: closest linked text and the overlapping word",
+  "ok": true,
+  "detail": "Closest in meaning to already-linked text “This device is supplied sterile. Sterilised using ethylene oxide. Do not resterilise.” (similarity 0.564). Neural score 0.601, rank 1; lexical baseline 0.219, rank 1; word overl"
+ },
+ {
+  "name": "Live check: the model's top open candidate equals the recorded suggestion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Leave-one-link-out in the browser equals the Node test: baseline 41/55 and 34/59, neural 49/55 and 36/59, combined 48/55 and 36/59",
+  "ok": true,
+  "detail": "Leave-one-link-out test, computed now in your browser. Each approved link is hidden in turn and the ranker must find the hidden element among about 64 candidates. RANKER WITH A HINT FROM OTHER LABELS FROM THE ATTRIBUTE NAME AND VALUE ALONE Lexical baseline (TF-IDF, character 4-grams) 41 / 55 first · 49 / 55 in top 3 34 / 59 first · 40 / 59 in top 3 Neural model (all-MiniLM-L6-v2) 49 / 55 first · 51 / 55 in top 3 36 / 59 first · 41 / 59 in top 3 Combined (reciprocal rank fusion) 48 / 55 first · 52 / 55 in top 3 36 /"
+ },
+ {
+  "name": "No illustrative tag while the model is live",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Try the model: 'can it be used twice' finds 'For single use only. Do not reuse.' with no shared word",
+  "ok": true,
+  "detail": "[[\"1\",\"IFU-SU\",\"IFU-LL100\",\"0.586\",\"For single use only. Do not reuse.\"],[\"2\",\"IFU-STERIL\",\"IFU-LL100\",\"0.216\",\"This device is supplied sterile. Sterilised using gamma irradiation. Do not resterilise.\"]]"
+ },
+ {
+  "name": "Try the model: 'keep it cold' finds the storage temperature text",
+  "ok": true,
+  "detail": "[\"1\",\"IFU-STORAGE\",\"IFU-LL100\",\"0.581\",\"Store between 5 °C and 30 °C. Keep dry.\"]"
+ },
+ {
+  "name": "Try the model is read-only: the stored state is unchanged by a search",
+  "ok": true,
+  "detail": "[\"1\",\"GL-EXP\",\"GLOSSARY-US\",\"0.422\",\"[Use-by date 5.1.4]\"]"
+ },
+ {
+  "name": "Reviewer acceptance records the model run: model id, pinned SHA-256, position 1 of 60, scores",
+  "ok": true,
+  "detail": "{\"model\":\"Xenova/all-MiniLM-L6-v2\",\"sha256\":\"afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1\",\"runtime\":\"ONNX Runtime Web 1.31.1 · WebAssembly, 1 thread\",\"element\":\"IFU-RESIDUE\",\"position\":1,\"candidates\":60,\"neural\":0.601,\"rank_neural\":1,\"lexical\":0.219,\"rank_lexical\":1,\"top_open_candidate\":\"IFU-RESIDUE\"}"
+ },
+ {
+  "name": "Decision log names the model",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Acceptance alone still creates no link (IFU-RESIDUE stays undetermined)",
+  "ok": true,
+  "detail": "[[\"EU\",\"affected\",[\"IFU-RESIDUE\"]],[\"US\",\"affected\",[\"IFU-RESIDUE\"]]]"
+ },
+ {
+  "name": "Evidence page shows the model run",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "After data-owner approval the card keeps the stored model ranking with the decision",
+  "ok": true,
+  "detail": "AI proposal · rank 1 IFU-RESIDUE on IFU-LL100 link approved by data owner AI proposal Reviewer acceptance Data-owner approval (versioned link) “Warning: the device may contain trace sterilant residues"
+ },
+ {
+  "name": "Only the data-owner approval changes the outcome: IFU-RESIDUE is now an affected element",
+  "ok": true,
+  "detail": "[[\"EU\",\"affected\",[]],[\"US\",\"affected\",[]]]"
+ },
+ {
+  "name": "Guide states what the model is, its hash, licence and limits",
+  "ok": true,
+  "detail": "Model Xenova/all-MiniLM-L6-v2 · sentence-embedding model, 8-bit quantised ONNX export of sentence-transformers/all-MiniLM-L6-v2 Size BERT encoder, 6 layers, 384"
+ },
+ {
+  "name": "Replay with the model: rules still 13 / 15; ranker first in 4 of 5 hidden-link cases; CO-R20 placed 1 of 60, CO-R21 placed 13 of 67",
+  "ok": true,
+  "detail": "Candidate ranker on the 5 cases that hide a dependency link (on-device model plus lexical baseline, measured only): hidden element ranked first in 4 of 5. Of the 2 cases the rules miss: CO-R20 placed 1 of 60; CO-R21 placed 13 of 67. The ranker never blocks or releases; a low placing stays a residual"
+ },
+ {
+  "name": "Nothing leaves the site: every request in the session went to the app's own origin",
+  "ok": true,
+  "detail": "18 requests; outside: none"
+ },
+ {
+  "name": "Model, vocabulary and runtime were each fetched from the app itself",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Review page with the AI card has no horizontal overflow at 375 px",
+  "ok": true,
+  "detail": "0px"
+ },
+ {
+  "name": "Guide page with the model card has no horizontal overflow at 375 px",
+  "ok": true,
+  "detail": "0px"
+ },
+ {
+  "name": "Model on: no page or console errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Model unreachable: status is 'not loaded', nothing crashes",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Fallback: lexical baseline only, suggestion labelled recorded and illustrative",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Fallback ranker still lists IFU-RESIDUE first by the lexical score",
+  "ok": true,
+  "detail": "[\"1\",\"IFU-RESIDUE\",\"0.219\",\"not validated (open)\",\"Warning: the device may contain trace sterilant residues. Flush before use as described in section 5.\"]"
+ },
+ {
+  "name": "Fallback: 'try the model' is disabled",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Fallback evidence says so: T2 not live, illustrative note, no model run",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Fallback: the replay still runs on rules alone and says the ranker measurement is not shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Fallback: the only console errors are the blocked model requests",
+  "ok": true,
+  "detail": "Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED"
+ },
+ {
+  "name": "Retry from the status chip loads the model once it is reachable",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "After the retry the ranker is neural; the earlier decision keeps its record without a model run",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "One changed bit in the model file: the model is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "The refusal names the reason: file does not match its pinned SHA-256",
+  "ok": true,
+  "detail": "nly orders candidates for a person. It cannot create a link, declare an item unaffected, pass a check or release. Status now Not loaded: Model file does not match its pinned SHA-256, so it is not used"
+ },
+ {
+  "name": "Tampered model: baseline ranking only",
+  "ok": true,
+  "detail": ""
+ }
+]

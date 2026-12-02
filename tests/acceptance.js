@@ -104,3 +104,4 @@ const tally = report.reduce((t, r) => ((t[r.verdict] = (t[r.verdict] || 0) + 1),
 console.log(`Answer key signed off by: ${process.env.D5_SIGNED_OFF}`);
 console.log(tally);
 for (const r of report.filter((r) => r.verdict !== "MATCH" && r.verdict !== "MANUAL")) console.log(`${r.row} ${r.verdict}: expected "${r.expected}" | engine: ${r.engine}`);
+if (report.some((r) => r.verdict !== "MATCH" && r.verdict !== "MANUAL")) process.exit(1); // a mismatch fails the build

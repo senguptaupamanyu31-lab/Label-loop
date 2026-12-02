@@ -70,6 +70,11 @@
   "detail": ""
  },
  {
+  "name": "On-device model loaded, verified and ranking before the T2 decision",
+  "ok": true,
+  "detail": "ready"
+ },
+ {
   "name": "S2: acceptance alone does not create a link (IFU-RESIDUE still open)",
   "ok": true,
   "detail": ""
@@ -106,6 +111,16 @@
  },
  {
   "name": "No bulk 'Acknowledge all' control exists",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S10: both markets list missing regulatory clearance while RIM says pending",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "S10: after the RIM re-import no clearance condition remains",
   "ok": true,
   "detail": ""
  },
@@ -185,14 +200,14 @@
   "detail": ""
  },
  {
-  "name": "JSON export: both gates RELEASED, T2 not live, approvals simulated",
+  "name": "JSON export: both gates RELEASED, approvals simulated, T2 model run recorded with the pinned model hash",
   "ok": true,
-  "detail": ""
+  "detail": "{\"model\":\"Xenova/all-MiniLM-L6-v2\",\"sha256\":\"afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1\",\"runtime\":\"ONNX Runtime Web 1.31.1 · WebAssembly, 1 thread\",\"element\":\"IFU-RESIDUE\",\"position\":1,\"candidates\":60,\"neural\":0.601,\"rank_neural\":1,\"lexical\":0.219,\"rank_lexical\":1,\"top_open_candidate\":\"IFU-RESIDUE\"}"
  },
  {
   "name": "PDF export is a real PDF",
   "ok": true,
-  "detail": "776339 bytes"
+  "detail": "817598 bytes"
  },
  {
   "name": "State persists across reload",

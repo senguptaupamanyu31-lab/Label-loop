@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { Any, BUNDLE, E, MARKETS } from "./engine";
+import { modelEvidence } from "./ai";
 
 const KEY = "labelloop-demo-state-v2";
 
@@ -54,6 +55,7 @@ export function derive(S: Any) {
   }
   const shipperInv = S.src.content_inventories.find((c: Any) => c.item === "LBL-SHIPPER" && !c.meta.superseded);
   if (shipperInv && !shipperInv.expected_elements.includes(S.src.fixture_S5_inventory_update.add_element)) pending.push({ text: "Data steward: verify SHP-KEEPDRY and update the shipper inventory", to: "/review" });
+  for (const m of ["EU", "US"]) if (readiness[m] && readiness[m].conditions.some((c: Any) => c.type === "clearance")) pending.push({ text: `Regulatory clearance of the change not recorded in RIM (${m}): RA records it in RIM, data steward re-imports`, to: "/release" });
   for (const q of ra) if (q.status === "open") pending.push({ text: `RA decision (${q.market}): ${q.question}`, to: "/review" });
   const unacked = pack.diffs.filter((d: Any) => !d.acknowledged).length;
   if (unacked) pending.push({ text: `Acknowledge ${unacked} label difference(s)`, to: "/review" });
@@ -137,11 +139,12 @@ export function useActions() {
     confirmIntake: () => act(`Change intake confirmed by ${P.labeling_lead}, labeling lead`, () => E.confirmIntake(S, P.labeling_lead)),
     confirmTyped: (text: string) => act(`Typed change request confirmed by ${P.labeling_lead}, labeling lead; intake started on the PLM change order`, () => E.confirmTypedIntake(S, P.labeling_lead, text)),
     runChecks: () => act(`Stage 4 checks run by ${P.labeling_specialist}`, () => E.runChecks(S, P.labeling_specialist)),
-    t2Accept: (el: string) => act(`Reviewer acceptance recorded for ${el}. Not a link yet: data-owner approval still needed`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "accept", F.fixture_S2_decisions.reviewer_acceptance.reason)),
-    t2Reject: (el: string, reason: string) => act(`Suggestion for ${el} rejected by the reviewer`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "reject", reason)),
+    t2Accept: (el: string) => act(`Reviewer acceptance recorded for ${el}. Not a link yet: data-owner approval still needed`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "accept", F.fixture_S2_decisions.reviewer_acceptance.reason, modelEvidence(S, d.v, el))),
+    t2Reject: (el: string, reason: string) => act(`Suggestion for ${el} rejected by the reviewer`, () => E.t2ReviewerDecision(S, P.labeling_lead, el, "reject", reason, modelEvidence(S, d.v, el))),
     ownerApprove: () => act(`Data owner ${P.data_owner_dependencies} approved the versioned link; impact recomputed`, () => E.t2DataOwnerApprove(S, P.data_owner_dependencies, F.fixture_S2_decisions.data_owner_approval)),
     stewardS5: () => act(`Data steward updated the shipper inventory (rev ${F.fixture_S5_inventory_update.meta.revision}) with its validation record`, () => E.stewardInventoryUpdate(S, P.data_steward, F.fixture_S5_inventory_update)),
     templateFixS3: () => act(`Template ${F.fixture_S3_template_fix.template} revised to rev ${F.fixture_S3_template_fix.revision}. Re-run checks to verify`, () => E.applyTemplateRevision(S, P.labeling_specialist, F.fixture_S3_template_fix)),
+    clearanceS10: (market?: string) => act(`RIM re-imported: regulatory clearance of CO-1042 now recorded${market ? ` for ${market}` : ""}`, () => { const recs = F.fixture_S10_rim_clearance.records.filter((x: Any) => (!market || x.market === market) && !S.src.rim_registrations.some((r: Any) => r.market === x.market && !r.meta.superseded && (r.change_status || {})["CO-1042"] === "cleared")); const r = E.reimport(S, P.data_steward, recs); if (!r.every((x: Any) => x.accepted)) throw new Error("Re-import rejected: " + r.flatMap((x: Any) => x.reasons).join("; ")); }),
     reimportS4: () => act("Re-import of the stale EU RIM record evaluated against the freshness policy", () => { const r = E.reimport(S, P.data_steward, F.fixture_S4_rim_reimport); if (!r.every((x: Any) => x.accepted)) throw new Error("Re-import rejected: " + r.flatMap((x: Any) => x.reasons).join("; ")); }),
     raDecide: (m: string) => act(`RA decision recorded for ${m} by ${P.ra_approver}, from the predefined decision fixture`, () => E.recordRaDecision(S, P.ra_approver, m, F.fixture_S7_ra_decision.decisions[m])),
     ack: (id: string) => act("Difference acknowledged", () => E.acknowledge(S, P.labeling_specialist, id)),

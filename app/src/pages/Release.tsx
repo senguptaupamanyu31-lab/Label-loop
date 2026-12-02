@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Rocket, RefreshCw, GitCommitVertical, SearchCheck, CheckCircle2, PackageCheck } from "lucide-react";
+import { Stamp, Rocket, RefreshCw, GitCommitVertical, SearchCheck, CheckCircle2, PackageCheck } from "lucide-react";
 import { useActions, useStore } from "../lib/store";
 import { E } from "../lib/engine";
 import { Button, Card, KV, Note, PageHead, ReadinessBadge, SimTag, StatusBadge, cx } from "../components/ui";
@@ -12,7 +12,8 @@ export default function Release() {
   const a = useActions();
   const [recheck, setRecheck] = useState<{ at: string; drift: any[] } | null>(null);
   const s8done = S.log.some((l: any) => l.action.startsWith("PLM attribute revised"));
-  const s4done = S.reimports.some((r: any) => r.accepted);
+  const s4done = !d.fresh.stale.some((x: any) => x.system === "RIM");
+  const cleared = (m: string) => S.src.rim_registrations.some((r: any) => r.market === m && !r.meta.superseded && (r.change_status || {})["CO-1042"] === "cleared");
   return (
     <div>
       <PageHead crumb="Release readiness" title="Release readiness"
@@ -63,7 +64,11 @@ export default function Release() {
       </div>
 
       <h2 className="text-[14px] font-semibold text-ink mt-6 mb-3">Controls</h2>
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid md:grid-cols-2 2xl:grid-cols-4 gap-4">
+        <Card icon={<Stamp size={15} />} title="S10 · Regulatory clearance of the change" sub="Read from each market's RIM record. LabelLoop never records clearance itself." right={<SimTag>fictional clearance</SimTag>}>
+          {["EU", "US"].map((m) => { const rec = S.src.rim_registrations.find((r: any) => r.market === m && !r.meta.superseded); return (
+            <KV key={m} k={`${m} · ${rec ? `${rec.meta.record_id} rev ${rec.meta.revision}` : "no record"}`} v={cleared(m) ? <StatusBadge tone="green">cleared</StatusBadge> : <span className="flex flex-wrap items-center gap-2"><StatusBadge tone="red">{rec ? (rec.change_status || {})["CO-1042"] || "none recorded" : "no record"}</StatusBadge><Button small kind="accent" onClick={() => a.clearanceS10(m)} testId={`s10-${m}`}>Re-import ({P.data_steward})</Button></span>} />); })}
+        </Card>
         <Card icon={<SearchCheck size={15} />} title="Release-time re-check" sub="Compares the source revisions the last check run used with the current ones">
           <Button kind="secondary" icon={<SearchCheck size={15} />} disabled={!d.run} onClick={() => setRecheck({ at: S.clock, drift: E.revisionDrift(S) })} testId="recheck">Re-check source revisions now</Button>
           {recheck && <div className="mt-3 text-[12.5px]">{recheck.drift.length === 0 ? <Note tone="green">At {recheck.at}: every input of {d.run.id} is still current.</Note> : <Note tone="red">At {recheck.at}: {recheck.drift.map((x: any) => <div key={x.item}><span className="mono">{x.item}</span>: {x.changes.join("; ")}</div>)}</Note>}</div>}

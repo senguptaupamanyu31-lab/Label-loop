@@ -109,7 +109,7 @@ export default function Impact() {
                 {row.outcome === "unaffected" && <KV k="Proof" v={row.proof} />}
                 {row.reasons.length > 0 && <KV k="Reasons" v={<ul className="list-disc ml-4">{row.reasons.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul>} />}
               </PanelSection>
-              {t2Pending.some((s: any) => s.item === row.item) && <Note tone="violet" icon={<Sparkles size={16} />}>An illustrative AI (T2) suggestion proposes a link for this item. It stays a proposal until the reviewer accepts it and the data owner approves a versioned link. <button className="font-semibold underline" onClick={() => nav("/review")}>Open review</button></Note>}
+              {t2Pending.some((s: any) => s.item === row.item) && <Note tone="violet" icon={<Sparkles size={16} />}>An AI (T2) suggestion proposes a link for this item. It stays a proposal until the reviewer accepts it and the data owner approves a versioned link. <button className="font-semibold underline" onClick={() => nav("/review")}>Open review</button></Note>}
               {row.item === "LBL-SHIPPER" && row.outcome === "cannot_determine" && <Note tone="amber">S5: the data steward must verify the extra symbol and supply its validation record. <button className="font-semibold underline" onClick={() => nav("/review")}>Open review</button></Note>}
             </>}
           </>}

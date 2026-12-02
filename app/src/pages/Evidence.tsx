@@ -57,7 +57,7 @@ export default function Evidence() {
           <KV k="RA decisions" v={Object.keys(m.ra_decisions).length ? Object.entries(m.ra_decisions).map(([k, v]: any) => `${k}: ${v.decision}`).join(" · ") : "none"} />
           <KV k="Approval" v={m.approval ? <span>{m.approval.signatures.map((s: any) => `${s.role} ${s.by}`).join(", ")} on {m.approval.runId} <SimTag>simulated</SimTag></span> : "none"} />
           <KV k="Seeded label" v={m.seeded_label ? `${m.seeded_label.result} (${m.seeded_label.by})` : "not recorded"} />
-          <KV k="AI (T2)" v={`${m.t2.note}: ${m.t2.suggestions.map((s: any) => `${s.element} ${s.status}`).join("; ")}`} />
+          <KV k="AI (T2)" v={<span data-testid="ev-t2">{`${m.t2.note}: ${m.t2.suggestions.map((s: any) => `${s.element} ${s.status}`).join("; ")}`}{(m.t2.model_runs || []).map((r: any) => <span key={r.element} className="block text-ink-muted">Model <span className="mono">{r.model}</span> (SHA-256 <span className="mono">{String(r.sha256).slice(0, 12)}…</span>) placed <span className="mono">{r.element}</span> {r.position} of {r.candidates}.</span>)}</span>} />
         </Card>
 
         <Card id="ev-impact" className="col-span-12" pad={false} title="Impact classifications">

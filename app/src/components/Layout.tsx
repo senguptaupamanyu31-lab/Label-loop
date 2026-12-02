@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, FileInput, Network, Tags, ShieldCheck, Users, Rocket, FileArchive, PlayCircle, RotateCcw, CheckCircle2, AlertTriangle, Info, X, Menu, PanelLeftClose, PanelLeftOpen, UserCircle2, Clock3 } from "lucide-react";
 import { useActions, useStore } from "../lib/store";
 import { STEPS } from "../lib/steps";
 import { ReadinessBadge, cx, useMedia } from "./ui";
+import { AiChip } from "./AiModel";
+import { liveRank, useAi, useAiWarm } from "../lib/ai";
 
 const GROUPS = [
   { name: "Workspace", items: [
@@ -79,7 +81,7 @@ function Sidebar({ rail, onNavigate }: { rail: boolean; onNavigate?: () => void 
         <div className="px-3.5 py-3 border-t border-white/10 text-[11.5px] leading-relaxed text-[#AEBBCD] shrink-0">
           <div className="flex items-center gap-1.5 text-white font-semibold text-[12px] mb-1"><UserCircle2 size={14} aria-hidden />Demo identity</div>
           No sign-in. Each action runs as the fictional role that owns it (e.g. RA: {P.ra_approver}; QA: {P.qa_approver}).
-          <div className="mt-2 text-[11px] text-[#8494AA]">Synthetic data · fictional company · AI output illustrative · signatures simulated · not a validated system.</div>
+          <div className="mt-2 text-[11px] text-[#8494AA]">Synthetic data · fictional company · AI model runs on this device and only suggests · signatures simulated · not a validated system.</div>
         </div>
       )}
     </div>
@@ -97,6 +99,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const rail = lg && (!xl || collapsed);
+  const ai = useAi();
+  useAiWarm(S, d); // loads the on-device model in the background and keeps its vectors ready for the current state
+  const aiLive = useMemo(() => { if (ai.phase !== "ready") return false; const r = liveRank(S, d.v); return !!(r && r.neural); }, [d, ai.phase, ai.vectors]); // eslint-disable-line react-hooks/exhaustive-deps
   const sideW = !lg ? 0 : rail ? 64 : 240;
   useEffect(() => { setMobileOpen(false); window.scrollTo(0, 0); }, [loc.pathname]);
   useEffect(() => {
@@ -133,6 +138,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="hidden lg:flex items-center gap-2.5 text-[12px] text-ink-muted" aria-label="Release readiness by market">
                 {Object.values(d.readiness).map((r: any) => <button key={r.market} onClick={() => nav("/release")} className="flex items-center gap-1 hover:opacity-80" title={`${r.market}: ${r.label}`}><b className="text-ink">{r.market}</b><ReadinessBadge label={r.label} /></button>)}
               </div>
+              <AiChip className="hidden min-[1400px]:inline-flex" />
+              <span className="sr-only" data-testid="ai-phase" data-phase={ai.phase} data-vectors={ai.vectors} data-live={aiLive ? "1" : "0"}>{ai.phase}</span>
               <span className="hidden 2xl:inline-flex items-center gap-1 text-[11.5px] text-ink-muted font-mono whitespace-nowrap" title="Deterministic demo clock"><Clock3 size={12} aria-hidden />{S.clock.replace("T", " ").replace("Z", " UTC")}</span>
               {next ? (
                 <button onClick={() => runStep(next)} className="flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-[12.5px] rounded-md px-2.5 sm:px-3 py-1.5 min-w-0 max-w-[48vw] lg:max-w-[300px] xl:max-w-[360px] whitespace-nowrap" title={`${next.title}. ${next.why}`} data-testid="next-step">

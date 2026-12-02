@@ -77,11 +77,7 @@ export default function Intake() {
 
         <Card id="change-order" className="col-span-12 lg:col-span-7" icon={<FileText size={15} />} title="Change order" sub="Source: PLM (read-only adapter, simulated)">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <label className="flex items-center gap-2 text-[12px] text-ink-muted">Change order
-              <select className="field py-1 font-mono" value={co.id} onChange={() => undefined} aria-label="Change order">
-                {d.v.plm_change_orders.map((c: any) => <option key={c.id} value={c.id}>{c.id} · {c.status}</option>)}
-              </select>
-            </label>
+            <span className="font-mono text-[13px] font-semibold">{co.id}</span>
             <span className="text-[12px] text-ink-muted">{d.v.plm_change_orders.length} current change order in the synthetic PLM data</span>
           </div>
           <KV k="Title" v={co.title} />

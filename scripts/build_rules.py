@@ -79,7 +79,7 @@ rules = [
     rule("R-EU-03", ["EU"], "EU MDR Annex I", "23.2(q)", "law", "2017/745 (as amended)",
          "EU labels must indicate that the product is a medical device.",
          {"item_type": "label", "packaging_levels": UNIT_SALES}, "CHK-MD-EU", False, presence_only=True),
-    rule("R-EU-04", ["EU"], "EU MDR Annex I", "23.2(j)", "law", "2017/745 (as amended)",
+    rule("R-EU-04", ["EU"], "EU MDR Annex I", "23.2(i)", "law", "2017/745 (as amended)",
          "The use-by date must show at least the year and month.",
          {"item_type": "label", "element_field": "use_by", "packaging_levels": UNIT_SALES}, "CHK-DATE-EU", False),
     rule("R-EU-05", ["EU"], "EU MDR Art. 10(11) (Member State language rules)", "Art. 10(11)", "law",

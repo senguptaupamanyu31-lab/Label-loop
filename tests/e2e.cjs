@@ -53,7 +53,9 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   await p.selectOption('[data-testid="label-select"]', "LBL-POUCH-EU|EU"); await p.waitForTimeout(300);
   t = await text(); check("Label workspace shows EO→gamma text in EN/DE/FR", t.includes("Sterilised using ethylene oxide.") && t.includes("Sterilised using gamma irradiation.") && t.includes("Sterilisiert durch Gammabestrahlung."));
   await shot("04_labels_pouchEU");
-  // step 3 T2 accept
+  // step 3 T2 accept: wait until the on-device model has ranked the candidates, so the decision record carries its evidence
+  await p.waitForSelector('[data-testid="ai-phase"][data-live="1"]', { state: "attached", timeout: 120000 }).catch(() => {});
+  check("On-device model loaded, verified and ranking before the T2 decision", (await p.locator('[data-testid="ai-phase"]').getAttribute("data-live")) === "1", await p.locator('[data-testid="ai-phase"]').getAttribute("data-phase"));
   await doStep(); await go("/impact");
   check("S2: acceptance alone does not create a link (IFU-RESIDUE still open)", (await text()).includes("IFU-RESIDUE (cannot determine)"));
   // step 4 owner
@@ -79,6 +81,11 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   await go("/review");
   check("No bulk 'Acknowledge all' control exists", (await p.getByText(/Acknowledge all/i).count()) === 0);
   const nDiffs = await p.locator('table:has(th:text("Before")) tbody tr').count();
+  // S10 (added 3 Dec 2026): regulatory clearance of the change is read from RIM
+  await go("/release"); t = await text();
+  check("S10: both markets list missing regulatory clearance while RIM says pending", /Regulatory clearance of CO-1042 not recorded in RIM for EU/i.test(t) && /Regulatory clearance of CO-1042 not recorded in RIM for US/i.test(t));
+  await doStep(); await go("/release"); t = await text();
+  check("S10: after the RIM re-import no clearance condition remains", !/Regulatory clearance of CO-1042 not recorded/i.test(t));
   let ackClicks = 0;
   while (true) { await go("/guide"); const nxt = await p.locator('[data-testid="step-ack"]').evaluate((el) => el.className.includes("bg-yellow")); if (!nxt) break; await doStep(); ackClicks++; if (ackClicks > 60) break; }
   check("Each difference acknowledged individually (one click per difference)", ackClicks === nDiffs && nDiffs > 0, `${ackClicks} clicks for ${nDiffs} differences`);
@@ -127,7 +134,8 @@ const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok, detail
   check("Evidence shows manifest hash and decisions", /[0-9a-f]{64}/.test(await p.locator('[data-testid="manifest-hash"]').innerText()) && /decision log/i.test(t));
   const [dj] = await Promise.all([p.waitForEvent("download"), p.locator('[data-testid="dl-json"]').click()]);
   const jp = `${OUT}/evidence.json`; await dj.saveAs(jp); const ev = JSON.parse(fs.readFileSync(jp, "utf8"));
-  check("JSON export: both gates RELEASED, T2 not live, approvals simulated", ev.gates.every((g) => g.status === "RELEASED") && ev.t2.ran_live === false && /Simulated/.test(ev.approval.note));
+  const mr = (ev.t2.model_runs || [])[0] || {};
+  check("JSON export: both gates RELEASED, approvals simulated, T2 model run recorded with the pinned model hash", ev.gates.every((g) => g.status === "RELEASED") && /Simulated/.test(ev.approval.note) && ev.t2.ran_live === true && mr.model === "Xenova/all-MiniLM-L6-v2" && mr.sha256 === "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1" && mr.element === "IFU-RESIDUE" && mr.position === 1 && mr.candidates === 60, JSON.stringify(mr));
   const [dp] = await Promise.all([p.waitForEvent("download"), p.locator('[data-testid="dl-pdf"]').click()]);
   const pp = `${OUT}/evidence.pdf`; await dp.saveAs(pp); const head = fs.readFileSync(pp).slice(0, 5).toString();
   check("PDF export is a real PDF", head === "%PDF-", `${fs.statSync(pp).size} bytes`);

@@ -15,6 +15,7 @@ const MAP: Record<string, BlockerInfo> = {
   checks: { label: "Check", role: "Labeling specialist", action: "Fix the source and re-run the checks", to: "/verification", page: "Verification centre" },
   recheck: { label: "Release-time re-check", role: "Labeling specialist", action: "Re-run checks on the current inputs; then re-approve", to: "/verification", page: "Verification centre" },
   freshness: { label: "Stale source", role: "Data steward", action: "Re-import the record from its source system", to: "/intake", page: "Change intake" },
+  clearance: { label: "Regulatory clearance", role: "Regulatory Affairs (in RIM); data steward re-imports", action: "Record clearance of the change in RIM, then re-import the RIM record", to: "/release", page: "Release readiness" },
   ra: { label: "RA decision", role: "Regulatory Affairs", action: "Record the UDI decision", to: "/review", page: "Review & approval" },
   review: { label: "Human review", role: "Labeling reviewer", action: "Acknowledge each difference and record the seeded-label result", to: "/review", page: "Review & approval" },
   approval: { label: "Approval", role: "RA and QA", action: "Give the simulated approvals on the latest check run", to: "/review", page: "Review & approval" },
